@@ -1,0 +1,44 @@
+{
+  "id": "validate_client_legal_name",
+  "version": 2,
+  "start_inputs": {"client_ref": {"type": "string", "required": true}},
+  "start_state": "gather_name",
+  "states": {
+    "gather_name": {
+      "operator": "agent", "task": "Find the client's official legal entity name",
+      "skill": "gather_client_name_skill", "skill_version": "1.6.2-1.6.4",
+      "inputs": {"client_ref": {"from": "input.client_ref"}, "reviewer_feedback": {"from": "data.rejection_reason", "optional": true}},
+      "outputs": {"legal_name": {"type": "string", "save_to": "data.proposed_name"}},
+      "on": {"completed": "awaiting_validation"}
+    },
+    "awaiting_validation": {
+      "operator": "person", "task": "Validate the proposed legal entity name",
+      "required_entitlement": "client-name-review",
+      "deadline": {"after_entry": "P2D", "remind_before": "PT4H"},
+      "form": {
+        "fields": [
+          {"id": "proposed_name", "label": "Proposed legal name", "type": "text", "from": "data.proposed_name", "read_only": true},
+          {"id": "reason", "label": "Reason for rejection", "type": "text"}
+        ],
+        "actions": [
+          {"label": "Approve", "emit": "approved"},
+          {"label": "Reject", "emit": "rejected", "require": ["reason"], "save": {"reason": "data.rejection_reason"}}
+        ]
+      },
+      "on": {"approved": "name_validated", "rejected": "correct_name"}
+    },
+    "correct_name": {
+      "operator": "agent",
+      "task": "Synthetic correction: for feedback 'Append LLC', append LLC once, preserving an existing LLC suffix. Otherwise return supported false and the unchanged name. This is not legal verification or general feedback interpretation.",
+      "skill": "correct_client_name", "skill_version": "2.0.0-2.0.2",
+      "inputs": {"proposed_name": {"from": "data.proposed_name"}, "reviewer_feedback": {"from": "data.rejection_reason"}},
+      "outputs": {"legal_name": {"type": "string", "save_to": "data.proposed_name"}, "supported": {"type": "boolean", "save_to": "data.correction_supported"}},
+      "on": {"completed": {"routes": [
+        {"when": {"field": "data.correction_supported", "eq": true}, "next": "awaiting_validation"},
+        {"otherwise": true, "next": "manual_investigation"}
+      ]}}
+    },
+    "name_validated": {"terminal": true},
+    "manual_investigation": {"terminal": true}
+  }
+}

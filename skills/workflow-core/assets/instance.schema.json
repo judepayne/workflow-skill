@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow instance",
+  "$comment": "Portable snapshot structure only. See references/model.md and references/instance.md for template-dependent invariants, freshness, authority and atomic transitions. Enable RFC 3339 date-time assertions. No schema result proves a host operation occurred.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_id",
+    "revision",
+    "template",
+    "current_state",
+    "input",
+    "data",
+    "history",
+    "skill_pins",
+    "visit",
+    "loops",
+    "child_calls",
+    "current_results",
+    "data_provenance"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/text"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "current_state": {
+      "$ref": "#/$defs/identifier"
+    },
+    "input": {
+      "$ref": "#/$defs/primitiveMap"
+    },
+    "data": {
+      "$ref": "#/$defs/primitiveMap"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/historyEntry"
+      }
+    },
+    "skill_pins": {
+      "type": "object",
+      "description": "Exact release per step: step for a top-level agent, parallel.branch.step for a branch agent. Resolved on first visit and reused thereafter.",
+      "propertyNames": {
+        "$ref": "#/$defs/stepPath"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/exactVersion"
+      }
+    },
+    "due_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "remind_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "outcome_unknown": {
+      "$ref": "#/$defs/outcomeReference"
+    },
+    "branches": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/branch"
+      }
+    },
+    "visit": {
+      "$ref": "#/$defs/text"
+    },
+    "loops": {
+      "$ref": "#/$defs/loops"
+    },
+    "child_calls": {
+      "$ref": "#/$defs/childCalls"
+    },
+    "current_results": {
+      "$ref": "#/$defs/currentResults"
+    },
+    "data_provenance": {
+      "$ref": "#/$defs/dataProvenance"
+    },
+    "parallel_visit": {
+      "$ref": "#/$defs/text"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "exactVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "stepPath": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*\\.[A-Za-z_][A-Za-z0-9_-]*)?$"
+    },
+    "valueMap": {
+      "type": "object",
+      "description": "Values are checked against the template contract by semantic validation; evidence maps preserve the reviewed or submitted values.",
+      "additionalProperties": true
+    },
+    "outcomeReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reference to the durable operation record whose external outcome requires reconciliation. This is not a confirmed failure or permission to retry."
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_state",
+        "attempt",
+        "visit",
+        "loops",
+        "child_calls",
+        "current_results"
+      ],
+      "properties": {
+        "current_state": {
+          "$ref": "#/$defs/identifier"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "due_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "remind_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "outcome_unknown": {
+          "$ref": "#/$defs/outcomeReference"
+        },
+        "visit": {
+          "$ref": "#/$defs/text"
+        },
+        "loops": {
+          "$ref": "#/$defs/loops"
+        },
+        "child_calls": {
+          "$ref": "#/$defs/childCalls"
+        },
+        "current_results": {
+          "$ref": "#/$defs/currentResults"
+        }
+      }
+    },
+    "historyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "event"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "from": {
+          "$ref": "#/$defs/identifier"
+        },
+        "event": {
+          "$ref": "#/$defs/identifier"
+        },
+        "agent_run": {
+          "$ref": "#/$defs/text"
+        },
+        "resolved_skill_version": {
+          "$ref": "#/$defs/exactVersion"
+        },
+        "branch": {
+          "$ref": "#/$defs/identifier"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actor": {
+          "$ref": "#/$defs/text"
+        },
+        "reviewed": {
+          "$ref": "#/$defs/valueMap"
+        },
+        "submitted": {
+          "$ref": "#/$defs/valueMap"
+        },
+        "visit": {
+          "$ref": "#/$defs/text"
+        },
+        "reviewed_visit": {
+          "$ref": "#/$defs/text"
+        },
+        "child": {
+          "$ref": "#/$defs/text"
+        },
+        "template": {
+          "$ref": "#/$defs/templateReference"
+        },
+        "outcome": {
+          "$ref": "#/$defs/identifier"
+        },
+        "values": {
+          "$ref": "#/$defs/primitiveMap"
+        },
+        "operation": {
+          "$ref": "#/$defs/text"
+        },
+        "result_visit": {
+          "$ref": "#/$defs/text"
+        },
+        "loop": {
+          "$ref": "#/$defs/identifier"
+        },
+        "parallel_visit": {
+          "$ref": "#/$defs/text"
+        },
+        "old_retries_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "new_retries_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "old_cycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "new_cycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tested": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "when",
+              "matched"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "when": {
+                "type": "object"
+              },
+              "value": {
+                "$ref": "#/$defs/primitive"
+              },
+              "matched": {
+                "type": "boolean"
+              },
+              "evidence_ref": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "selected_route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "index",
+            "next"
+          ],
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "next": {
+              "$ref": "#/$defs/identifier"
+            },
+            "retry": {
+              "$ref": "#/$defs/identifier"
+            },
+            "reset": {
+              "$ref": "#/$defs/identifier"
+            }
+          }
+        }
+      }
+    },
+    "primitive": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "primitiveMap": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/primitive"
+      }
+    },
+    "loop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cycle",
+        "retries_used"
+      ],
+      "properties": {
+        "cycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retries_used": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "loops": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/loop"
+      }
+    },
+    "templateReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visit",
+        "child",
+        "template",
+        "outcome",
+        "values"
+      ],
+      "properties": {
+        "visit": {
+          "$ref": "#/$defs/text"
+        },
+        "child": {
+          "$ref": "#/$defs/text"
+        },
+        "template": {
+          "$ref": "#/$defs/templateReference"
+        },
+        "outcome": {
+          "$ref": "#/$defs/identifier"
+        },
+        "values": {
+          "$ref": "#/$defs/primitiveMap"
+        }
+      }
+    },
+    "childCall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "visit",
+        "template",
+        "input",
+        "operation",
+        "status"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/identifier"
+        },
+        "visit": {
+          "$ref": "#/$defs/text"
+        },
+        "template": {
+          "$ref": "#/$defs/templateReference"
+        },
+        "input": {
+          "$ref": "#/$defs/primitiveMap"
+        },
+        "operation": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "intended",
+            "dispatched",
+            "completed",
+            "accepted",
+            "outcome_unknown"
+          ]
+        },
+        "child": {
+          "$ref": "#/$defs/text"
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        }
+      }
+    },
+    "childCalls": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/text"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/childCall"
+      }
+    },
+    "currentResults": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "visit"
+      ],
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/stepPath"
+        },
+        "visit": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "dataProvenance": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/provenance"
+      }
+    }
+  }
+}

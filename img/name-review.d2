@@ -1,0 +1,38 @@
+direction: down
+
+vars: {
+  d2-config: {
+    layout-engine: dagre
+    pad: 20
+  }
+}
+
+research: Call research child {
+  style.fill: "#eaf2ff"
+}
+evidence: Review evidence {
+  shape: diamond
+  style.fill: "#fff4d6"
+}
+human: Human review {
+  style.fill: "#eaf2ff"
+}
+manual: Manual investigation {
+  style.fill: "#fff0e8"
+}
+reset: Reset budget\nStart new cycle {
+  style.fill: "#f1edff"
+}
+done: Done {
+  shape: oval
+  style.fill: "#e6f5e9"
+}
+
+research -> evidence: name_found
+research -> manual: cannot_verify
+evidence -> human: 1. Official source
+evidence -> manual: 2. Otherwise, limit reached
+evidence -> research: 3. Otherwise: retry
+human -> done: Approve
+human -> reset: Request correction
+reset -> research

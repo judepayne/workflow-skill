@@ -1,0 +1,133 @@
+{
+  "id": "research_client_legal_name",
+  "version": 1,
+  "start_inputs": {
+    "client_ref": {
+      "type": "string",
+      "required": true
+    },
+    "reviewer_feedback": {
+      "type": "string",
+      "required": false
+    },
+    "source_hint": {
+      "type": "string",
+      "required": false
+    },
+    "retry_number": {
+      "type": "integer",
+      "required": false
+    }
+  },
+  "outcomes": {
+    "name_found": {
+      "legal_name": "string",
+      "source_type": "string"
+    },
+    "cannot_verify": {
+      "reason": "string"
+    }
+  },
+  "start_state": "search",
+  "states": {
+    "search": {
+      "operator": "agent",
+      "task": "Search permitted sources and record the search report",
+      "skill": "search_client_records",
+      "skill_version": "1.0.0",
+      "inputs": {
+        "client_ref": {
+          "from": "input.client_ref"
+        },
+        "feedback": {
+          "from": "input.reviewer_feedback",
+          "optional": true
+        },
+        "preferred_source": {
+          "from": "input.source_hint",
+          "optional": true
+        },
+        "retry_number": {
+          "from": "input.retry_number",
+          "optional": true
+        }
+      },
+      "outputs": {
+        "located": {
+          "type": "boolean",
+          "save_to": "data.located"
+        },
+        "report_ref": {
+          "type": "string",
+          "save_to": "data.report_ref"
+        },
+        "summary": {
+          "type": "string",
+          "save_to": "data.summary"
+        }
+      },
+      "on": {
+        "completed": {
+          "routes": [
+            {
+              "when": {
+                "field": "data.located",
+                "eq": true
+              },
+              "next": "extract"
+            },
+            {
+              "otherwise": true,
+              "next": "no_record"
+            }
+          ]
+        }
+      }
+    },
+    "extract": {
+      "operator": "agent",
+      "task": "Read the name and source from the located record",
+      "skill": "extract_client_name",
+      "skill_version": "1.0.0",
+      "inputs": {
+        "report_ref": {
+          "from": "data.report_ref"
+        }
+      },
+      "outputs": {
+        "name": {
+          "type": "string",
+          "save_to": "data.name"
+        },
+        "source": {
+          "type": "string",
+          "save_to": "data.source"
+        }
+      },
+      "on": {
+        "completed": "found"
+      }
+    },
+    "found": {
+      "terminal": true,
+      "outcome": "name_found",
+      "returns": {
+        "legal_name": {
+          "from": "data.name"
+        },
+        "source_type": {
+          "from": "data.source"
+        }
+      }
+    },
+    "no_record": {
+      "terminal": true,
+      "outcome": "cannot_verify",
+      "returns": {
+        "reason": {
+          "from": "data.summary"
+        }
+      }
+    }
+  }
+}

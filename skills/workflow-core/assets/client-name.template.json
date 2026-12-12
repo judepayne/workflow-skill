@@ -1,0 +1,85 @@
+{
+  "id": "validate_client_legal_name",
+  "version": 1,
+  "start_inputs": {
+    "client_ref": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "start_state": "gather_name",
+  "states": {
+    "gather_name": {
+      "operator": "agent",
+      "task": "Find the client's official legal entity name",
+      "skill": "gather_client_name_skill",
+      "skill_version": "1.6.2-1.6.4",
+      "inputs": {
+        "client_ref": {
+          "from": "input.client_ref"
+        },
+        "reviewer_feedback": {
+          "from": "data.rejection_reason",
+          "optional": true
+        }
+      },
+      "outputs": {
+        "legal_name": {
+          "type": "string",
+          "save_to": "data.proposed_name"
+        }
+      },
+      "on": {
+        "completed": "awaiting_validation"
+      }
+    },
+    "awaiting_validation": {
+      "operator": "person",
+      "task": "Validate the proposed legal entity name",
+      "required_entitlement": "client-name-review",
+      "deadline": {
+        "after_entry": "P2D",
+        "remind_before": "PT4H"
+      },
+      "form": {
+        "fields": [
+          {
+            "id": "proposed_name",
+            "label": "Proposed legal name",
+            "type": "text",
+            "from": "data.proposed_name",
+            "read_only": true
+          },
+          {
+            "id": "reason",
+            "label": "Reason for rejection",
+            "type": "text"
+          }
+        ],
+        "actions": [
+          {
+            "label": "Approve",
+            "emit": "approved"
+          },
+          {
+            "label": "Reject",
+            "emit": "rejected",
+            "require": [
+              "reason"
+            ],
+            "save": {
+              "reason": "data.rejection_reason"
+            }
+          }
+        ]
+      },
+      "on": {
+        "approved": "name_validated",
+        "rejected": "gather_name"
+      }
+    },
+    "name_validated": {
+      "terminal": true
+    }
+  }
+}

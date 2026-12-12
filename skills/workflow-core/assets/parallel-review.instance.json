@@ -1,0 +1,60 @@
+{
+  "_id": "case-parallel-0042",
+  "revision": 2,
+  "template": {
+    "id": "parallel_client_review",
+    "version": 1
+  },
+  "current_state": "parallel_review",
+  "branches": {
+    "legal": {
+      "current_state": "review",
+      "attempt": 2,
+      "visit": "legal-2",
+      "loops": {},
+      "child_calls": {},
+      "current_results": {}
+    },
+    "finance": {
+      "current_state": "review",
+      "attempt": 2,
+      "visit": "finance-2",
+      "loops": {},
+      "child_calls": {},
+      "current_results": {}
+    }
+  },
+  "input": {
+    "client_ref": "client-017"
+  },
+  "data": {
+    "proposed_name": "ABL Partners"
+  },
+  "skill_pins": {
+    "gather_name": "1.6.3"
+  },
+  "history": [
+    {
+      "at": "2026-03-02T09:00:00Z",
+      "event": "started"
+    },
+    {
+      "at": "2026-03-02T09:03:00Z",
+      "from": "gather_name",
+      "event": "completed",
+      "agent_run": "parallel-gather-1",
+      "resolved_skill_version": "1.6.3"
+    }
+  ],
+  "visit": "root-2",
+  "loops": {},
+  "child_calls": {},
+  "current_results": {},
+  "data_provenance": {
+    "proposed_name": {
+      "step": "gather_name",
+      "visit": "root-1"
+    }
+  },
+  "parallel_visit": "root-2"
+}

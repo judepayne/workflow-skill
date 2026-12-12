@@ -1,0 +1,152 @@
+{
+  "id": "review_client_name_inline",
+  "version": 1,
+  "start_inputs": {
+    "client_ref": {
+      "type": "string",
+      "required": true
+    },
+    "source_hint": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "outcomes": {
+    "approved": {
+      "legal_name": "string"
+    },
+    "referred": {}
+  },
+  "loops": {
+    "research": {
+      "entry": "research_name",
+      "max_retries": 2
+    }
+  },
+  "start_state": "research_name",
+  "states": {
+    "research_name": {
+      "operator": "workflow",
+      "task": "Research the proposed name",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "inputs": {
+        "client_ref": {
+          "from": "input.client_ref"
+        },
+        "source_hint": {
+          "from": "input.source_hint",
+          "optional": true
+        },
+        "reviewer_feedback": {
+          "from": "data.feedback",
+          "optional": true
+        },
+        "retry_number": {
+          "from": "loop.research.retries_used"
+        }
+      },
+      "on": {
+        "name_found": {
+          "save": {
+            "legal_name": "data.proposed_name",
+            "source_type": "data.source"
+          },
+          "routes": [
+            {
+              "when": {
+                "field": "data.source",
+                "eq": "official_registry"
+              },
+              "next": "review"
+            },
+            {
+              "when": {
+                "exhausted": "research"
+              },
+              "next": "refer"
+            },
+            {
+              "otherwise": true,
+              "next": "research_name",
+              "retry": "research"
+            }
+          ]
+        },
+        "cannot_verify": {
+          "save": {
+            "reason": "data.research_reason"
+          },
+          "next": "refer"
+        }
+      }
+    },
+    "review": {
+      "operator": "person",
+      "task": "Check the proposed legal name",
+      "required_entitlement": "client-name-review",
+      "form": {
+        "fields": [
+          {
+            "id": "name",
+            "label": "Proposed legal name",
+            "type": "text",
+            "from": "data.proposed_name",
+            "read_only": true
+          },
+          {
+            "id": "source",
+            "label": "Source type",
+            "type": "text",
+            "from": "data.source",
+            "read_only": true
+          },
+          {
+            "id": "reason",
+            "label": "Correction required",
+            "type": "text"
+          }
+        ],
+        "actions": [
+          {
+            "label": "Approve",
+            "emit": "approved"
+          },
+          {
+            "label": "Request correction",
+            "emit": "correct",
+            "require": [
+              "reason"
+            ],
+            "save": {
+              "reason": "data.feedback"
+            }
+          }
+        ]
+      },
+      "on": {
+        "approved": "accept",
+        "correct": {
+          "reset": "research",
+          "next": "research_name"
+        }
+      }
+    },
+    "accept": {
+      "terminal": true,
+      "outcome": "approved",
+      "returns": {
+        "legal_name": {
+          "from": "data.proposed_name"
+        }
+      }
+    },
+    "refer": {
+      "terminal": true,
+      "outcome": "referred",
+      "returns": {}
+    }
+  }
+}

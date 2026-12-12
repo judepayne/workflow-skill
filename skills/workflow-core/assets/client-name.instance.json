@@ -1,0 +1,43 @@
+{
+  "_id": "case-0042",
+  "revision": 2,
+  "template": {
+    "id": "validate_client_legal_name",
+    "version": 1
+  },
+  "current_state": "awaiting_validation",
+  "input": {
+    "client_ref": "client-017"
+  },
+  "data": {
+    "proposed_name": "ABL Partners LLC"
+  },
+  "skill_pins": {
+    "gather_name": "1.6.3"
+  },
+  "history": [
+    {
+      "at": "2026-03-02T09:00:00Z",
+      "event": "started"
+    },
+    {
+      "at": "2026-03-02T09:03:00Z",
+      "from": "gather_name",
+      "event": "completed",
+      "agent_run": "23cf4512",
+      "resolved_skill_version": "1.6.3"
+    }
+  ],
+  "due_at": "2026-03-04T09:03:00Z",
+  "remind_at": "2026-03-04T05:03:00Z",
+  "visit": "root-2",
+  "loops": {},
+  "child_calls": {},
+  "current_results": {},
+  "data_provenance": {
+    "proposed_name": {
+      "step": "gather_name",
+      "visit": "root-1"
+    }
+  }
+}

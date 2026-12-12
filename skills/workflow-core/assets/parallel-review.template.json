@@ -1,0 +1,149 @@
+{
+  "id": "parallel_client_review",
+  "version": 1,
+  "start_inputs": {
+    "client_ref": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "start_state": "gather_name",
+  "states": {
+    "gather_name": {
+      "operator": "agent",
+      "task": "Find the client's official legal entity name",
+      "skill": "gather_client_name_skill",
+      "skill_version": "1.6.2-1.6.4",
+      "inputs": {
+        "client_ref": {
+          "from": "input.client_ref"
+        }
+      },
+      "outputs": {
+        "legal_name": {
+          "type": "string",
+          "save_to": "data.proposed_name"
+        }
+      },
+      "on": {
+        "completed": "parallel_review"
+      }
+    },
+    "parallel_review": {
+      "operator": "parallel",
+      "branches": {
+        "legal": {
+          "start_state": "review",
+          "states": {
+            "review": {
+              "operator": "person",
+              "task": "Review the proposed legal name for Legal",
+              "required_entitlement": "legal-review",
+              "form": {
+                "fields": [
+                  {
+                    "id": "proposed_name",
+                    "label": "Proposed legal name",
+                    "type": "text",
+                    "from": "data.proposed_name",
+                    "read_only": true
+                  },
+                  {
+                    "id": "reason",
+                    "label": "Reason for rework",
+                    "type": "text"
+                  }
+                ],
+                "actions": [
+                  {
+                    "label": "Approve",
+                    "emit": "approved"
+                  },
+                  {
+                    "label": "Request changes",
+                    "emit": "rejected",
+                    "require": [
+                      "reason"
+                    ],
+                    "save": {
+                      "reason": "data.legal_feedback"
+                    }
+                  }
+                ]
+              },
+              "on": {
+                "approved": "succeeded",
+                "rejected": "rework"
+              }
+            },
+            "rework": {
+              "operator": "agent",
+              "task": "Correct the legal name using Legal's feedback",
+              "skill": "gather_client_name_skill",
+              "skill_version": "1.6.2-1.6.4",
+              "inputs": {
+                "client_ref": {
+                  "from": "input.client_ref"
+                },
+                "reviewer_feedback": {
+                  "from": "data.legal_feedback"
+                }
+              },
+              "outputs": {
+                "legal_name": {
+                  "type": "string",
+                  "save_to": "data.proposed_name"
+                }
+              },
+              "on": {
+                "completed": "review"
+              }
+            },
+            "succeeded": {
+              "terminal": true
+            }
+          }
+        },
+        "finance": {
+          "start_state": "review",
+          "states": {
+            "review": {
+              "operator": "person",
+              "task": "Review the proposed legal name for Finance",
+              "required_entitlement": "finance-review",
+              "form": {
+                "fields": [
+                  {
+                    "id": "proposed_name",
+                    "label": "Proposed legal name",
+                    "type": "text",
+                    "from": "data.proposed_name",
+                    "read_only": true
+                  }
+                ],
+                "actions": [
+                  {
+                    "label": "Approve",
+                    "emit": "approved"
+                  }
+                ]
+              },
+              "on": {
+                "approved": "succeeded"
+              }
+            },
+            "succeeded": {
+              "terminal": true
+            }
+          }
+        }
+      },
+      "on": {
+        "completed": "reviews_complete"
+      }
+    },
+    "reviews_complete": {
+      "terminal": true
+    }
+  }
+}

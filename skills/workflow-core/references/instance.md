@@ -1,0 +1,34 @@
+# Portable case representation
+
+Use [instance.schema.json](../assets/instance.schema.json) with date-time assertion and the exact pinned template. This is one portable representation of the [model](model.md), not a prescribed database layout. Hosts may normalize storage but must preserve the same observable evidence and results. The schema checks structure, not legal transitions, permissions, child existence or receipt authenticity.
+
+## Snapshot fields
+
+Every case contains identity, revision, immutable input, data, scheduling where applicable, history and skill pins, together with the following visit and result records:
+
+| Field | Representation |
+|---|---|
+| `visit` | Nonempty host-issued entry identifier for the current root state. Distinct from the revision and child ID. |
+| `loops` | Local loop name → `{cycle, retries_used}`. Present even when empty. Check names and limits against the local graph. |
+| `child_calls` | Durable ledger keyed by parent calling visit. Each record has `state`, `visit`, exact `template`, mapped `input`, stable intended-start `operation`, and `status`. A known child has `child`; a confirmed result has `result`. |
+| `current_results` | Calling step → accepted public result `{visit, child, template, outcome, values}`. Absence means no current result for that step. Never store private child notes here. |
+| `data_provenance` | Data key → `{step, visit}` identifying its producer. Root step paths are local IDs; parallel producers use `parallel.branch.step`. |
+| `parallel_visit` | Required by semantic validation while a parallel group is active; omitted otherwise. |
+
+Each active branch has its own `visit`, `loops`, `child_calls` and `current_results`, in addition to its `attempt`, state and scheduling. Branch ledgers belong to the enclosing `parallel_visit`; archive evidence before the join removes branch progress. Root `data_provenance` tracks shared data without erasing sibling producers. A host may instead use immutable evidence references with equivalent access checks.
+
+`status` is `intended`, `dispatched`, `completed`, `accepted` or `outcome_unknown`. An intended start may not yet have a child ID. Dispatched calls require one. Completed/accepted calls require matching child and result records. Unknown means reconciliation is required, not a business failure. A durable record can move directly from intended to completed if receipt recovery establishes the original child; these are storage stages, not additional business transitions or revision increments. Restarting dispatch does not change the parent visit, operation, child, loop budget or history.
+
+Only accepted results are current. On a fresh calling visit remove that step's prior `current_results` entry and data whose provenance still points to its prior result, retaining the original result in the ledger and history. Do not erase a field subsequently produced by a sibling. An outcome that omits a previous field cannot expose an old value to a guard, form or terminal return. Explicitly carried feedback remains separate.
+
+## Semantic and transition checks
+
+The schema deliberately cannot establish these checks; native validators and handlers must:
+
+- Match the exact template, graph, branch keys, current states, loop declarations, data declarations, primitive types and provenance. Forbid extra loop records and counters above the declared maximum.
+- Match a ledger key to its visit and the recorded step/template/input contract. Match results to the recorded child and public outcome fields exactly; no arbitrary result can become current.
+- Check active visit and branch attempt independently. A root revision change does not invalidate an untouched sibling review. Reject all-success snapshots that have not atomically joined.
+- Validate history evidence and append-only transitions. A started record precedes decisions. Each accepted transition atomically saves mappings, scheduling, evidence, route, loop changes and revision. Internal child-start receipts are not fabricated business transitions.
+- Record human `reviewed`, `submitted`, actor and time, plus `reviewed_visit` where relevant. Child evidence records calling `visit`, child, exact template, outcome and returned `values`. Route evidence records the pinned template, evaluated `tested` guards in order and `selected_route`; loop changes record `loop`, old/new cycle and counts. Never evaluate later rules against old evidence.
+
+[Case fixtures](../assets/review-client-name.instance.json), [reset](../assets/review-client-name.reset.instance.json), [fresh result](../assets/review-client-name.fresh.instance.json) and [parallel call](../assets/parallel-child.instance.json) are complete documents, unlike the abbreviated appendix projections. Fixture identities are synthetic and establish no real authority.

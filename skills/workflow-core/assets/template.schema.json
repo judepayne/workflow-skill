@@ -1,0 +1,776 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow template",
+  "$comment": "Semantic validation checks state and field references, unique action emit values, version range ordering, branch-local transitions and all-success joins. Bindings are flat references, never expressions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "start_inputs",
+    "start_state",
+    "states"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "start_inputs": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/startInput"
+      }
+    },
+    "start_state": {
+      "$ref": "#/$defs/identifier"
+    },
+    "states": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/agent"
+          },
+          {
+            "$ref": "#/$defs/person"
+          },
+          {
+            "$ref": "#/$defs/terminal"
+          },
+          {
+            "$ref": "#/$defs/parallel"
+          },
+          {
+            "$ref": "#/$defs/publicTerminal"
+          },
+          {
+            "$ref": "#/$defs/workflow"
+          },
+          {
+            "$ref": "#/$defs/decision"
+          }
+        ]
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/identifier"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/valueType"
+        }
+      }
+    },
+    "loops": {
+      "$ref": "#/$defs/loops"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valueType": {
+      "enum": [
+        "string",
+        "number",
+        "integer",
+        "boolean"
+      ]
+    },
+    "binding": {
+      "type": "string",
+      "pattern": "^(input|data)\\.[A-Za-z_][A-Za-z0-9_-]*$"
+    },
+    "dataBinding": {
+      "type": "string",
+      "pattern": "^data\\.[A-Za-z_][A-Za-z0-9_-]*$"
+    },
+    "skillSelector": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\+|-(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))?$"
+    },
+    "startInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "required"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/valueType"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^(?:(?:input|data)\\.[A-Za-z_][A-Za-z0-9_-]*|loop\\.[A-Za-z_][A-Za-z0-9_-]*\\.retries_used)$"
+        },
+        "optional": {
+          "type": "boolean"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "save_to"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/valueType"
+        },
+        "save_to": {
+          "$ref": "#/$defs/dataBinding"
+        }
+      }
+    },
+    "transitions": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/transition"
+      },
+      "minProperties": 1
+    },
+    "completedTransition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completed"
+      ],
+      "properties": {
+        "completed": {
+          "$ref": "#/$defs/transition"
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "task",
+        "skill",
+        "skill_version",
+        "inputs",
+        "outputs",
+        "on"
+      ],
+      "properties": {
+        "operator": {
+          "const": "agent"
+        },
+        "task": {
+          "$ref": "#/$defs/text"
+        },
+        "skill": {
+          "$ref": "#/$defs/text"
+        },
+        "skill_version": {
+          "$ref": "#/$defs/skillSelector"
+        },
+        "inputs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/input"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/output"
+          }
+        },
+        "on": {
+          "$ref": "#/$defs/completedTransition"
+        }
+      }
+    },
+    "elapsedDuration": {
+      "type": "string",
+      "description": "ISO 8601 elapsed days, hours and minutes only; no calendar units or seconds.",
+      "pattern": "^P([0-9]+D(T([0-9]+H([0-9]+M)?|[0-9]+M))?|T([0-9]+H([0-9]+M)?|[0-9]+M))$"
+    },
+    "deadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after_entry"
+      ],
+      "properties": {
+        "after_entry": {
+          "$ref": "#/$defs/elapsedDuration"
+        },
+        "remind_before": {
+          "$ref": "#/$defs/elapsedDuration"
+        },
+        "escalate_to": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "type": {
+          "const": "text"
+        },
+        "from": {
+          "$ref": "#/$defs/binding"
+        },
+        "read_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "emit"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "emit": {
+          "$ref": "#/$defs/identifier"
+        },
+        "require": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "save": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/dataBinding"
+          }
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fields",
+        "actions"
+      ],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "task",
+        "required_entitlement",
+        "form",
+        "on"
+      ],
+      "properties": {
+        "operator": {
+          "const": "person"
+        },
+        "task": {
+          "$ref": "#/$defs/text"
+        },
+        "required_entitlement": {
+          "$ref": "#/$defs/text"
+        },
+        "deadline": {
+          "$ref": "#/$defs/deadline"
+        },
+        "form": {
+          "$ref": "#/$defs/form"
+        },
+        "on": {
+          "$ref": "#/$defs/transitions"
+        }
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terminal"
+      ],
+      "properties": {
+        "terminal": {
+          "const": true
+        }
+      }
+    },
+    "branchGraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_state",
+        "states"
+      ],
+      "properties": {
+        "start_state": {
+          "$ref": "#/$defs/identifier"
+        },
+        "states": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/agent"
+              },
+              {
+                "$ref": "#/$defs/person"
+              },
+              {
+                "$ref": "#/$defs/terminal"
+              },
+              {
+                "$ref": "#/$defs/workflow"
+              },
+              {
+                "$ref": "#/$defs/decision"
+              }
+            ]
+          }
+        },
+        "loops": {
+          "$ref": "#/$defs/loops"
+        }
+      }
+    },
+    "parallel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "branches",
+        "on"
+      ],
+      "properties": {
+        "operator": {
+          "const": "parallel"
+        },
+        "branches": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/branchGraph"
+          }
+        },
+        "on": {
+          "$ref": "#/$defs/completedTransition"
+        }
+      }
+    },
+    "loops": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entry": {
+            "$ref": "#/$defs/identifier"
+          },
+          "max_retries": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "entry",
+          "max_retries"
+        ]
+      }
+    },
+    "returnBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/binding"
+        }
+      },
+      "required": [
+        "from"
+      ]
+    },
+    "guard": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "$ref": "#/$defs/binding"
+            },
+            "eq": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "field",
+            "eq"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exhausted": {
+              "$ref": "#/$defs/identifier"
+            }
+          },
+          "required": [
+            "exhausted"
+          ]
+        }
+      ]
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "next": {
+          "$ref": "#/$defs/identifier"
+        },
+        "when": {
+          "$ref": "#/$defs/guard"
+        },
+        "otherwise": {
+          "const": true
+        },
+        "retry": {
+          "$ref": "#/$defs/identifier"
+        },
+        "reset": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "next"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "when"
+          ],
+          "not": {
+            "required": [
+              "otherwise"
+            ]
+          }
+        },
+        {
+          "required": [
+            "otherwise"
+          ],
+          "not": {
+            "required": [
+              "when"
+            ]
+          }
+        }
+      ],
+      "not": {
+        "required": [
+          "retry",
+          "reset"
+        ]
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "singleRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "next": {
+          "$ref": "#/$defs/identifier"
+        },
+        "retry": {
+          "$ref": "#/$defs/identifier"
+        },
+        "reset": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "next"
+      ],
+      "not": {
+        "required": [
+          "retry",
+          "reset"
+        ]
+      }
+    },
+    "transition": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "$ref": "#/$defs/singleRoute"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "routes": {
+              "$ref": "#/$defs/routes"
+            }
+          },
+          "required": [
+            "routes"
+          ]
+        }
+      ]
+    },
+    "childTransition": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "next": {
+              "$ref": "#/$defs/identifier"
+            },
+            "retry": {
+              "$ref": "#/$defs/identifier"
+            },
+            "reset": {
+              "$ref": "#/$defs/identifier"
+            },
+            "save": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/identifier"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/dataBinding"
+              }
+            }
+          },
+          "required": [
+            "next"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "routes": {
+              "$ref": "#/$defs/routes"
+            },
+            "save": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/identifier"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/dataBinding"
+              }
+            }
+          },
+          "required": [
+            "routes"
+          ]
+        }
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "const": "decision"
+        },
+        "routes": {
+          "$ref": "#/$defs/routes"
+        }
+      },
+      "required": [
+        "operator",
+        "routes"
+      ]
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "const": "workflow"
+        },
+        "task": {
+          "$ref": "#/$defs/text"
+        },
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/input"
+          }
+        },
+        "on": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/childTransition"
+          }
+        }
+      },
+      "required": [
+        "operator",
+        "task",
+        "template",
+        "inputs",
+        "on"
+      ]
+    },
+    "publicTerminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "terminal": {
+          "const": true
+        },
+        "outcome": {
+          "$ref": "#/$defs/identifier"
+        },
+        "returns": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/returnBinding"
+          }
+        }
+      },
+      "required": [
+        "terminal",
+        "outcome",
+        "returns"
+      ]
+    }
+  }
+}

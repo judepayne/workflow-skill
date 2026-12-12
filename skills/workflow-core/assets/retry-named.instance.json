@@ -1,0 +1,396 @@
+{
+  "_id": "P-42",
+  "revision": 10,
+  "template": {
+    "id": "review_client_name",
+    "version": 1
+  },
+  "current_state": "research_name",
+  "visit": "V5",
+  "input": {
+    "client_ref": "TEST-42"
+  },
+  "data": {
+    "feedback": "Check the company identifier"
+  },
+  "history": [
+    {
+      "at": "2026-03-01T09:00:00Z",
+      "event": "started"
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "child_result_accepted",
+      "from": "research_name",
+      "visit": "V1",
+      "child": "C-1",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "outcome": "name_found",
+      "values": {
+        "legal_name": "ABL Partners LLC",
+        "source_type": "unofficial"
+      }
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "route_selected",
+      "from": "check_evidence",
+      "visit": "D1",
+      "template": {
+        "id": "review_client_name",
+        "version": 1
+      },
+      "result_visit": "V1",
+      "tested": [
+        {
+          "index": 0,
+          "when": {
+            "field": "data.source",
+            "eq": "official_registry"
+          },
+          "value": "unofficial",
+          "matched": false
+        },
+        {
+          "index": 1,
+          "when": {
+            "exhausted": "research"
+          },
+          "value": false,
+          "matched": false
+        }
+      ],
+      "selected_route": {
+        "index": 2,
+        "next": "research_name",
+        "retry": "research"
+      },
+      "loop": "research",
+      "old_cycle": 1,
+      "new_cycle": 1,
+      "old_retries_used": 0,
+      "new_retries_used": 1
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "child_result_accepted",
+      "from": "research_name",
+      "visit": "V2",
+      "child": "C-2",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "outcome": "name_found",
+      "values": {
+        "legal_name": "ABL Partners LLC",
+        "source_type": "unofficial"
+      }
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "route_selected",
+      "from": "check_evidence",
+      "visit": "D2",
+      "template": {
+        "id": "review_client_name",
+        "version": 1
+      },
+      "result_visit": "V2",
+      "tested": [
+        {
+          "index": 0,
+          "when": {
+            "field": "data.source",
+            "eq": "official_registry"
+          },
+          "value": "unofficial",
+          "matched": false
+        },
+        {
+          "index": 1,
+          "when": {
+            "exhausted": "research"
+          },
+          "value": false,
+          "matched": false
+        }
+      ],
+      "selected_route": {
+        "index": 2,
+        "next": "research_name",
+        "retry": "research"
+      },
+      "loop": "research",
+      "old_cycle": 1,
+      "new_cycle": 1,
+      "old_retries_used": 1,
+      "new_retries_used": 2
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "child_result_accepted",
+      "from": "research_name",
+      "visit": "V3",
+      "child": "C-3",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "outcome": "name_found",
+      "values": {
+        "legal_name": "ABL Partners LLC",
+        "source_type": "official_registry"
+      }
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "route_selected",
+      "from": "check_evidence",
+      "visit": "D3",
+      "template": {
+        "id": "review_client_name",
+        "version": 1
+      },
+      "result_visit": "V3",
+      "tested": [
+        {
+          "index": 0,
+          "when": {
+            "field": "data.source",
+            "eq": "official_registry"
+          },
+          "value": "official_registry",
+          "matched": true
+        }
+      ],
+      "selected_route": {
+        "index": 0,
+        "next": "review"
+      }
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "correct",
+      "from": "review",
+      "actor": "reviewer-7",
+      "reviewed": {
+        "name": "ABL Partners LLC",
+        "source": "official_registry",
+        "reason": ""
+      },
+      "submitted": {
+        "reason": "Check the company identifier"
+      },
+      "reviewed_visit": "R3",
+      "loop": "research",
+      "old_cycle": 1,
+      "new_cycle": 2,
+      "old_retries_used": 2,
+      "new_retries_used": 0
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "child_result_accepted",
+      "from": "research_name",
+      "visit": "V4",
+      "child": "C-4",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "outcome": "name_found",
+      "values": {
+        "legal_name": "ABL Partners LLC",
+        "source_type": "unofficial"
+      }
+    },
+    {
+      "at": "2026-03-04T09:00:00Z",
+      "event": "route_selected",
+      "from": "check_evidence",
+      "visit": "D4",
+      "template": {
+        "id": "review_client_name",
+        "version": 1
+      },
+      "result_visit": "V4",
+      "tested": [
+        {
+          "index": 0,
+          "when": {
+            "field": "data.source",
+            "eq": "official_registry"
+          },
+          "value": "unofficial",
+          "matched": false
+        },
+        {
+          "index": 1,
+          "when": {
+            "exhausted": "research"
+          },
+          "value": false,
+          "matched": false
+        }
+      ],
+      "selected_route": {
+        "index": 2,
+        "next": "research_name",
+        "retry": "research"
+      },
+      "loop": "research",
+      "old_cycle": 2,
+      "new_cycle": 2,
+      "old_retries_used": 0,
+      "new_retries_used": 1
+    }
+  ],
+  "skill_pins": {},
+  "loops": {
+    "research": {
+      "cycle": 2,
+      "retries_used": 1
+    }
+  },
+  "child_calls": {
+    "V1": {
+      "state": "research_name",
+      "visit": "V1",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "input": {
+        "client_ref": "TEST-42",
+        "retry_number": 0
+      },
+      "operation": "start-V1",
+      "status": "accepted",
+      "child": "C-1",
+      "result": {
+        "visit": "V1",
+        "child": "C-1",
+        "template": {
+          "id": "research_client_legal_name",
+          "version": 1
+        },
+        "outcome": "name_found",
+        "values": {
+          "legal_name": "ABL Partners LLC",
+          "source_type": "unofficial"
+        }
+      }
+    },
+    "V2": {
+      "state": "research_name",
+      "visit": "V2",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "input": {
+        "client_ref": "TEST-42",
+        "retry_number": 1
+      },
+      "operation": "start-V2",
+      "status": "accepted",
+      "child": "C-2",
+      "result": {
+        "visit": "V2",
+        "child": "C-2",
+        "template": {
+          "id": "research_client_legal_name",
+          "version": 1
+        },
+        "outcome": "name_found",
+        "values": {
+          "legal_name": "ABL Partners LLC",
+          "source_type": "unofficial"
+        }
+      }
+    },
+    "V3": {
+      "state": "research_name",
+      "visit": "V3",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "input": {
+        "client_ref": "TEST-42",
+        "retry_number": 2
+      },
+      "operation": "start-V3",
+      "status": "accepted",
+      "child": "C-3",
+      "result": {
+        "visit": "V3",
+        "child": "C-3",
+        "template": {
+          "id": "research_client_legal_name",
+          "version": 1
+        },
+        "outcome": "name_found",
+        "values": {
+          "legal_name": "ABL Partners LLC",
+          "source_type": "official_registry"
+        }
+      }
+    },
+    "V4": {
+      "state": "research_name",
+      "visit": "V4",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "input": {
+        "client_ref": "TEST-42",
+        "retry_number": 0,
+        "reviewer_feedback": "Check the company identifier"
+      },
+      "operation": "start-V4",
+      "status": "accepted",
+      "child": "C-4",
+      "result": {
+        "visit": "V4",
+        "child": "C-4",
+        "template": {
+          "id": "research_client_legal_name",
+          "version": 1
+        },
+        "outcome": "name_found",
+        "values": {
+          "legal_name": "ABL Partners LLC",
+          "source_type": "unofficial"
+        }
+      }
+    },
+    "V5": {
+      "state": "research_name",
+      "visit": "V5",
+      "template": {
+        "id": "research_client_legal_name",
+        "version": 1
+      },
+      "input": {
+        "client_ref": "TEST-42",
+        "retry_number": 1,
+        "reviewer_feedback": "Check the company identifier"
+      },
+      "operation": "start-V5",
+      "status": "intended"
+    }
+  },
+  "current_results": {},
+  "data_provenance": {
+    "feedback": {
+      "step": "review",
+      "visit": "R3"
+    }
+  }
+}
