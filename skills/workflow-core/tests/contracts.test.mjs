@@ -177,6 +177,27 @@ test('parallel join cannot retain an input invalidated in one branch', () => {
   };
   assert.deepEqual(validateTemplate(t, [child()]), { valid: true, errors: [] });
 });
+test('a sibling snapshot cannot guarantee a join read after local child overwrite and retirement', () => {
+  const t = parallelProvenance();
+  const branches = t.states.work.branches;
+  const snapshot = repeatAction('done');
+  snapshot.form.fields[0].from = 'data.source';
+  snapshot.form.actions = [{ label: 'Keep', emit: 'keep', snapshot: { value: 'data.value' } }];
+  snapshot.on = { keep: 'done' };
+  t.states.seed.outputs.value.save_to = 'data.source';
+  branches.sibling = { start_state: 'keep', states: { keep: snapshot, done: { terminal: true } } };
+  // A single child visit cannot retire a result created during this branch.
+  assert.deepEqual(validateTemplate(t, [child()]), { valid: true, errors: [] });
+  const local = branches.child.states;
+  local.call.on.name_found.next = 'again';
+  local.again = repeatAction('call');
+  local.again.on.finish = 'done';
+  // Snapshot last: present. Snapshot first, then child writes, retries and
+  // omits the key: absent. One unsafe order is enough to reject the read.
+  assertUnavailable(t);
+  t.states.work.branches = { sibling: branches.sibling, child: branches.child };
+  assertUnavailable(t);
+});
 test('independent parallel branch producers remain valid on a later child visit', () => {
   const t = parallelProvenance();
   t.states.work.branches.sibling = {

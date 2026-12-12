@@ -1,0 +1,99 @@
+{
+  "id": "review_with_snapshot", "version": 1,
+  "start_inputs": {"client_ref": {"type": "string", "required": true}},
+  "start_state": "research",
+  "loops": {"corrections": {"entry": "correct", "max_retries": 2}},
+  "states": {
+    "research": {
+      "operator": "agent", "task": "Find a candidate name",
+      "skill": "gather_client_name_skill", "skill_version": "1.6.3",
+      "inputs": {"client_ref": {"from": "input.client_ref"}},
+      "outputs": {"legal_name": {"type": "string", "save_to": "data.name"}},
+      "on": {"completed": "review"}
+    },
+    "review": {
+      "operator": "person", "task": "Review the proposed name", "required_entitlement": "legal-review",
+      "form": {
+        "fields": [
+          {"id": "client", "label": "Client reference", "type": "text", "from": "input.client_ref", "read_only": true},
+          {"id": "proposal", "label": "Current proposal", "type": "text", "from": "data.name", "read_only": true},
+          {"id": "reason", "label": "Reason for rejection", "type": "text"}
+        ],
+        "actions": [
+          {"label": "Approve", "emit": "approved"},
+          {"label": "Reject", "emit": "rejected", "require": ["reason"], "save": {"reason": "data.feedback"}, "snapshot": {"proposal": "data.previous"}}
+        ]
+      },
+      "on": {"approved": "approved", "rejected": "budget"}
+    },
+    "budget": {
+      "operator": "decision", "routes": [
+        {"when": {"exhausted": "corrections"}, "next": "investigate"},
+        {"otherwise": true, "next": "correct", "retry": "corrections"}
+      ]
+    },
+    "correct": {
+      "operator": "agent", "task": "Apply supported reviewer feedback to the rejected proposal",
+      "skill": "correct_client_name", "skill_version": "2.0.1",
+      "inputs": {"proposed_name": {"from": "data.previous"}, "reviewer_feedback": {"from": "data.feedback"}},
+      "outputs": {
+        "legal_name": {"type": "string", "save_to": "data.name"},
+        "supported": {"type": "boolean", "save_to": "data.supported"}
+      },
+      "on": {"completed": {"routes": [
+        {"when": {"field": "data.supported", "eq": true}, "next": "return_review"},
+        {"otherwise": true, "next": "investigate"}
+      ]}}
+    },
+    "return_review": {
+      "operator": "person", "task": "Compare the previous and current proposals", "required_entitlement": "legal-review",
+      "form": {
+        "fields": [
+          {"id": "client", "label": "Client reference", "type": "text", "from": "input.client_ref", "read_only": true},
+          {"id": "prior", "label": "Previously rejected", "type": "text", "from": "data.previous", "read_only": true},
+          {"id": "feedback", "label": "Previous feedback", "type": "text", "from": "data.feedback", "read_only": true},
+          {"id": "proposal", "label": "Current proposal", "type": "text", "from": "data.name", "read_only": true},
+          {"id": "reason", "label": "Reason for rejection", "type": "text"}
+        ],
+        "actions": [
+          {"label": "Approve", "emit": "approved"},
+          {"label": "Reject", "emit": "rejected", "require": ["reason"], "save": {"reason": "data.feedback"}, "snapshot": {"proposal": "data.previous"}}
+        ]
+      },
+      "on": {"approved": "approved", "rejected": "budget"}
+    },
+    "investigate": {
+      "operator": "person", "task": "Investigate the discrepancy", "required_entitlement": "client-name-review",
+      "form": {
+        "fields": [
+          {"id": "client", "label": "Client reference", "type": "text", "from": "input.client_ref", "read_only": true},
+          {"id": "prior", "label": "Last rejected proposal", "type": "text", "from": "data.previous", "read_only": true},
+          {"id": "feedback", "label": "Last feedback", "type": "text", "from": "data.feedback", "read_only": true},
+          {"id": "findings", "label": "Findings", "type": "text"},
+          {"id": "revision", "label": "Revised name", "type": "text"}
+        ],
+        "actions": [
+          {"label": "Resolved", "emit": "resolved", "require": ["findings", "revision"], "save": {"findings": "data.findings", "revision": "data.revised"}},
+          {"label": "Unable to resolve", "emit": "unresolved", "require": ["findings"], "save": {"findings": "data.findings"}}
+        ]
+      },
+      "on": {"resolved": "final_review", "unresolved": "unresolved"}
+    },
+    "final_review": {
+      "operator": "person", "task": "Review the investigation result", "required_entitlement": "legal-review",
+      "form": {
+        "fields": [
+          {"id": "client", "label": "Client reference", "type": "text", "from": "input.client_ref", "read_only": true},
+          {"id": "prior", "label": "Previously rejected", "type": "text", "from": "data.previous", "read_only": true},
+          {"id": "findings", "label": "Findings", "type": "text", "from": "data.findings", "read_only": true},
+          {"id": "proposal", "label": "Revised proposal", "type": "text", "from": "data.revised", "read_only": true},
+          {"id": "reason", "label": "Reason for rejection", "type": "text"}
+        ],
+        "actions": [{"label": "Approve", "emit": "approved"}, {"label": "Reject", "emit": "rejected", "require": ["reason"], "save": {"reason": "data.final_reason"}}]
+      },
+      "on": {"approved": "approved", "rejected": "unresolved"}
+    },
+    "approved": {"terminal": true},
+    "unresolved": {"terminal": true}
+  }
+}

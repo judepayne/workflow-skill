@@ -1,0 +1,19 @@
+{
+  "template": "review-snapshot.template.json",
+  "mappings": [
+    {"id":"first-rejection", "state":"review", "event":"rejected", "reviewed":{"client":"X","proposal":"A"}, "submitted":{"reason":"First"}, "writes":{"previous":"A","feedback":"First"}},
+    {"id":"second-rejection", "state":"return_review", "event":"rejected", "reviewed":{"client":"X","prior":"A","feedback":"First","proposal":"B"}, "submitted":{"reason":"Second"}, "writes":{"previous":"B","feedback":"Second"}},
+    {"id":"unchanged-rejection", "state":"return_review", "event":"rejected", "reviewed":{"client":"X","prior":"B","feedback":"Second","proposal":"B"}, "submitted":{"reason":"Third"}, "writes":{"previous":"B","feedback":"Third"}},
+    {"id":"approval-no-copy", "state":"review", "event":"approved", "reviewed":{"client":"X","proposal":"A"}, "submitted":{}, "writes":{}},
+    {"id":"spoofed-display", "state":"review", "event":"rejected", "reviewed":{"client":"X","proposal":"A"}, "submitted":{"proposal":"A","reason":"First"}, "error":"invalid submission"},
+    {"id":"missing-evidence", "state":"review", "event":"rejected", "reviewed":{"client":"X"}, "submitted":{"reason":"First"}, "error":"invalid review evidence"},
+    {"id":"wrong-type", "state":"review", "event":"rejected", "reviewed":{"client":"X","proposal":42}, "submitted":{"reason":"First"}, "error":"invalid review evidence"},
+    {"id":"blank-reason", "state":"review", "event":"rejected", "reviewed":{"client":"X","proposal":"A"}, "submitted":{"reason":"  "}, "error":"required"}
+  ],
+  "sequences": [
+    {"id":"changed", "initial":"A", "corrections":["B","C"], "comparisons":[["A","B"],["B","C"]], "used":2, "afterNextReject":"investigate"},
+    {"id":"unchanged", "initial":"A", "corrections":["B","B"], "comparisons":[["A","B"],["B","B"]], "used":2, "afterNextReject":"investigate"},
+    {"id":"unsupported-first", "initial":"A", "corrections":[null], "comparisons":[], "used":1, "end":"investigate"},
+    {"id":"unsupported-second", "initial":"A", "corrections":["B",null], "comparisons":[["A","B"]], "used":2, "end":"investigate"}
+  ]
+}

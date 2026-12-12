@@ -13,7 +13,7 @@ Follow the summary with a short comparison for the proposed scope. Include rows 
 | A returning author can reopen a published definition | A public child contract is available; no full definition read was located | Child calls can be designed. Revision needs an authorized source lookup. |
 | An unattended agent corrects a proposal | Interactive chat works; the background worker uses fixed responses | The review loop can be tested in simulation. Real correction remains unproved. |
 
-Trace an existing list/read request, a mutation, and a background run from verified identity to the decision that protects the resource. Use those precedents to map the proposed operations. Use one row per distinct decision (capability lookup, publication/version discovery, exact authoring-definition read, validate, preview, publish, start, case list/read, review, child-contract lookup, child start/result acceptance, dispatch, notify, recover); do not infer write permission from read access.
+Trace an existing list/read request, a mutation, and a background run from verified identity to the decision that protects the resource. Use those precedents to map the proposed operations. Use one row per distinct decision (mode read/change, capability lookup, publication/version discovery, exact authoring-definition read, draft save/resume/export, validate, preview, publish, start, case list/read, evidence, offer, confirmation, review, child-contract lookup, child start/result acceptance, dispatch, notify, recover); do not infer write permission from read access.
 
 | Operation | Caller / represented user | Action and resource | Where and when the host checks | Evidence / status | Question, owner or test |
 |---|---|---|---|---|---|
@@ -22,6 +22,8 @@ Trace an existing list/read request, a mutation, and a background run from verif
 Mark evidence **verified in code** (cite a path and symbol/test), **developer-confirmed** (record scope and source), or **unresolved**. If observed code and stated policy disagree, ask which applies to the target deployment; do not pick the more permissive one. Map how decisions are obtained, not current role memberships, credentials or copied policy logic. Have the developer confirm the map in the proposal; no repository writes during assessment.
 
 ## Gather evidence and ask only what inspection cannot settle
+
+Include [channel policy](channels.md) and [screen layout](screens.md) in the map. Identify the owner and enforcement point for scoped mode changes by administrators and authorized admin agents. Record whether the host can bind a confirmation to the actual human, not assistant-generated text. Check native preview, authorized offer access, trusted action snapshots, durable draft delivery and fresh-session resumption separately. Show the actual host component chosen for each screen region and where evidence must be withheld.
 
 | Capability | Check in the host; ask the developer where evidence ends |
 |---|---|

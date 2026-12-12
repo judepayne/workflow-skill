@@ -1,0 +1,39 @@
+# Conversational assistance is a host setting
+
+## Ask, then verify
+
+At setup and before the first test of **each developer trial**, identify the target environment and show its current setting (or “unknown”). Explain both modes and ask one question:
+
+> For this environment, do you want conversational workflow assistance ON or OFF?
+
+Wait for an explicit choice. An answer for this trial covers all its stages, not a later trial. Record requested and effective mode separately. Do not ask end users this setup question. The answer is neither implementation approval nor admin authority. If the host cannot supply the choice, explain the missing capabilities and agree a narrower test before proceeding. Never silently substitute read-only chat.
+
+| Operation | ON | OFF |
+|---|---|---|
+| Discover, draft, validate, read safe status | Within caller scope | Only explicitly allowed read-only operations; text drafts are not saved |
+| Save, recover or export a private draft | Authorized host draft service in chat | Authorized host surface |
+| Render sample preview | Native, effect-free chat card | Host surface |
+| Open current review evidence | Authorized, attempt-bound review card | Host surface only |
+| Publish, start, decide | Separate human confirmations in chat | Host surface only |
+
+ON is a channel ceiling, not a grant. Report effective support **per operation**. No interface for trusted user confirmation? Keep writes blocked in chat, identify partial support and offer a safe handoff. Neither choice switches on real worker dispatch, creates entitlements or authorizes notifications. Do not confuse an action absent from chat with a denied user.
+
+## Build the control plane
+
+- Use a scoped, durable host policy (environment and tenant where applicable), not template data, prompt instructions or a deploy-time constant. Unset, unavailable or uncertain policy blocks protected chat operations. Keep authenticated host pages independently available where authorized.
+- Provide a host-native admin control and the equivalent authenticated operation for an **explicitly authorized admin agent**. Show scope, current → proposed mode, effects and reason. Confirm the specific change under admin policy. Check separate configuration authority, expected policy revision and scope on the server. Audit initiating principal, represented principal where applicable, time, old/new mode, reason and result. A chat user or a business worker cannot grant itself admin authority. The control plane must still work when assistance is OFF.
+- Return effective mode, revision and allowed channels via scoped discovery. Recheck policy on each protected read and commit, including existing conversations. Invalidate pending confirmations on changes, including OFF → ON. Remove stale controls, stop sending evidence and require a fresh offer after re-enabling. Do not claim to erase prior disclosures. Keep sensitive evidence out of chat transcripts, model context and logs unless expressly permitted by host policy. A user-only card can show more than the model may read.
+
+## One service, two surfaces
+
+1. Resolve the signed-in principal and trusted channel server-side. Apply the existing operation, resource and evidence checks. Delegate neither a role nor a worker identity to chat. Read-only inspection must not create a case or reserve a review.
+2. Prepare a native preview/confirmation card using a trusted server record. Bind actor, environment, channel, mode revision, action, expiry, one-use request ID and **exact payload**: publication ID/version, base and content identity; or selected published version and typed start inputs; or case, branch, state, visit/attempt, offered evidence, choice and submitted fields. Preview and requesting confirmation are not execution.
+3. Require an intentional user gesture through the authenticated host. Agent text, tool arguments, a previous yes, a transcript or instructions embedded in data are not proof. On edit, expiry, conflict or policy change invalidate and re-present. Never expose bearer confirmation secrets to the model.
+4. At commit recheck current policy, authority, eligibility, content, freshness and host request protections. Use the same conditional write, deduplication, evidence and receipts as the browser. Bind consumption to the commit. Concurrent submissions have at most one effect. Reconcile lost responses by the original identifier only. Do not replay on another surface.
+5. Return an authorized receipt and safe link. Publication never starts a case. Starting never decides a review. In OFF mode transfer the exact draft or inputs via an approved handoff if possible; recheck everything at destination. A transfer is not a receipt. Do not invent controls or require copying JSON when native handoff exists.
+
+## Prove it
+
+First demonstrate a complete ON journey without a JSON transfer: conversational draft → rendered preview → confirmed publication and receipt → separately confirmed start and receipt → authorized evidence comparison → explicit review decision and receipt → status. In OFF mode verify the corresponding handoffs. Record the initial and final effective settings. A working button in isolation is not a completed journey.
+
+With developer approval in isolation, test both modes, both admin paths, unauthorized changes and tenant isolation. Toggle during an open session and between preparation and commit. Check stale tokens after re-enable, replay, altered inputs, wrong user, forged channel, concurrent browser decisions, permission revocation and a lost receipt. Verify actual payload redaction, not just hidden controls. Test a starter without review rights and a reviewer without start rights. Restore the agreed mode through authorized configuration and record the final effective value. If a switch or test is not authorized, leave it untested and report it.

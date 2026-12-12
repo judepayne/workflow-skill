@@ -1,6 +1,6 @@
 # My workflows: case list and progress panel
 
-Build two linked views using the host’s existing navigation, list and detail components. The list answers “Which cases concern me, and which need me now?” The panel answers “What happened, where is the case, and what can follow?” These are shared views of running and finished cases, separate from the catalogue of definitions an author can revise.
+Follow the [screen contract](screens.md) and [visual reference](../assets/workspace.html). Build two linked views using the host’s existing navigation, list and detail components. The list answers “Which cases concern me, and which need me now?” The panel answers “What happened, where is the case, and what can follow?” These are shared views of running and finished cases, separate from the catalogue of definitions an author can revise.
 
 ## Establish scope in the assessment
 
@@ -22,7 +22,7 @@ Filter by relevance and authorization before counts and pagination. Use stable h
 
 Use the case’s exact template version, current root and branch visits, accepted history and trusted work status. Return a safe display of the process from the host. Case access need not grant access to full authoring source. Do not send a hidden graph, private results or actor details to the browser and hide them with CSS.
 
-Show the whole permitted process in sequence. A text outline with short labels is sufficient. The following illustration shows a rejected proposal returning for a fresh decision:
+Show the whole permitted process in sequence. Use the connected diagram and an equivalent accessible outline. The text below describes the information, not a substitute for the diagram in a graphical host. The following illustration shows a rejected proposal returning for a fresh decision:
 
 ```text
 Client name review · case 42 · business version 2
@@ -31,8 +31,8 @@ Done      Review · visit 1  Rejected by A. Lee · 09:18 UTC
 Done      Correct name      Completed by correction agent
 → HERE    Review · visit 2  Waiting on me · due Thursday 14:00 UTC
   If approved               Finish: name validated
-  If rejected               Return to correction, then a fresh review
-  If correction unsupported Refer for manual investigation
+  If rejected               Use last correction (1 of 2 used), then fresh review if supported
+  If unsupported/exhausted  Open a human investigation task
 ```
 
 - **Done:** show each completed visit with its recorded result, time and permitted human or agent attribution. A rejection completes a visit, not the case. Distinguish a role from the actual reviewer, and an automatic decision from a human one. If identity is restricted, omit it or say “Reviewer hidden”. Never infer an actor from the current role, initiator or last editor.
@@ -46,4 +46,4 @@ Use the host’s subdued, legible text colour for completed visits (for example,
 
 Use synthetic identities. Open the same case as an eligible reviewer and a permitted observer. Check their different lists and labels, then have a colleague complete the task. Refresh both views and verify that the action disappears and the recorded result appears with only permitted attribution. Repeat after revocation, with a restricted child and with a hidden case on a later page. Check direct links and response payloads as well as visible text.
 
-Exercise rejection and fresh review, simultaneous active branches, one completed sibling, an overdue task, a blocked or uncertain step, conditional alternatives and a finished case. Publish a newer template and confirm the old case still displays its own route. Check the outline without colour and with a keyboard. Record the views actually exercised, not just the underlying API results.
+Exercise rejection and fresh review, simultaneous active branches, one completed sibling, an overdue task, a blocked or uncertain step, conditional alternatives and a finished case. Publish a newer template and confirm the old case still displays its own route. Check the outline without colour and with a keyboard. Select from each filter, refresh and return from a review. Assert filter, selection and scroll persist, including when the selected row legitimately leaves the filter. Record the views actually exercised, not just the underlying API results.

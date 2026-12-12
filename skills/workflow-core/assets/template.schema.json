@@ -299,6 +299,13 @@
           },
           "uniqueItems": true
         },
+        "snapshot": {
+          "description": "Read-only field ID to data target. Copy from the trusted offer on this action, never the submission.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/dataBinding" }
+        },
         "save": {
           "type": "object",
           "propertyNames": {

@@ -2,6 +2,14 @@
 
 Use this checklist for the generated host integration, not as permission to operate a live system. Follow the host's development and release conventions. Run acceptance in an isolated test environment with fixture identities, test records, controlled clocks and simulated effects; use approved sandboxes when testing real host adapters. Do not send real reminders, launch production agents, or change external business records to demonstrate readiness.
 
+## Trial entry and required checks
+
+Before the first test confirm the developer’s explicit ON/OFF choice for this trial and verify effective mode. If missing, ask and wait per [channels](channels.md). Do not count an earlier trial or policy default as an answer.
+
+- Run the [channel tests](channels.md#prove-it) and [screen checks](screens.md#5-acceptance-evidence) with recorded evidence. No silent read-only fallback.
+- Run the [snapshot supplement](../../workflow-core/references/conformance-inventory.md#snapshot-supplement) through the shared host operations. Test stale offers, prior values after reload and unchanged proposals. Preview must not advance a real case. Test disabled capability reporting if support is partial.
+- On returning-author handoff, actually retrieve the draft in a fresh conversation or round-trip the user-held content. An inaccessible workspace path fails delivery.
+
 ## Separate the evidence
 
 - **Skill quality:** check instructions, links and examples for clarity and consistency. The core reference CLI and its tests exercise reference material only. Neither a static skill score nor a passing reference test certifies the installed host.

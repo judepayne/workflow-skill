@@ -1,6 +1,6 @@
 # Build the review renderer in the host’s UI
 
-The renderer turns a workflow form into a review page. Build it once in the host application. Workflow authors choose fields and actions; they do not choose a web framework or write CSS.
+Use the [screen contract](screens.md) for layout, conditional requirements and returning reviews. The renderer turns a workflow form into a review page. Build it once in the host application. Workflow authors choose fields and actions; they do not choose a web framework or write CSS.
 
 ## 1. Find the host’s UI conventions
 
@@ -21,6 +21,8 @@ If the guide prescribes one component but the maintained form uses another, show
 After approval, map declared fields and actions to the agreed host components. For example, a read-only proposed name uses the host’s read-only field; a required rejection reason uses its labelled input and validation message. Reuse the existing layout and styling method. Do not add a second UI framework or create template-specific CSS, page components or routes. Preview uses the same renderer with sample data, submission disabled and no side effects.
 
 In an isolated host, open the reference form and **two different workflow forms** in a browser, using synthetic data. Compare the normal layout, labels and actions. On a live test review, submit an action without its required field: check the error message, its association with the field, and the resulting keyboard focus. Navigate the controls without a mouse. Check the preview separately: it should show the same controls without committing a decision.
+
+Use the same authorized offer and validation in a chat card when enabled. Never expose `snapshot` as an editable input or send hidden evidence for client-side copying. Compare A/B and B/B on separate visits and verify that the new rejection reason starts blank. Keep previous feedback read-only. Flag a template that prefills the new reason for revision rather than silently altering its bindings.
 
 Record the forms exercised, the browser or browser test used, and what passed or differed. If the page could not be opened, report UI acceptance as unverified. A screenshot or JSON preview alone does not test keyboard behaviour or submission.
 

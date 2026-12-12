@@ -1,9 +1,9 @@
 ---
 name: workflow-core
-description: Use when adding workflow format support to a host or checking template, case and transition rules for child calls, guards, bounded retries and parallel joins.
+description: Use when adding workflow format support to a host or checking template, case and transition rules for child calls, trusted review snapshots, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.2.0"
+  version: "1.3.0"
   tags: "workflow, validation, conformance"
 ---
 
@@ -21,8 +21,9 @@ The [model rules](references/model.md) are the source of execution semantics. Sc
 2. Read [model.md](references/model.md). Use the canonical schemas and reject unknown structural fields. Keep each case pinned to its immutable business template version.
 3. Implement pure `validate_template(document, exact_child_contracts)` checks: schema, local graphs, declarations, typed mappings, outcome coverage, ordered guards and finite retry cycles. The reference CLI accepts local child documents; a publishing host must separately retrieve the exact immutable published contract using authorized discovery. Local files cannot prove publication, availability or caller permissions.
 4. Implement `validate_instance(document, pinned_template)` using the instance schema and exact template. Validate types, states, visits, branches, schedules, pins, counters, provenance and public results. A legal snapshot does not prove that a transition to it was legal. Keep trusted identity, review snapshots, child receipts and recovery authority on the host side.
-5. Adapt [conformance cases](references/case-format.md) and the supplemental [business revision/correction suite](assets/revision-conformance-cases.json) to native validators and handlers. Use the [conformance inventory](references/conformance-inventory.md) to report unsupported or unexecuted checks separately from passes. Fixture checks validate test data and expected snapshots only; applying an expected result is not testing a handler. Run transition vectors against real shared code when available, then exercise host crash, authorization and conflict boundaries separately. Use synthetic identities and simulated effects.
-6. Report changed files, commands, supported capabilities, failures and unexecuted host tests. Explicitly label simulations and document-only checks. Leave represented-user policy, retention and uncertain-action recovery evidence to the host.
+5. Implement [trusted snapshots](references/model.md#trusted-review-snapshots) from server-held review evidence, not the submitted form. Test the [review example](assets/review-snapshot.template.json) against the [snapshot vectors](assets/snapshot-cases.json). The [pure mapping helper](scripts/review-mappings.mjs) illustrates only candidate writes, not authorization or commit.
+6. Adapt [conformance cases](references/case-format.md) and the supplemental [business revision/correction suite](assets/revision-conformance-cases.json) to native validators and handlers. Use the [conformance inventory](references/conformance-inventory.md) to report unsupported or unexecuted checks separately from passes. Fixture checks validate test data and expected snapshots only; applying an expected result is not testing a handler. Run transition vectors against real shared code when available, then exercise host crash, authorization and conflict boundaries separately. Use synthetic identities and simulated effects.
+7. Report changed files, commands, supported capabilities, failures and unexecuted host tests. Explicitly label simulations and document-only checks. Leave represented-user policy, retention and uncertain-action recovery evidence to the host.
 
 ## Linked assets
 

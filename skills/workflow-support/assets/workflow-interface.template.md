@@ -25,13 +25,22 @@ Clients use only the host-approved locators listed here for the model, schemas a
 | --- | --- | --- | --- | --- |
 | Workflow model | <alpha model documentation revision> | <locator> | <requirements> | <status; evidence> |
 | Template/case schemas | <canonical template.schema.json and instance.schema.json; asset revisions> | <locators> | <requirements> | <status; evidence> |
-| Safe examples/conformance | <conformance-cases.json, client-name, parallel-review and research-client-name/review-client-name assets; revisions> | <locators> | <requirements> | <status; evidence> |
+| Safe examples/conformance | <authorized reference examples including initial/return review snapshots, correction outcomes, parallel and child cases; revisions> | <locators> | <requirements> | <status; evidence> |
 | Current scoped capabilities and session facts | <scope, as-of/revision, completeness and execution contexts> | <combined authorized response, or explicit guide-to-catalogue/session lookup mechanisms> | <caller scope; safe restricted-metadata/escalation route> | <per-capability status; evidence> |
 | Publication catalogue and versions | <visible definitions, stable IDs, descriptions/titles where supported, exact business versions and lifecycle status> | <authorized search/picker/browse locator or unavailable> | <discovery permission; distinct from case read/initiation> | <status; filters, ordering, pagination and incomplete-result signal> |
 | Exact authoring definitions | <complete source for exact published ID/business version, content identity/receipt where available> | <authorized definition read/export locator or unavailable> | <definition-read permission; not inferred from contract access> | <status; blocked revision journeys> |
 | Published child contracts | <exact template ID/version, required/optional inputs and per-outcome returned names/types> | <authorized contract-read operation/locator or unavailable> | <contract discovery permission, distinct from child start/read> | <status; evidence> |
 
 Use synthetic examples without personal data or business secrets. Identify which examples are supported by the current partial setup. No development skill installation is required to consume these resources.
+
+## Channels and evidence
+
+- Effective conversational mode, scope and revision: <authorized current lookup; mode is not a grant>. For each operation identify channel, resource, effective caller permission or unknown, and what is rechecked at commit. Separate review eligibility, initiation, publication, evidence and configuration rights.
+- Trusted confirmation: <actual controls and stages, exact binding, expiry, conflicts, deduplication, receipt/readback>. Distinguish displayed digest prefixes from full identity. Explain version selection and first-visit release pinning.
+- Draft storage, resume and export: <approved access-checked locator or portable text fallback>. Show how to resume without previous conversation access.
+- Evidence: <monitor vs offer vs restricted history; model-visible vs human-only fields; redactions, attribution and source of recorded release/authority>. State whether a result is unknown, restricted or absent. Do not include privileged procedures.
+- Presentation: <real page names, navigation and controls; preview forms, diagram, sample scenarios and limitations>. Document only observed interactions, not inferred prompts.
+- Model: <trusted action snapshot support, validation and execution separately; approved examples and semantics, not just JSON Schema>. For each release identify normative behaviour vs illustrations and examples.
 
 ## Typed capability facts
 
@@ -46,7 +55,7 @@ Use synthetic examples without personal data or business secrets. Identify which
 
 ## Operations
 
-Inventory scoped capability lookup, publication search/version resolution, exact definition read, validate, preview, publish, start, case read/list and event/review submission capabilities, plus child-contract lookup and child execution/result acceptance with explicit availability for each. Use actual installed names and approved invocation locators, not assumed names. For a missing capability, write `unavailable` and its blocker; do not invent an invocation. Identify worker-only operations as not client-callable.
+Inventory scoped capability and channel lookup, publication search/version resolution, exact definition read, draft save/resume/export, validate, preview, publish, start, case read/list, authorized evidence, review offer, confirmation and event/review submission capabilities, plus child-contract lookup and child execution/result acceptance with explicit availability for each. Use actual installed names and approved invocation locators, not assumed names. For a missing capability, write `unavailable` and its blocker; do not invent an invocation. Identify worker-only operations as not client-callable.
 
 | Capability | Actual operation name and approved locator | Caller (client/worker) | Status | Evidence / remaining check |
 | --- | --- | --- | --- | --- |
@@ -72,7 +81,7 @@ Repeat this contract block for each operation, including partial or unavailable 
 
 - Returning-author revision: <find visible publication without case access, disambiguate exact base/version, retrieve full source and verify identity, semantic diff, validate/preview, new immutable publication; cases/examples/contracts are not authoring source; existing cases stay pinned>
 - Scope and errors: <definition discovery/read distinct from publication/initiation/review/operations/case evidence; recheck retrieval and writes; distinguish conflict, superseded base, immutable duplicate, incomplete search, technical failure and unsupported read; masked denial means not visible to caller, not globally absent>
-- Surface handoff: <read-only chat to approved write-capable draft/import/publication surface, exact reviewed draft identity and authorized publication readback; no arbitrary filesystem/storage fallback; no implicit start>
+- Surface handoff: <ON confirmation and OFF handoff per action; approved draft/import surface, exact identity and receipt checks; no arbitrary filesystem/storage fallback; no implicit start>
 - Missing dependency and resumption: <host-approved capability request/approval route or portable brief, durable authorized draft reference/user-held summary with exact base and unresolved gates; after approval rediscover actual ID/release/contracts/worker authority and revalidate before fresh consent>
 - Exact child contracts: <how validation checks the pinned version's inputs, every outcome and per-outcome mappings; no caller-supplied completion or silent version substitution>
 - Routing and retries: <supported typed guards, ordered first match/final otherwise, inline/named decision parity, budget/zero-retry semantics, human-only reset and branch-local cycles; no scripts or hidden fallback>

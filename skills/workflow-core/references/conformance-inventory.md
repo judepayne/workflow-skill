@@ -24,6 +24,12 @@ Counts inventory obligations, not independently executed host tests. Native adap
 
 The local Node suite uses Draft 2020-12 Ajv with `ajv-formats` enabled. Merely recognizing the `format` keyword is not assurance that another library asserts it. Test valid timestamps and malformed/impossible dates explicitly; unknown format or annotation-only validation must not silently count as enforcement.
 
+## Snapshot supplement
+
+Also run [snapshot-cases.json](../assets/snapshot-cases.json) against its [template](../assets/review-snapshot.template.json). This is a focused projection, not a full instance suite. `mappings` gives trusted offered values, untrusted submitted fields and expected writes (without `data.`) or an error with no writes. In `sequences`, reject the current proposal for each correction, supplying distinct feedback. Strings stand for synthetic supported outputs; null means **inject a valid unsupported result with a distinct unusable name (the investigator must see the rejected value, not that output)**, not a null output. Compare previous/current pairs, used retries and the destination, including one additional rejection when indicated. These are not assertions about real skill behaviour.
+
+Native acceptance also requires fresh server evidence per visit, atomically unchanged cases on stale, duplicate, denied or invalid decisions, correct provenance after a sibling commits, two different offers for one attempt (first accepted decision must use its own evidence and close both), and an investigation with either findings-only closure or findings and a revised proposal for one final review. No reset or extra correction. See [snapshot tests](../tests/snapshot.test.mjs) for negative template mutations.
+
 ## Reporting coverage
 
 For each suite, section and ID report `passed`, `failed`, `unsupported`, or `not run`, with evidence classified as structural, pure semantic, expected-fixture integrity, native handler, native storage/integration, simulated dispatch, or real external execution. Map native diagnostics to vector categories and report any unverified diagnostic comparisons. State adapter limitations, unimplemented operations, omitted boundary/dispatch checks and date/time configuration explicitly. Neither inventory completeness nor applying expected documents establishes a native result.
