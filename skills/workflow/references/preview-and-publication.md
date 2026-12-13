@@ -6,6 +6,15 @@ Use the installed validator, not schema inspection alone. Explain specific error
 
 For cooperating workflows validate each child and check the parent against its exact published contract: required and optional inputs, types, every outcome, returned fields, mappings and destinations. A draft pair is provisional. Publish a missing child only after its own confirmation, retrieve the published contract, then revalidate and re-preview the affected parent before seeking separate approval. A changed child version requires a changed reference, not an implicit upgrade.
 
+## Business walkthrough
+
+Do this before presenting a new or revised candidate as ready, and repeat affected checks against the exact version offered for publication. If only a portable draft exists, check that document and label what remains unverified. A static review needs no authority to save, simulate or execute.
+
+1. **Count the longest permitted path.** Starting at the actual start state, follow each applicable guard in order. For every bounded operation, tally calls separately from committed retry edges. Include a direct first entry, returns, zero budget, exhaustion and any reset. Compare to the user’s limit per case or cycle. State where the last rejection goes.
+2. **Inspect every handoff.** Could a reviewer distinguish two cases with identical proposals? Check an authorized stable subject reference, actual field sources, required edits, snapshot and next destination on each visit. Do not add restricted data to fix an ambiguous form.
+3. **Trace every exit backwards.** For each incoming route, follow each terminal return to the last writer on that path and the exact value approved. Test with distinct values: agent A, corrected B, unusable U, investigator C. A final approval of C must not return B or U, even if they are valid strings and the outcome is shared. On failure, omit unverified business results unless an explicit contract requires clearly distinguished failure data. Check the consumer too.
+4. **Report the result briefly.** Explain a mismatch in business terms. Correct within the author’s request or ask one unresolved question; do not silently change policy. After edits repeat the trace and validation. A request to check only does not authorize edits. Give the detailed trace on request.
+
 ## Preview without effects
 
 Use only a documented effect-free operation in the authorized channel. No publication, case or child creation, dispatch, notification or business write. If preview is browser-only, guide the user there. If unavailable or denied, say so. Label a conversational walkthrough as illustrative. Distinguish static sample forms, rendered process views, simulated traces and observed execution.

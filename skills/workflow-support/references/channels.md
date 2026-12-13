@@ -13,7 +13,7 @@ Wait for an explicit choice. An answer for this trial covers all its stages, not
 | Discover, draft, validate, read safe status | Within caller scope | Only explicitly allowed read-only operations; text drafts are not saved |
 | Save, recover or export a private draft | Authorized host draft service in chat | Authorized host surface |
 | Render sample preview | Native, effect-free chat card | Host surface |
-| Open current review evidence | Authorized, attempt-bound review card | Host surface only |
+| Inspect or open current review | User-scoped reads where permitted; authorized, attempt-bound review card | Host surface only |
 | Publish, start, decide | Separate human confirmations in chat | Host surface only |
 
 ON is a channel ceiling, not a grant. Report effective support **per operation**. No interface for trusted user confirmation? Keep writes blocked in chat, identify partial support and offer a safe handoff. Neither choice switches on real worker dispatch, creates entitlements or authorizes notifications. Do not confuse an action absent from chat with a denied user.
@@ -26,11 +26,17 @@ ON is a channel ceiling, not a grant. Report effective support **per operation**
 
 ## One service, two surfaces
 
-1. Resolve the signed-in principal and trusted channel server-side. Apply the existing operation, resource and evidence checks. Delegate neither a role nor a worker identity to chat. Read-only inspection must not create a case or reserve a review.
+1. Resolve the signed-in principal and trusted channel server-side. Apply the existing operation, resource and evidence checks. Use the [assessed interactive permissions](host-assessment.md#interactive-delegation-before-implementation), never ambient roles or worker authority. Recheck the current task and branch for every evidence read. A previous participant, starter or sibling reviewer does not thereby gain access. Read-only inspection must not create a case or reserve a review.
 2. Prepare a native preview/confirmation card using a trusted server record. Bind actor, environment, channel, mode revision, action, expiry, one-use request ID and **exact payload**: publication ID/version, base and content identity; or selected published version and typed start inputs; or case, branch, state, visit/attempt, offered evidence, choice and submitted fields. Preview and requesting confirmation are not execution.
 3. Require an intentional user gesture through the authenticated host. Agent text, tool arguments, a previous yes, a transcript or instructions embedded in data are not proof. On edit, expiry, conflict or policy change invalidate and re-present. Never expose bearer confirmation secrets to the model.
 4. At commit recheck current policy, authority, eligibility, content, freshness and host request protections. Use the same conditional write, deduplication, evidence and receipts as the browser. Bind consumption to the commit. Concurrent submissions have at most one effect. Reconcile lost responses by the original identifier only. Do not replay on another surface.
 5. Return an authorized receipt and safe link. Publication never starts a case. Starting never decides a review. In OFF mode transfer the exact draft or inputs via an approved handoff if possible; recheck everything at destination. A transfer is not a receipt. Do not invent controls or require copying JSON when native handoff exists.
+
+### Open is not confirm
+
+Render requested live previews, publication, start and review forms inline where policy permits. Use the host’s trusted interaction state and authorized response, not a keyword list over the last utterance. “A fresh form please” can refer to an expired, unsubmitted offer. Resolve the subject, reauthorize and issue a fresh presentation; never reopen the expired offer or replay a submission. Keep unsolicited suggestions and reopened history collapsed. If intent or target is ambiguous, clarify. A required reveal step needs a policy or host reason, not a renamed button.
+
+Each effect needs its **own** human confirmation. This does not require two clicks for a single decision. A clearly labelled native action may itself confirm if the host already shows the exact evidence, input and consequence and binds that choice and payload before the gesture. Invalidate prepared choices on edits. Otherwise validate and prepare on selection, then show one explicit final confirmation with a way back. Never automatically confirm a newly prepared payload after a click on an unbound choice. See [review presentation](review-renderer.md#decision-presentation).
 
 ## Prove it
 

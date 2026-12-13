@@ -44,6 +44,14 @@ Use the supplied, already-authored [client-name template](../../workflow-core/as
 
 Race two eligible role members on the same review attempt: only the first valid commit wins, and the task disappears from everyone's eligible inbox. Reject unknown events, extra or read-only fields, control-field writes, forged actor/destination values and results from obsolete or mismatched runs. For every refusal compare the whole stored case, not just its state.
 
+### Check the real operation contract
+
+Where authorized, exercise the exact installed producer and corrector in isolation. Verify the initial value, apply a supported request, repeat it on the accepted result, then test unsupported input. Compare **exact** values, flags, subsequent offers and routes, not just types, suffixes or successful launches. Distinguish the provider result, adapter acceptance and stored value using authorized evidence. A passing UI may conceal a provider mismatch. For deterministic guarantees use a tested deterministic operation or explicit contract enforcement at the integration boundary. Preserve original receipts under host policy. Never silently repair arbitrary output, rewrite a pinned release, or route a technical violation as a business rejection. Label missing real-worker proof.
+
+### Check the conversational boundary
+
+Using the host’s normal profile, start cold with an agent capability question that does not mention workflows. Check routing to trusted release discovery, not general knowledge or guessed transformations. If the skill never loads, repair the host’s approved discovery metadata or routing rather than adding instructions inside an unseen skill. Do not relax general knowledge-source requirements. Request preview, publication, start and review, then a contextual renewal after expiry. Inspect rendered cards, clicks, evidence in actual model payloads, transcript/export handling and required citations. Verify no execution on display, no duplicate gestures without cause and no automatic display from history. Repeat by reference and by task as an eligible reviewer, a non-reviewing starter, a sibling reviewer and a revoked user. Verify the same authorization regardless of wording. Include multiple cases and test denied matches without leaking existence.
+
 ## Host boundary tests
 
 | Boundary | Required observation |
@@ -92,6 +100,8 @@ Use the core [research child](../../workflow-core/assets/research-client-name.te
 If child execution, decisions or loops are not in the approved implementation scope, record the affected tests as unavailable, verify explicit capability rejection and publish that limitation. The model remains the same; do not mark missing features as simulated working support.
 
 ## Developer walkthrough with the production skill
+
+Inspect the first saved candidate **before coaching**. Independently count actual corrections to exhaustion and trace distinct initial, corrected and investigator-approved names through the terminal returns. Check both unresolved exits. Record missed requirements separately from repairs after a user challenge. Never publish an incorrect candidate to test a hypothesis.
 
 When `workflow` is installed, guide the developer through the following now using synthetic data and a test identity. Keep confirmations explicit; installation approval is not template publication or case-start consent. If absent, record the client stage as unavailable and continue native acceptance.
 

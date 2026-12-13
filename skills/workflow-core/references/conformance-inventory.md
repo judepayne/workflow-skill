@@ -30,6 +30,12 @@ Also run [snapshot-cases.json](../assets/snapshot-cases.json) against its [templ
 
 Native acceptance also requires fresh server evidence per visit, atomically unchanged cases on stale, duplicate, denied or invalid decisions, correct provenance after a sibling commits, two different offers for one attempt (first accepted decision must use its own evidence and close both), and an investigation with either findings-only closure or findings and a revised proposal for one final review. No reset or extra correction. See [snapshot tests](../tests/snapshot.test.mjs) for negative template mutations.
 
+## Business boundaries
+
+Use [the paired fixture checks](../tests/business-boundaries.test.mjs) with the snapshot template. In the native handler, supply supported results and reject every proposal through exhaustion. Compare **correction visits / retries spent**: gated budget 2 → 2/2; direct first entry then budget 2 → 3/2; direct then budget 1 → 2/1. At zero, gated → 0/0 and direct → 1/0. Record state visits, not transport retries. None of these graphs is intrinsically invalid.
+
+For callable results compare direct approval A, corrected approval B, manual approval C and unresolved with no name. A shared terminal reading the old agent value may be type-valid but fail that business test. Use distinct sentinel values, including an unusable agent output. Do not hard-code the example's approval policy in the validator. The local checks exercise fixture bindings and routes only, not a host transition.
+
 ## Reporting coverage
 
 For each suite, section and ID report `passed`, `failed`, `unsupported`, or `not run`, with evidence classified as structural, pure semantic, expected-fixture integrity, native handler, native storage/integration, simulated dispatch, or real external execution. Map native diagnostics to vector categories and report any unverified diagnostic comparisons. State adapter limitations, unimplemented operations, omitted boundary/dispatch checks and date/time configuration explicitly. Neither inventory completeness nor applying expected documents establishes a native result.

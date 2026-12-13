@@ -36,6 +36,7 @@ Use synthetic examples without personal data or business secrets. Identify which
 ## Channels and evidence
 
 - Effective conversational mode, scope and revision: <authorized current lookup; mode is not a grant>. For each operation identify channel, resource, effective caller permission or unknown, and what is rechecked at commit. Separate review eligibility, initiation, publication, evidence and configuration rights.
+- Interactive lookup: <how to match a supplied reference as this user; fields available on list, detail and current offer; multiple matches, restrictions, delegation and refresh>. Distinguish server-only matching from revealing values to the model. Document authorized contextual renewal and what the user sees directly.
 - Trusted confirmation: <actual controls and stages, exact binding, expiry, conflicts, deduplication, receipt/readback>. Distinguish displayed digest prefixes from full identity. Explain version selection and first-visit release pinning.
 - Draft storage, resume and export: <approved access-checked locator or portable text fallback>. Show how to resume without previous conversation access.
 - Evidence: <monitor vs offer vs restricted history; model-visible vs human-only fields; redactions, attribution and source of recorded release/authority>. State whether a result is unknown, restricted or absent. Do not include privileged procedures.
@@ -52,6 +53,8 @@ Use synthetic examples without personal data or business secrets. Identify which
 | Review eligibility | <identifiers templates may require, separately from role labels, current caller grants and eligible individuals; avoid unnecessary people disclosure> |
 | Agent skills/releases | <approved identifiers/releases, purpose, typed inputs/outputs, particular operations, supported execution contexts, who may invoke and worker authority; real/simulated/disabled/unknown per capability> |
 | Execution guarantees | <model availability versus interactive execution versus unattended approval versus exact historical release launch; evidence and unresolved gates separately> |
+
+For narrow transformations give a worked example per relevant pinned release: exact input, instruction, output, support flag and route for a first request, repeated input on the prior result and an unsupported instruction. Show what is unspecified. Identify documented behaviour, actual execution evidence and any host-enforced postcondition separately. Never present a sample as the current case result.
 
 ## Operations
 

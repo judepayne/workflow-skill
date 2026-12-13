@@ -26,4 +26,10 @@ Use the same authorized offer and validation in a chat card when enabled. Never 
 
 Record the forms exercised, the browser or browser test used, and what passed or differed. If the page could not be opened, report UI acceptance as unverified. A screenshot or JSON preview alone does not test keyboard behaviour or submission.
 
+### Decision presentation
+
+Identify the subject even when two cases have the same proposal. Show the action, relevant values, entered reason and verified consequence together. Derive the consequence using the pinned routes, applicable writes and remaining budget without committing or dispatching. If a future result is unknown, show the next task and conditional alternatives. Do not promise a retry or rewrite arbitrary authored labels with string substitutions. Flag conflicting labels in preview. Put technical IDs, revisions and branch details behind accessible disclosure unless needed to distinguish cases.
+
+Use [one deliberate gesture per effect where possible](channels.md#open-is-not-confirm). Never insert an intermediate “review details” click. Test editing after preparation, cancellation with retained input, stale offers, concurrent reviewers, and a lost response. A returned receipt should describe the outcome or next work, not just an internal state key.
+
 For case access, trusted review evidence and handling submitted decisions, follow [Renderer and submission handler](web-and-workers.md#renderer-and-submission-handler).

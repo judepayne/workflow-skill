@@ -1,9 +1,9 @@
 ---
 name: workflow
-description: Use when a user asks what can be automated, wants to create, revise, preview or publish a workflow, or needs to start a case, find pending reviews or monitor progress.
+description: Use when a user asks what can be automated, wants to create, revise, preview or publish a workflow, or needs to start a case, find pending reviews or monitor progress. Also use for correction agent capabilities, repeated feedback, returning reviews and investigation forms.
 metadata:
   author: Jude Payne
-  version: "1.3.0"
+  version: "1.4.0"
   tags: "workflow, authoring, case-status"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 First distinguish **discover, draft, revise, preview, publish, start, inspect and decide**. If “set up a review” is ambiguous, ask whether to design a process or start a case. A question is not a write request. Publication never starts a case. Helping a reviewer is not making their decision.
 
-Keep replies short. Lead with the result or blocker and the next useful step. Ask **one business question at a time**. Reuse answers, do not narrate tool calls or failed experiments, and offer detail on request. Show the business effect before technical syntax. Never shorten a requested full receipt, digest or portable document.
+Keep replies short. Lead with the result or blocker and the next useful step. Ask **one business question at a time**. Reuse answers, do not narrate tool calls or failed experiments, and offer detail on request. Show the business effect before technical syntax. Never shorten a requested full receipt, digest or portable document. For a routine form request, return the host’s exact handoff alone where allowed, otherwise one short line with it. Follow host attribution policy without narrating internal manuals or repeating the form.
 
 ## Establish what this host allows
 
@@ -19,6 +19,10 @@ Keep replies short. Lead with the result or blocker and the next useful step. As
 2. Check the current **channel, operation, caller authority and resource** separately. ON permits only installed, authorized chat assistance; OFF keeps protected reviews and actions on approved host surfaces. Unknown or changed mode: withhold protected chat operations, refresh scoped capabilities and explain remaining options. Neither mode changes worker execution. Never change the setting for a user. In a developer trial only, follow the [mandatory trial question](references/guided-host-trial.md) first.
 3. Obtain the relevant authorized facts through the advertised lookups, not just operation names. Verify completeness and types. A role is not a start grant; a listed operation is not a permission; a public child contract is not source; an example is not a release guarantee. If blocked, distinguish denied, not visible, unavailable, technically failed and unverified. Continue independent checks. Do not probe hidden records.
 4. Distinguish what the record shows, what the pinned definition or policy implies, and what remains unknown. A validated document is not proof of rendering, authorization, business correctness or execution. Label synthetic or simulated results. A live conversation does not establish a real worker invocation.
+
+## Before calling a draft ready
+
+Check the **actual candidate**, not your plan. After saving, verify the exact saved revision by authorized readback or host-confirmed content identity. Run the [business walkthrough](references/preview-and-publication.md#business-walkthrough) without waiting to be asked. Count actual operations, identify the subject on every form and trace each returned value to the decision that authorized it. If the check fails or cannot be completed, say what remains open. Never treat a successful save, validation or sample rendering as proof.
 
 ## Choose the relevant guide
 
@@ -31,4 +35,4 @@ Keep replies short. Lead with the result or blocker and the next useful step. As
 
 ## Before any effect
 
-Use only documented host controls. If chat cannot act, say so **before** asking for confirmation. Preserve the exact draft or inputs in an approved handoff. Describe only verified controls, not imagined prompts. Never route around a denied operation. Require the appropriate user confirmation bound to this action and payload. A changed offer, version, permission or setting requires a fresh check. On timeout look up the original request as documented; otherwise report **outcome unknown**. Never blindly retry, create a replacement request, send a notification or promise an administrator can undo the action.
+Use only documented host controls. If chat cannot act, say so **before** asking for confirmation. Preserve the exact draft or inputs in an approved handoff. Describe only verified controls, not imagined prompts. Never route around a denied operation. Require the appropriate user confirmation bound to this action and payload. A changed offer, version, permission or setting requires a fresh check. For a requested replacement of an expired unsubmitted form, resolve the prior action and subject, then obtain a fresh authorized form without carrying over a decision. On timeout look up the original request as documented; otherwise report **outcome unknown**. Never blindly retry, create a replacement request, send a notification or promise an administrator can undo the action.

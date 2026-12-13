@@ -18,6 +18,8 @@ Use one row per relevant, visible case. Show the workflow name, safe case refere
 
 Filter by relevance and authorization before counts and pagination. Use stable host ordering, expose incomplete results, and do not leak hidden work in totals, labels, links or errors. Keep the list current after a decision, rework, completion or permission change. Recheck access on every read and submission.
 
+Support business-reference lookup consistently across permitted surfaces. Separate the reference from the internal case key. Test two cases with identical proposals, no match, a hidden reference, a denied case and multiple eligible tasks. Mask hidden records; never use a user-supplied reference as authorization.
+
 ## Open a read-only overview
 
 Use the case’s exact template version, current root and branch visits, accepted history and trusted work status. Return a safe display of the process from the host. Case access need not grant access to full authoring source. Do not send a hidden graph, private results or actor details to the browser and hide them with CSS.
@@ -35,6 +37,7 @@ Done      Correct name      Completed by correction agent
   If unsupported/exhausted  Open a human investigation task
 ```
 
+- **Counts:** a case revision, branch token or run ID is not a review number. Derive any ordinal from recorded visits with an explicit scope (e.g. Legal, this branch and cycle). Distinguish operation visits from metered retries. One direct correction plus one retry allows two corrections; “0 of 1 retries” alone obscures that. Show business counts where proven, otherwise describe the stage and known next route. Omit unsupported totals. Use the same facts in chat, forms and progress views.
 - **Done:** show each completed visit with its recorded result, time and permitted human or agent attribution. A rejection completes a visit, not the case. Distinguish a role from the actual reviewer, and an automatic decision from a human one. If identity is restricted, omit it or say “Reviewer hidden”. Never infer an actor from the current role, initiator or last editor.
 - **Here:** mark every current branch, not just the most recent event. Show the task, wait reason and next permitted action. Distinguish running, blocked, failed, overdue and outcome unknown. Link to the authenticated review only where allowed. Opening the overview must not claim work, issue a review decision, launch jobs or change the case.
 - **To do:** show remaining required steps in normal host text. Label conditional alternatives with “If …”, mark bypassed paths as not taken for that visit, and show loops as return links rather than infinitely expanding the graph. Use recorded selections, not a fresh evaluation of historical guards. Keep previous visits distinct on retries and resets. Show a parallel join as waiting for the unfinished branches. At a terminal state, show the outcome with no pending marker or residual tasks.

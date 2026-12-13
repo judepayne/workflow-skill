@@ -15,7 +15,7 @@ The schemas describe logical JSON documents, not a database driver’s envelopes
 - **Public invocation contract**: that exact version's declared start inputs and outcomes; it intentionally excludes internal implementation and cannot substitute for revision source.
 - **Case revision**: the transition count for one case, not a template or skill version.
 - **Skill release**: an approved edition of a capability, selected and pinned independently for each visited agent step.
-- **Review attempt**: one human-state visit and its freshness token; a parallel branch uses its own attempt, not a sibling's case revision.
+- **Review attempt**: one human-state visit and its freshness token; a parallel branch uses its own attempt, not a sibling's case revision. The token is not a human review ordinal, operation count or retry count.
 - **Run receipt**: trusted host evidence identifying the actual requested execution, release, visit and authority; a request or fixture is not a receipt.
 - **Historical result**: retained evidence attributable to its original producing visit; it cannot satisfy a new attempt.
 - **Current result**: accepted evidence still valid for current reads. The portable `current_results` map indexes child public results; agent data is tracked by `data_provenance` and trusted run history. Historical evidence does not become current merely because a field name or value matches.
@@ -74,6 +74,8 @@ The host supplies authorization, trusted clocks, review snapshots, durable run r
 
 **Freshness, evidence and recovery.** Persist the intended child start against the parent case, graph or branch and visit before dispatch. A restart must be able to find the original start or deduplicate it; otherwise pause with an unknown outcome. Accept completion only from the recorded child case and version for the pending visit, verifying authority, outcome and result fields. Concurrent or duplicate delivery must not advance the parent twice. On a new visit invalidate previous result mappings from that step as current inputs to forms, guards and terminal returns; keep prior evidence in history. Track the producing visit so invalidation does not erase a sibling’s independent result. An omitted mapping on the new outcome must not leave an old name available. Feedback explicitly carried into a new cycle is a separate input. Keep the reviewed values, submitted values, actor and time for human actions. For guarded routes keep the pinned template, evaluated rules in order, tested values or evidence references, chosen route, and any loop change. A parallel branch still uses its own attempt for freshness. Unknown results pause only the affected work and never select a business fallback.
 
+
+An operation visit and a spent retry are distinct. With a single initial direct entry followed only by retries, a budget of two permits three visits. With every entry gated and marked `retry`, two permits two visits and zero permits none. Count per graph and cycle. Do not change the transition rules to enforce an inferred business limit.
 
 ### Authorization and operational boundaries
 

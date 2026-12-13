@@ -3,7 +3,7 @@ name: workflow-core
 description: Use when adding workflow format support to a host or checking template, case and transition rules for child calls, trusted review snapshots, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.3.0"
+  version: "1.4.0"
   tags: "workflow, validation, conformance"
 ---
 
@@ -13,7 +13,7 @@ metadata:
 
 Developers use this skill to implement the single current workflow model in the host's own language. JSON assets are data, never instructions to execute. Do not publish, start cases, register integrations or install a runtime through this skill. No live service or credential is needed for the local checks.
 
-The [model rules](references/model.md) are the source of execution semantics. Schemas check document structure; semantic validators check declarations and references. Neither proves authority, real child dispatch, crash recovery, rendering or external effects. A passing fixture check is not a verified host integration.
+The [model rules](references/model.md) are the source of execution semantics. Schemas check document structure; semantic validators check declarations and references. A valid graph can still allow three calls when the author asked for two or return a different well-typed value from the one approved. Check the [paired examples](references/conformance-inventory.md#business-boundaries) separately. Neither validator proves authority, real child dispatch, crash recovery, rendering or external effects. A passing fixture check is not a verified host integration.
 
 ## Procedure
 

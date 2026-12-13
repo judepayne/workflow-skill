@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.3.0"
+  version: "1.4.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -21,7 +21,7 @@ Explain the route: **assess → agree scope → prove one review → test worker
 
 Read project instructions. Follow [host assessment](references/host-assessment.md) and the matching [workflow-core](../workflow-core/SKILL.md) contract. If installed separately, locate the supplied core release. If absent, request it; do not reconstruct it. Do not install, scaffold, provision or change files during assessment.
 
-- Trace real host requests from authenticated identity to resource checks. Produce the authorization map, including configuration, chat, review evidence, service identities, represented users, revocation and recovery. Show disagreements between code and policy. Never assume approval delegates authority.
+- Trace real host requests from authenticated identity to resource checks. Produce the authorization map, including configuration, chat, review evidence, service identities, represented users, revocation and recovery. Compare what a signed-in user can do on a page and through an existing interactive tool. Reuse those checks. Explain and get agreement on any new restriction or disclosure before building it. Separate model processing and retention from user authorization; never extend interactive delegation to unattended work by inference.
 - Trace one external operation from discovery to invocation without executing it. Distinguish catalogue visibility, callable operations, reviewer grants, release selection, exact worker launch and authorized delivery. Compare actual storage, migrations, scheduler and recovery facilities to target requirements.
 - Trace the complete authoring round trip: find publications by description, retrieve exact source, revise, retain drafts, preview, confirm, verify receipts and resume in another session. Cases, examples and child contracts are not source.
 - Open the [screen contract](references/screens.md) and [visual reference](assets/workspace.html). Map its layouts to the host’s design system and a maintained authenticated form using the [renderer guide](references/review-renderer.md). Include the proposed screen layout, evidence boundaries and any deviations in the proposal. Do not defer interface design to implementation.
@@ -35,7 +35,7 @@ Lead with **target, observed evidence, usable first outcome, blockers, decision 
 Record the map in host development documentation. Reuse working facilities; implement only missing shared operations. Keep code and tests in the host, not these skills. No production dependency on development skills, fixture files or a second model.
 
 1. **Model and operations.** Follow [storage and operations](references/storage-and-operations.md) and core for schemas, semantic checks, immutable versions, exact source, trusted review snapshots, child calls, ordered guards, budgets, parallel joins and conditional writes. Reject unsupported features explicitly. Keep departmental names and group mappings out of shared code.
-2. **Channels.** Implement [admin policy and confirmations](references/channels.md) using the same server operations for chat and pages. Expose the effective mode, caller scope, operation availability and safe handoffs. Provide draft recovery or portable delivery. Do not implement access control in prompts.
+2. **Channels.** Implement [admin policy and confirmations](references/channels.md) using the same server operations for chat and pages. Expose the effective mode, caller scope, operation availability and safe handoffs. Provide draft recovery or portable delivery. Do not implement access control in prompts. Show requested forms inline, including renewals. Require an intentional human action per effect, not a fixed number of clicks.
 3. **Workspace.** Build [the specified screens](references/screens.md), [case monitor](references/case-monitor.md) and [shared review renderer](references/review-renderer.md). Use the same labels, evidence and action requirements in preview, protected chat cards and live pages. Adapt layout primitives and styling, not the required behaviours.
 4. **Execution.** Follow [web and workers](references/web-and-workers.md) for shared submissions, durable dispatch, exact releases, evidence, reminders and reconciliation. Never probe an integration with a real business write.
 
@@ -43,7 +43,7 @@ For upgrades, first compare existing operations, schedules, storage, pinned case
 
 ## 4. Prove it and hand over
 
-Use [acceptance and release](references/acceptance-and-release.md). Verify the chosen mode before testing. Run core and snapshot vectors through native handlers. Test both channels, two templates, the parent/child pair, denials, stale actions, races and restarts. Inspect desktop and narrow screenshots alongside keyboard and browser tests. Record actual commands and outcomes; a static prototype, fixture pass or simulated launch is not host acceptance.
+Use [acceptance and release](references/acceptance-and-release.md). Verify the chosen mode before testing. Run core and snapshot vectors through native handlers. Test both channels, two templates, the parent/child pair, denials, stale actions, races and restarts. Inspect desktop and narrow screenshots alongside keyboard and browser tests. Verify real pinned worker behaviour on repeated inputs and verify delegation and form delivery in the actual chat profile. Record actual commands and outcomes; a static prototype, fixture pass or simulated launch is not host acceptance.
 
 Generate or refresh the safe host-owned `docs/workflow-interface.md` (or advertised locator) from the [interface template](assets/workflow-interface.template.md), including for partial installations. Verify its claims against installed operations. Keep internal recovery procedures, secrets and developer commands out of it. Supply a separate operator runbook.
 

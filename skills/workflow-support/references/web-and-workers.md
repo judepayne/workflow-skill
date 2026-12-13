@@ -16,6 +16,10 @@ For UI research, component and CSS choices, and browser checks, use the [review 
 
 Verify rejection evidence preserves the rejected name and later approval preserves the corrected name, even after subsequent data changes. An unrelated branch update must not invalidate an open form, but retrying the same branch must.
 
+## Operation guarantees
+
+Separate typed output validation from the approved operation’s business contract. Where exact deterministic behaviour is promised, enforce it in the operation or a documented, version-controlled adapter and [test the real release](acceptance-and-release.md#check-the-real-operation-contract). Preserve provider and accepted-result provenance under host policy. Never infer a transformation from a field name, silently rewrite a receipt or put release-specific correction logic in the shared workflow engine.
+
 ## Durable dispatch protocol
 
 Use this protocol for agent launch and, when required by the approved workflow, notification delivery; a database claim alone cannot make an external effect exactly once.

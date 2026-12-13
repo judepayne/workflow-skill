@@ -21,6 +21,12 @@ Trace an existing list/read request, a mutation, and a background run from verif
 
 Mark evidence **verified in code** (cite a path and symbol/test), **developer-confirmed** (record scope and source), or **unresolved**. If observed code and stated policy disagree, ask which applies to the target deployment; do not pick the more permissive one. Map how decisions are obtained, not current role memberships, credentials or copied policy logic. Have the developer confirm the map in the proposal; no repository writes during assessment.
 
+### Interactive delegation before implementation
+
+Trace an ordinary signed-in search and detail read through both a page and an existing conversational tool. For the **same user and resource**, compare lookup by business reference, permitted fields, role/branch scope, revocation and submission. Identify which values can reach the provider, tool records, transcript, exports and logs, and under what retention policy. A right to inspect does not by itself authorize every data transfer.
+
+Reuse the established interactive policy within the user's rights. Show the developer any proposed differences, the reason, affected tasks and alternatives before approval. Do not silently classify all form values as restricted or all displayed data as model-safe. Where disclosure is restricted, check whether authorized server-side matching can return a permitted task handle instead. If a policy is unknown, withhold that disclosure and ask its owner. Assess unattended execution separately.
+
 ## Gather evidence and ask only what inspection cannot settle
 
 Include [channel policy](channels.md) and [screen layout](screens.md) in the map. Identify the owner and enforcement point for scoped mode changes by administrators and authorized admin agents. Record whether the host can bind a confirmation to the actual human, not assistant-generated text. Check native preview, authorized offer access, trusted action snapshots, durable draft delivery and fresh-session resumption separately. Show the actual host component chosen for each screen region and where evidence must be withheld.
