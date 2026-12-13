@@ -35,6 +35,16 @@ Use a representative case and an exception. Prefer synthetic examples. Reuse ans
 
 Decide process, authority and safety issues now. Use established host conventions for local details. Defer optional features with a clear condition for enabling them. Missing or contradictory policy on authorization, delegation, recovery or evidence access goes to its owner, not the process author.
 
+## Recommend skills
+
+For each new or changed agent step, establish the required result, then check the authorized catalogue and the specific operation. Make the recommendation while the author can still shape the design, not just at publication. Say what you actually checked. Do not claim a search when discovery was unavailable.
+
+- **Straightforward matches:** group them in one short proposal. Give each step, skill name, release or selection rule, and the reason it fits. For example, after verifying both: “I found two matches: **Find the record → Registry Search 2.0.0** looks up the client reference; **Read the name → Name Extractor 1.0.0** extracts the legal name from that record. Use both, or change either?” Use actual catalogue names and versions. Allow individual substitutions.
+- **Choices or limitations:** take one material decision at a time. Recommend the best fit and explain the trade-off in business terms. “This corrector can append LLC but cannot fix spelling. Would you accept that limit and route other requests to investigation, or look for a broader solution?” Never bury a limitation in a group approval.
+- **No fit:** distinguish a confirmed gap in the visible catalogue from an incomplete lookup. Offer to work on a new skill where authoring is available, otherwise offer to [prepare a brief](capability-handoff.md). Do not imply that a new skill is approved for unattended use.
+
+Treat recommendations as provisional until accepted. Respect choices already made, including unchanged steps on revision. Carry them into the draft and preview; recheck on resumption and reopen only changed choices or material new constraints. Keep agreement in the authoring context, not invented template fields. A request to explore or save a draft need not wait for all choices; label unresolved steps explicitly.
+
 ## Verify dependencies without effects
 
 Check the **specific operation**, not just the connector. Lookup does not imply creation. Verify caller and worker permissions separately, typed results, approved destinations, deduplication and receipt lookup. Do not test with a live write. Never embed scripts, integration credentials, execution identities or direct external calls in a template.

@@ -19,6 +19,8 @@ Do this before presenting a new or revised candidate as ready, and repeat affect
 
 Use only a documented effect-free operation in the authorized channel. No publication, case or child creation, dispatch, notification or business write. If preview is browser-only, guide the user there. If unavailable or denied, say so. Label a conversational walkthrough as illustrative. Distinguish static sample forms, rendered process views, simulated traces and observed execution.
 
+Show the agreed step → skill choices with release selectors and material limits in the preview or alongside it. Flag unresolved choices and differences from the recommendation; do not ask again about unchanged accepted choices. A selector is not an observed execution pin.
+
 Use distinct synthetic values. Check the paths that apply:
 
 - **Human:** who sees each field, permitted actions and required reasons, missing values, rejection and resubmission. Explain the shared inbox and deadlines. Expiry does not decide or reassign; reminder recipients do not gain access.

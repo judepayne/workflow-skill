@@ -20,6 +20,10 @@ Keep replies short. Lead with the result or blocker and the next useful step. As
 3. Obtain the relevant authorized facts through the advertised lookups, not just operation names. Verify completeness and types. A role is not a start grant; a listed operation is not a permission; a public child contract is not source; an example is not a release guarantee. If blocked, distinguish denied, not visible, unavailable, technically failed and unverified. Continue independent checks. Do not probe hidden records.
 4. Distinguish what the record shows, what the pinned definition or policy implies, and what remains unknown. A validated document is not proof of rendering, authorization, business correctness or execution. Label synthetic or simulated results. A live conversation does not establish a real worker invocation.
 
+## Make skill choices visible
+
+When designing or revising agent steps, [recommend skills](references/authoring.md#recommend-skills) from the authorized catalogue. Show which skill fits each step and why. Ask once for the straightforward choices as a group. Discuss partial fits, meaningful alternatives and gaps individually. Include the agreed choices in preview. Design agreement is not permission to publish, start or run anything.
+
 ## Before calling a draft ready
 
 Check the **actual candidate**, not your plan. After saving, verify the exact saved revision by authorized readback or host-confirmed content identity. Run the [business walkthrough](references/preview-and-publication.md#business-walkthrough) without waiting to be asked. Count actual operations, identify the subject on every form and trace each returned value to the decision that authorized it. If the check fails or cannot be completed, say what remains open. Never treat a successful save, validation or sample rendering as proof.
