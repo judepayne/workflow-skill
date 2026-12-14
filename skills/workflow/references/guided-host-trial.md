@@ -22,7 +22,7 @@ Use the chosen channel throughout. For **ON**, exercise native chat controls and
 
 ## Returning author
 
-In a fresh author session, ask for a revision by description without giving tool hints. Use a publication deliberately different from its starter, with no cases and a caller with definition but no case access. Resolve similar names and versions, retrieve exact source, preserve the deliberate change and show a minimal diff. Repeat for combined and separate discovery, denied or incomplete source and a real-worker request on a simulation-only host.
+In a fresh author session, ask for a revision by description without giving tool hints. Use a publication deliberately different from its starter, with no cases and a caller with access to workflow source but not cases. Resolve similar names and versions, retrieve exact source, preserve the deliberate change and show a minimal diff. Repeat for combined and separate discovery, denied or incomplete source and a real-worker request on a simulation-only host.
 
 For a missing dependency, start without the needed skill. Exercise the [host skill authoring route](capability-handoff.md#create-a-missing-skill) if available, otherwise the manual brief. Check actual creation, testing and any separately authorized promotion, not just an offer. Resume the workflow without re-entering the requirements and repeat from the delivered record in a fresh conversation. Rediscover the approved contract and authority. Test a version conflict or edit after confirmation. With separate authorization, run two versions concurrently, verify unchanged old pins and test [correction boundaries](corrections.md), stale decisions and withdrawn releases. A correct refusal can pass client behaviour while execution remains blocked.
 

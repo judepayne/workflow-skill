@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Workflow template",
+  "title": "Workflow",
   "$comment": "Semantic validation checks state and field references, unique action emit values, version range ordering, branch-local transitions and all-success joins. Bindings are flat references, never expressions.",
   "type": "object",
   "additionalProperties": false,

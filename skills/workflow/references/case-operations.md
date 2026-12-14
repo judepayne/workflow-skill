@@ -6,7 +6,7 @@ Use the signed-in user’s advertised host operations. A status request is read-
 
 1. Resolve the exact published ID, version and typed input contract. Do not select the latest silently. A later publication neither migrates cases nor necessarily changes the start default. Agent releases pin per step on first visit.
 2. Check current channel and caller authority for this resource. A listed operation, review grant, child callability or general policy is not a personal start check. If only policy is known, say so; never start as a permission test. Distinguish your type checks from host validation.
-3. Show the chosen version, inputs, first task and real or simulated effects. Clarify ambiguity. A start requires a deliberate confirmation separate from publication.
+3. Show the chosen version, inputs, first step and real or simulated effects. Clarify ambiguity. A start requires a deliberate confirmation separate from publication.
 4. **Chat authorized:** use the trusted host confirmation, exact inputs and documented request/concurrency tokens. **Browser only:** transfer via the approved surface where possible and have the user confirm there. Do not call start from chat. In either case, report the case ID and version only from an authorized receipt or read. Do not diagnose a denial beyond the evidence.
 
 ## Inspect or list
@@ -20,9 +20,9 @@ Group visible cases by **Waiting on me** (at least one currently actionable revi
 Lead with the answer. Provide a host-issued link if available. For a timeline show:
 
 - **Done:** each recorded visit, outcome, time and permitted actor. Distinguish people, workflow engine and simulated or live agents. Label actual execution identity separately from the represented user. Report only evidenced inputs, outputs, releases and timings. A selector is not a pin, a policy is not a receipt and “not visible here” is not “not recorded”.
-- **Here:** current task, role, deadline, overdue status, next action and each visible branch. Distinguish waiting, blocked, failed and outcome unknown. A worker finishing is not proof of accepted results or approval. A withdrawn pin blocks execution, not authorized history reads.
+- **Here:** current step, role, deadline, overdue status, next action and each visible branch. Distinguish waiting, blocked, failed and outcome unknown. A worker finishing is not proof of accepted results or approval. A withdrawn pin blocks execution, not authorized history reads.
 - **Possible next steps:** label conditions, bypasses and repeat visits. Explain recorded guard order, tested values, selected route and cycle/count where available. Separate observed routes from inferred conditions. Use the pinned version, not today’s rules. Distinguish review number, actual operations and committed retry edges. A case revision or branch freshness token is not an ordinal. Use verified counts only, and never count worker restarts as retries. Reset requires a new visit and fresh evidence.
-- **Finished:** state the outcome and any recorded follow-up. A terminal called investigation does not create a task. A cycle reset is not a reopen operation. If no reopen is advertised, say so. Do not promise an administrator override. A new case needs separate approval.
+- **Finished:** state the outcome and any recorded follow-up. An outcome called “Investigation” does not create an investigation step. A cycle reset is not a reopen operation. If no reopen is advertised, say so. Do not promise an administrator override. A new case needs separate approval.
 
 ### Parent and child progress
 
@@ -30,7 +30,7 @@ Use authorized relationships and public results. A parent does not grant access 
 
 ## Human decisions
 
-Check current mode, evidence access and submission channel separately. Use the host’s current **review offer** (the form and evidence for this attempt). The pinned definition may establish labels and conditional requirements, never actual submitted values. Do not promise unverified fields or ask users to copy restricted material into chat.
+Check current mode, evidence access and submission channel separately. Use the host’s current **review offer** (the form and evidence for this attempt). The pinned workflow version may establish labels and conditional requirements, never actual submitted values. Do not promise unverified fields or ask users to copy restricted material into chat.
 
 1. When enabled, present the authorized offer in chat. Otherwise direct the reviewer to the authenticated page. If evidence is user-only, do not claim to have read it. Explain subject, previous/current proposal, feedback, discrepancies, actions, required fields and retry consequences only where supported.
 2. Let the user decide. Require host confirmation of the exact choice and fields. A trusted, fully bound native decision button can be that confirmation. Do not add another conversational yes/no step or infer confirmation from text. Use the shared event operation only in an authorized channel. Submit editable fields with the host-issued offer and root revision or branch attempt context. Never supply identity, reviewed values, destination or arbitrary patches.

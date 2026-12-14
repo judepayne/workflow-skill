@@ -1,6 +1,6 @@
 # Portable case representation
 
-Use [instance.schema.json](../assets/instance.schema.json) with date-time assertion and the exact pinned template. This is one portable representation of the [model](model.md), not a prescribed database layout. Hosts may normalize storage but must preserve the same observable evidence and results. The schema checks structure, not legal transitions, permissions, child existence or receipt authenticity.
+Use [instance.schema.json](../assets/instance.schema.json) with date-time assertion and the exact pinned workflow version. This is one portable representation of the [model](model.md), not a prescribed database layout. Hosts may normalize storage but must preserve the same observable evidence and results. The schema checks structure, not legal transitions, permissions, child existence or receipt authenticity.
 
 ## Snapshot fields
 
@@ -25,11 +25,11 @@ Only accepted results are current. On a fresh calling visit remove that step's p
 
 The schema deliberately cannot establish these checks; native validators and handlers must:
 
-- Match the exact template, graph, branch keys, current states, loop declarations, data declarations, primitive types and provenance. Forbid extra loop records and counters above the declared maximum.
-- Match a ledger key to its visit and the recorded step/template/input contract. Match results to the recorded child and public outcome fields exactly; no arbitrary result can become current.
+- Match the exact workflow version, graph, branch keys, current states, loop declarations, data declarations, primitive types and provenance. Forbid extra loop records and counters above the declared maximum.
+- Match a ledger key to its visit and the recorded step, workflow version and input contract. Match results to the recorded child and public outcome fields exactly; no arbitrary result can become current.
 - Check active visit and branch attempt independently. A root revision change does not invalidate an untouched sibling review. Reject all-success snapshots that have not atomically joined.
 - Validate history evidence and append-only transitions. A started record precedes decisions. Each accepted transition atomically saves mappings, scheduling, evidence, route, loop changes and revision. Internal child-start receipts are not fabricated business transitions.
 - For an action `snapshot`, the copied value must equal the named `reviewed` field, never a `submitted` value. Its `data_provenance` points to the person step and consumed visit, not to the original agent. Later writes replace current values, not recorded offers.
-- Record human `reviewed`, `submitted`, actor and time, plus `reviewed_visit` where relevant. Child evidence records calling `visit`, child, exact template, outcome and returned `values`. Route evidence records the pinned template, evaluated `tested` guards in order and `selected_route`; loop changes record `loop`, old/new cycle and counts. Never evaluate later rules against old evidence.
+- Record human `reviewed`, `submitted`, actor and time, plus `reviewed_visit` where relevant. Child evidence records calling `visit`, child, exact workflow version, outcome and returned `values`. Route evidence records the pinned workflow version, evaluated `tested` guards in order and `selected_route`; loop changes record `loop`, old/new cycle and counts. Never evaluate later rules against old evidence.
 
 [Case fixtures](../assets/review-client-name.instance.json), [reset](../assets/review-client-name.reset.instance.json), [fresh result](../assets/review-client-name.fresh.instance.json) and [parallel call](../assets/parallel-child.instance.json) are complete documents, unlike the abbreviated appendix projections. Fixture identities are synthetic and establish no real authority.

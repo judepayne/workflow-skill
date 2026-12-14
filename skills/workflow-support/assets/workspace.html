@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My workflows · static design reference</title>
+  <title>Workflows · static design reference</title>
   <style>
     * {
       box-sizing: border-box;
@@ -67,6 +67,9 @@
       color: white;
       padding: 8px;
       font-size: 0.88rem;
+    }
+    .notice a {
+      color: inherit;
     }
     nav {
       gap: 22px;
@@ -322,14 +325,17 @@
       }
     }
   </style>
-  <div class="notice">Design reference · synthetic data · inert controls · simulated agents</div>
-  <main>
+  <div class="notice line">
+    <nav aria-label="Main"><a href="#workspace" aria-current="page">Workflows</a></nav>
+    <span>Design reference · synthetic data · inert controls · simulated agents</span>
+    <a href="#chat">Chat example</a>
+  </div>
+  <main id="workspace">
     <header class="line">
-      <h1>My workflows</h1>
-      <nav aria-label="Reference screens">
-        <a href="#cases">Cases</a>
-        <a href="#definitions">Definitions</a>
-        <a href="#chat">Chat</a>
+      <h1>Workflows</h1>
+      <nav aria-label="Workspace tabs">
+        <a href="#definitions">Workflows</a>
+        <a href="#cases" aria-current="page">Cases</a>
       </nav>
     </header>
     <div class="choices filters">
@@ -512,7 +518,7 @@
         Both approve → finish
       </p>
     </section>
-    <h2 class="spec" id="definitions">Definitions · separate screen examples</h2>
+    <h2 class="spec" id="definitions">Workflows · separate screen examples</h2>
     <div class="grid">
       <section class="panel stack">
         <h3>Drafts</h3>
@@ -524,7 +530,7 @@
         <button disabled>Resume draft</button>
         <h3>Published</h3>
         <p>Client name change · v2</p>
-        <button disabled>Start from v2</button>
+        <button disabled>Start case from v2</button>
       </section>
       <section class="panel stack">
         <div class="line">
@@ -556,7 +562,7 @@
         </div>
       </section>
     </div>
-    <h2 class="spec">Start from a published version · separate from publication</h2>
+    <h2 class="spec">Start a case from a published version · separate from publication</h2>
     <section class="panel stack start">
       <h3>Client name change · v2</h3>
       <label>
@@ -581,7 +587,7 @@
       <small>Conversational assistance ON · test environment</small>
       <h2>Start a new case? · Client name change v2</h2>
       <p>Client C-104 · Ridge Trading LLC · Document D-71</p>
-      <p>First task: Client Services review. No case has been started.</p>
+      <p>First step: Client Services review. No case has been started.</p>
       <div class="choices">
         <button class="primary" disabled>Start case</button>
         <button disabled>Edit inputs</button>

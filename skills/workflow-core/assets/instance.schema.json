@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Workflow instance",
+  "title": "Case",
   "$comment": "Portable snapshot structure only. See references/model.md and references/instance.md for template-dependent invariants, freshness, authority and atomic transitions. Enable RFC 3339 date-time assertions. No schema result proves a host operation occurred.",
   "type": "object",
   "additionalProperties": false,
@@ -129,7 +129,7 @@
     },
     "valueMap": {
       "type": "object",
-      "description": "Values are checked against the template contract by semantic validation; evidence maps preserve the reviewed or submitted values.",
+      "description": "Values are checked against the workflow contract by semantic validation; evidence maps preserve the reviewed or submitted values.",
       "additionalProperties": true
     },
     "outcomeReference": {

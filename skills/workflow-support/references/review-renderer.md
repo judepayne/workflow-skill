@@ -18,17 +18,17 @@ If the guide prescribes one component but the maintained form uses another, show
 
 ## 3. Build and check the shared renderer
 
-After approval, map declared fields and actions to the agreed host components. For example, a read-only proposed name uses the host’s read-only field; a required rejection reason uses its labelled input and validation message. Reuse the existing layout and styling method. Do not add a second UI framework or create template-specific CSS, page components or routes. Preview uses the same renderer with sample data, submission disabled and no side effects.
+After approval, map declared fields and actions to the agreed host components. For example, a read-only proposed name uses the host’s read-only field; a required rejection reason uses its labelled input and validation message. Reuse the existing layout and styling method. Do not add a second UI framework or create workflow-specific CSS, page components or routes. Preview uses the same renderer with sample data, submission disabled and no side effects.
 
 In an isolated host, open the reference form and **two different workflow forms** in a browser, using synthetic data. Compare the normal layout, labels and actions. On a live test review, submit an action without its required field: check the error message, its association with the field, and the resulting keyboard focus. Navigate the controls without a mouse. Check the preview separately: it should show the same controls without committing a decision.
 
-Use the same authorized offer and validation in a chat card when enabled. Never expose `snapshot` as an editable input or send hidden evidence for client-side copying. Compare A/B and B/B on separate visits and verify that the new rejection reason starts blank. Keep previous feedback read-only. Flag a template that prefills the new reason for revision rather than silently altering its bindings.
+Use the same authorized offer and validation in a chat card when enabled. Never expose `snapshot` as an editable input or send hidden evidence for client-side copying. Compare A/B and B/B on separate visits and verify that the new rejection reason starts blank. Keep previous feedback read-only. Flag a workflow that prefills the new reason for revision rather than silently altering its bindings.
 
 Record the forms exercised, the browser or browser test used, and what passed or differed. If the page could not be opened, report UI acceptance as unverified. A screenshot or JSON preview alone does not test keyboard behaviour or submission.
 
 ### Decision presentation
 
-Identify the subject even when two cases have the same proposal. Show the action, relevant values, entered reason and verified consequence together. Derive the consequence using the pinned routes, applicable writes and remaining budget without committing or dispatching. If a future result is unknown, show the next task and conditional alternatives. Do not promise a retry or rewrite arbitrary authored labels with string substitutions. Flag conflicting labels in preview. Put technical IDs, revisions and branch details behind accessible disclosure unless needed to distinguish cases.
+Identify the subject even when two cases have the same proposal. Show the action, relevant values, entered reason and verified consequence together. Derive the consequence using the pinned routes, applicable writes and remaining budget without committing or dispatching. If a future result is unknown, show the next step and conditional alternatives. Do not promise a retry or rewrite arbitrary authored labels with string substitutions. Flag conflicting labels in preview. Put technical IDs, revisions and branch details behind accessible disclosure unless needed to distinguish cases.
 
 Use [one deliberate gesture per effect where possible](channels.md#open-is-not-confirm). Never insert an intermediate “review details” click. Test editing after preparation, cancellation with retained input, stale offers, concurrent reviewers, and a lost response. A returned receipt should describe the outcome or next work, not just an internal state key.
 

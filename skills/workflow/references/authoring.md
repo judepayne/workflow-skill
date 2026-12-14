@@ -16,7 +16,7 @@ Use the trusted guide and scoped follow-up operations. A combined response can a
 
 If a lookup is inconclusive, check the next relevant advertised resource or name the gap. Distinguish missing in the visible scope, denied, incomplete, stale and technically failed. Masked absence means **not visible to this caller**. No private probes, worker identity, development fixtures or installation requests to the author.
 
-## Revise a published definition
+## Revise a published workflow
 
 1. Search by description or ID. On a phrase miss try shorter terms, normalized IDs or authorized browsing. Follow pagination. Resolve namespaces, similar titles and versions. Ask if ambiguous. Respect a specifically requested base even if superseded. Related titles do not imply child calls.
 2. Retrieve the complete published source under its own permission. Check ID, business version and full content identity or receipt. Cases, examples and public contracts are not substitutes. If blocked, offer an approved export or permitted user-supplied source with provenance labelled unverified. Start again from scratch only by explicit choice.
@@ -31,7 +31,7 @@ Use a representative case and an exception. Prefer synthetic examples. Reuse ans
 - **Human decisions:** what existing entitlement is required? What information, choices and consequences must the person see? Which fields are required and saved for each choice? Ask what rejection means here.
 - **Agent results:** what business result must the skill produce? Who checks it? Trace every material flag, negative outcome and technical failure. For any rework, comparison or resubmission follow [corrections](corrections.md) before claiming feasibility.
 - **Parallel work:** identify independent branches and each success condition. All start together. Successful siblings remain successful during rework. Join once, only after every branch succeeds. No nested parallel groups.
-- **Time and delivery:** use elapsed days/hours/minutes, not business calendars. Check reminder offset, shared role destination and optional escalation recipient. Overdue work stays actionable. Expiry never approves, transfers or advances a task.
+- **Time and delivery:** use elapsed days/hours/minutes, not business calendars. Check reminder offset, shared role destination and optional escalation recipient. Overdue work stays actionable. Expiry never approves, transfers or advances a step.
 
 Decide process, authority and safety issues now. Use established host conventions for local details. Defer optional features with a clear condition for enabling them. Missing or contradictory policy on authorization, delegation, recovery or evidence access goes to its owner, not the process author.
 
@@ -43,11 +43,11 @@ For each new or changed agent step, establish the required result, then check th
 - **Choices or limitations:** take one material decision at a time. Recommend the best fit and explain the trade-off in business terms. “This corrector can append LLC but cannot fix spelling. Would you accept that limit and route other requests to investigation, or look for a broader solution?” Never bury a limitation in a group approval.
 - **No fit:** distinguish a confirmed gap in the visible catalogue from an incomplete lookup. Check [host skill authoring](capability-handoff.md#create-a-missing-skill) before asking the user to find a developer. Where a new skill could fill the gap, offer to draft it through the host, not to implement it yourself. If an existing skill only needs approval or a different execution grant, address that instead. Do not replace a missing connector, service or permission with instructions.
 
-Treat recommendations as provisional until accepted. Respect choices already made, including unchanged steps on revision. Carry them into the draft and preview; recheck on resumption and reopen only changed choices or material new constraints. Keep agreement in the authoring context, not invented template fields. A request to explore or save a draft need not wait for all choices; label unresolved steps explicitly.
+Treat recommendations as provisional until accepted. Respect choices already made, including unchanged steps on revision. Carry them into the draft and preview; recheck on resumption and reopen only changed choices or material new constraints. Keep agreement in the authoring context, not invented workflow fields. A request to explore or save a draft need not wait for all choices; label unresolved steps explicitly.
 
 ## Verify dependencies without effects
 
-Check the **specific operation**, not just the connector. Lookup does not imply creation. Verify caller and worker permissions separately, typed results, approved destinations, deduplication and receipt lookup. Do not test with a live write. Never embed scripts, integration credentials, execution identities or direct external calls in a template.
+Check the **specific operation**, not just the connector. Lookup does not imply creation. Verify caller and worker permissions separately, typed results, approved destinations, deduplication and receipt lookup. Do not test with a live write. Never embed scripts, integration credentials, execution identities or direct external calls in a workflow.
 
 Selectors are exact (`1.6.2`), minimum (`1.6.2+`) or inclusive (`1.6.2-1.6.4`). At first visit to each agent step the case pins the numerically latest matching approved release. It reuses that pin, including after restart. An unavailable or withdrawn pin blocks dispatch; do not substitute a newer release, script or model call.
 
