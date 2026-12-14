@@ -56,6 +56,18 @@ Use synthetic examples without personal data or business secrets. Identify which
 
 For narrow transformations give a worked example per relevant pinned release: exact input, instruction, output, support flag and route for a first request, repeated input on the prior result and an unsupported instruction. Show what is unspecified. Identify documented behaviour, actual execution evidence and any host-enforced postcondition separately. Never present a sample as the current case result.
 
+## Skill authoring route
+
+<Describe how this caller can create an agent skill for a missing step. This is not workflow drafting. If unavailable, restricted or unverified, state which, the scope of that finding and the safe alternative. Do not invent a tool or expose a hidden capability.>
+
+- Discovery: <trusted locator or scoped lookup by purpose, freshness, actual skill/service identifier, version and instruction or guide locator where permitted>
+- Invocation: <same-session activation, delegated operation, user-only switch, approved surface or manual brief; exact approved invocation and how to return to workflow assistance; constraints of the workflow chat profile>
+- Example: <one synthetic request and response using actual supported fields; show how to pass purpose, audience, input and output types, examples, failure handling, execution context and a safe return reference; identify unsupported fields>
+- Boundaries: <caller and channel checks, permitted content and dependencies, disclosure limits, draft operations, tests and metering, confirmations, unknown-outcome lookup>
+- Return: <how to retrieve the candidate, revision, scope, contract, test inputs/results and limitations; distinguish draft, save, review preparation, submission and receipt>
+- Promotion if available: <allowed scope changes, approved process locator, reviewer access and decision authority, confirmation and status lookup, what approval actually does, separate release controls; otherwise record the manual boundary>
+- Reuse: <how to rediscover the actual release, verify correspondence to the candidate, typed operation, audience, execution mode and worker grants; blockers and approved resumption route>
+
 ## Operations
 
 Inventory scoped capability and channel lookup, publication search/version resolution, exact definition read, draft save/resume/export, validate, preview, publish, start, case read/list, authorized evidence, review offer, confirmation and event/review submission capabilities, plus child-contract lookup and child execution/result acceptance with explicit availability for each. Use actual installed names and approved invocation locators, not assumed names. For a missing capability, write `unavailable` and its blocker; do not invent an invocation. Identify worker-only operations as not client-callable.
@@ -85,7 +97,7 @@ Repeat this contract block for each operation, including partial or unavailable 
 - Returning-author revision: <find visible publication without case access, disambiguate exact base/version, retrieve full source and verify identity, semantic diff, validate/preview, new immutable publication; cases/examples/contracts are not authoring source; existing cases stay pinned>
 - Scope and errors: <definition discovery/read distinct from publication/initiation/review/operations/case evidence; recheck retrieval and writes; distinguish conflict, superseded base, immutable duplicate, incomplete search, technical failure and unsupported read; masked denial means not visible to caller, not globally absent>
 - Surface handoff: <ON confirmation and OFF handoff per action; approved draft/import surface, exact identity and receipt checks; no arbitrary filesystem/storage fallback; no implicit start>
-- Missing dependency and resumption: <host-approved capability request/approval route or portable brief, durable authorized draft reference/user-held summary with exact base and unresolved gates; after approval rediscover actual ID/release/contracts/worker authority and revalidate before fresh consent>
+- Missing dependency and resumption: <use the skill authoring route above where appropriate, otherwise an authorized capability request or portable brief. Retain a durable authorized draft reference/user-held summary with exact base and unresolved gates. On return rediscover actual ID/release/contracts/worker authority and revalidate before fresh consent>
 - Exact child contracts: <how validation checks the pinned version's inputs, every outcome and per-outcome mappings; no caller-supplied completion or silent version substitution>
 - Routing and retries: <supported typed guards, ordered first match/final otherwise, inline/named decision parity, budget/zero-retry semantics, human-only reset and branch-local cycles; no scripts or hidden fallback>
 - Freshness and recovery: <host visit/branch tokens, producing-visit result invalidation, duplicate/stale rejection, recover/deduplicate original child start or pause unknown; resets require fresh results and preserve evidence>

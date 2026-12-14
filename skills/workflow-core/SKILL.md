@@ -3,7 +3,7 @@ name: workflow-core
 description: Use when adding workflow format support to a host or checking template, case and transition rules for child calls, trusted review snapshots, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.4.0"
+  version: "1.5.0"
   tags: "workflow, validation, conformance"
 ---
 

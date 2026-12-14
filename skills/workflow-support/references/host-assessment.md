@@ -21,6 +21,14 @@ Trace an existing list/read request, a mutation, and a background run from verif
 
 Mark evidence **verified in code** (cite a path and symbol/test), **developer-confirmed** (record scope and source), or **unresolved**. If observed code and stated policy disagree, ask which applies to the target deployment; do not pick the more permissive one. Map how decisions are obtained, not current role memberships, credentials or copied policy logic. Have the developer confirm the map in the proposal; no repository writes during assessment.
 
+### Host skill authoring
+
+Look for an existing way to **create or revise agent skills**, distinct from authoring workflow templates. Check trusted catalogue metadata, instructions and references, activation, tool filters, host services and approved editor or request surfaces. Trace the effective profile when the workflow assistant is active: a skill available in ordinary chat may be inaccessible there. Check whether switching skills preserves workflow context, how to restore it, and whether only a user can initiate the switch. Do not assume a skill can call another skill directly.
+
+For each supported route map discovery → draft recovery → exact-candidate tests → save or review handoff → approval → publication → worker selection. Identify which stages exist, the real invocation and return formats, consent and cost rules, retention, current caller checks and evidence at each stage. Separate audience from execution rights. Inspect whether outputs can meet typed worker contracts; instructions alone may not be sufficient. Distinguish a private export or audit record from an immutable package accessible to a reviewer.
+
+If governed promotion exists, trace each allowed source and target scope, independent reviewer eligibility, prevention of self-approval, evidence binding and the separate authority that can release the result. If absent, mark the boundary and propose any new governance work separately. A missing authoring route need not block a host with suitable installed skills. Describe the authorized manual alternative. Do not install an author, grant access or run trials during assessment.
+
 ### Interactive delegation before implementation
 
 Trace an ordinary signed-in search and detail read through both a page and an existing conversational tool. For the **same user and resource**, compare lookup by business reference, permitted fields, role/branch scope, revocation and submission. Identify which values can reach the provider, tool records, transcript, exports and logs, and under what retention policy. A right to inspect does not by itself authorize every data transfer.

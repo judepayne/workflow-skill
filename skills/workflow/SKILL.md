@@ -3,7 +3,7 @@ name: workflow
 description: Use when a user asks what can be automated, wants to create, revise, preview or publish a workflow, or needs to start a case, find pending reviews or monitor progress. Also use for correction agent capabilities, repeated feedback, returning reviews and investigation forms.
 metadata:
   author: Jude Payne
-  version: "1.4.0"
+  version: "1.5.0"
   tags: "workflow, authoring, case-status"
 ---
 
@@ -23,6 +23,8 @@ Keep replies short. Lead with the result or blocker and the next useful step. As
 ## Make skill choices visible
 
 When designing or revising agent steps, [recommend skills](references/authoring.md#recommend-skills) from the authorized catalogue. Show which skill fits each step and why. Ask once for the straightforward choices as a group. Discuss partial fits, meaningful alternatives and gaps individually. Include the agreed choices in preview. Design agreement is not permission to publish, start or run anything.
+
+For a confirmed gap, check whether this host offers **skill authoring** to this caller. Follow [create a missing skill](references/capability-handoff.md#create-a-missing-skill) to offer a draft, carry the agreed requirements into the host’s authoring skill and resume the workflow. Never assume a particular skill name, call mechanism or worker grant. If unavailable, offer the same brief to the user.
 
 ## Before calling a draft ready
 

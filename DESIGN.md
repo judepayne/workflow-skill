@@ -178,6 +178,14 @@ The production skill, [`workflow`](skills/workflow/SKILL.md), supports two activ
 
 Before describing a draft as ready, check the exact saved revision or identified portable candidate against the business request. Count actual calls along the longest permitted path, not just retries. Check who can identify the subject at each handoff. Trace each terminal return to its producer on every incoming route: an investigator’s approved value can differ from a type-correct but rejected agent result. A static preview or validator pass cannot establish these business properties.
 
+### Creating a missing agent skill
+
+When an authorized catalogue check finds no suitable operation, `workflow` can [coordinate creation](skills/workflow/references/capability-handoff.md#create-a-missing-skill) through a host’s existing skill author. `workflow-support` discovers the route during assessment and documents [how to invoke it and return](skills/workflow-support/assets/workflow-interface.template.md#skill-authoring-route). A name in a catalogue does not establish that one skill can invoke another. The host may support same-conversation authoring, a user-directed handoff, or neither.
+
+The workflow assistant retains the design. With the user’s agreement it supplies the missing step’s requirements and examples, not a new implementation. The host author creates the candidate under its own rules for content, consent, testing and scope. If no route is available, give the user a recoverable brief. The receiving assistant never gains the originating user’s permissions by assertion in a prompt.
+
+Promotion can itself use an ordinary review workflow if the host offers it. For example, an independent team or firm reviewer considers an identified candidate and its test evidence. Their approval covers that content and target audience, not later edits or automatic worker access. The host must make the exact package available to eligible reviewers and enforce the decision; a reference alone grants no access. Publication and worker eligibility require their own evidence. The original authoring session is not a running parent case. Resume only after rediscovering a compatible release, and recheck the original workflow. No template field, new state type or runtime dependency on a skill author is needed.
+
 ### Revising a published workflow
 
 An author may need to revise a workflow that has never had a case. The host therefore provides a way to find visible publications by description or identifier, resolve the intended business version and retrieve the complete definition with its publication identity. These operations have their own permissions. An example may differ from the published definition, and a public child contract intentionally omits its implementation. Neither is a substitute for the source.

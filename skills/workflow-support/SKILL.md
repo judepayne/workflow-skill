@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.4.0"
+  version: "1.5.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -24,6 +24,7 @@ Read project instructions. Follow [host assessment](references/host-assessment.m
 - Trace real host requests from authenticated identity to resource checks. Produce the authorization map, including configuration, chat, review evidence, service identities, represented users, revocation and recovery. Compare what a signed-in user can do on a page and through an existing interactive tool. Reuse those checks. Explain and get agreement on any new restriction or disclosure before building it. Separate model processing and retention from user authorization; never extend interactive delegation to unattended work by inference.
 - Trace one external operation from discovery to invocation without executing it. Distinguish catalogue visibility, callable operations, reviewer grants, release selection, exact worker launch and authorized delivery. Compare actual storage, migrations, scheduler and recovery facilities to target requirements.
 - Trace the complete authoring round trip: find publications by description, retrieve exact source, revise, retain drafts, preview, confirm, verify receipts and resume in another session. Cases, examples and child contracts are not source.
+- Check for [host skill authoring](references/host-assessment.md#host-skill-authoring). Show whether the workflow assistant can hand off a missing step, recover the candidate and verify a usable release. Report absent or restricted routes explicitly; do not build a skill author by default.
 - Open the [screen contract](references/screens.md) and [visual reference](assets/workspace.html). Map its layouts to the host’s design system and a maintained authenticated form using the [renderer guide](references/review-renderer.md). Include the proposed screen layout, evidence boundaries and any deviations in the proposal. Do not defer interface design to implementation.
 
 Lead with **target, observed evidence, usable first outcome, blockers, decision needed**. For each capability cite a path and symbol, test or supplied contract. Mark verified reuse, proposed addition, blocked or unverified. Separate simulation from real execution and stand-in acceptance from target acceptance. Include the map, affected files, tests, exclusions and a practical demonstration. Ask only questions that change the proposed outcome, one policy decision at a time.
@@ -45,7 +46,7 @@ For upgrades, first compare existing operations, schedules, storage, pinned case
 
 Use [acceptance and release](references/acceptance-and-release.md). Verify the chosen mode before testing. Run core and snapshot vectors through native handlers. Test both channels, two templates, the parent/child pair, denials, stale actions, races and restarts. Inspect desktop and narrow screenshots alongside keyboard and browser tests. Verify real pinned worker behaviour on repeated inputs and verify delegation and form delivery in the actual chat profile. Record actual commands and outcomes; a static prototype, fixture pass or simulated launch is not host acceptance.
 
-Generate or refresh the safe host-owned `docs/workflow-interface.md` (or advertised locator) from the [interface template](assets/workflow-interface.template.md), including for partial installations. Verify its claims against installed operations. Keep internal recovery procedures, secrets and developer commands out of it. Supply a separate operator runbook.
+Generate or refresh the safe host-owned `docs/workflow-interface.md` (or advertised locator) from the [interface template](assets/workflow-interface.template.md), including for partial installations. Include the [skill-authoring route](assets/workflow-interface.template.md#skill-authoring-route) even when unavailable. Verify its claims against installed operations. Where supported, [prove the round trip](references/acceptance-and-release.md#missing-skill-round-trip) from the actual workflow chat profile. Keep internal recovery procedures, secrets and developer commands out of it. Supply a separate operator runbook.
 
 When `workflow` is installed, guide an isolated author through discovery, a new draft, validation, preview, separately confirmed publication and start, two reviewers, monitoring and a fresh-session revision. Run uncoached first; record assistance separately. Obtain approval for each effect. A missing client need not block runtime tests.
 

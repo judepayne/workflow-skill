@@ -125,6 +125,14 @@ After publication, use a fresh session or restart. First seed a publication deli
 
 Use core's [client-name correction business revision](../../workflow-core/assets/client-name-correction.template.json) for the v2 semantic exercise, not as proof of publication discovery or real execution. Preserve the initial proposal and human approval path; rejection reason and current proposal reach correction; typed output creates a fresh review and retains original evidence. Agree recovery behavior before running second rejection, unchanged name, invalid output, unsupported feedback or unavailable execution; no invented automatic approval, unbounded loop or arbitrary retry limit. Test names with/without `LLC`, appending at most once, stale decisions/completions, release-pin reuse on revisits and withdrawn pins without upgrading. Keep v1 and v2 cases active concurrently and inspect both persisted histories. Real agent-backed correction requires a separately authorized sandbox execution track; a simulated suffix is not that result.
 
+## Missing skill round trip
+
+Start without a suitable worker release. Do not prebuild the missing skill for the author. Use the installed workflow assistant and current scoped discovery, not developer access. Verify that it finds the actual authoring route, asks before drafting and carries the agreed purpose, types, examples and limits without requiring re-entry. Inspect the authorized handoff and exact returned candidate. Test an uncoached normal input, an exception and repeated use with the required consent. Record the actual outputs, not just a test status. Distinguish observed chat behaviour from pinned worker execution.
+
+Pause at each unsupported stage. Where offered, verify a separate promotion request, authorized reviewer access to the exact package and evidence, rejection and resubmission, decision receipt and separate release status. Check an edited package, a revoked reviewer, self-approval and a wrong-scope reviewer. Do not use a new unapproved skill to approve itself. A manual handoff is not a submitted case.
+
+Resume from the delivered record in the same chat and a fresh session. Withhold worker permission after approval, then supply an independently verifiable compatible release in an authorized test environment. Require rediscovery, validation and the business walkthrough before confirmation. Repeat with renamed capabilities, a user-only authoring surface, absent authoring, denied lookup, a lost response and an incompatible release. Check no duplicate draft, test or submission. Record unsupported stages as blocked, not passed by a simulated receipt.
+
 ## Restart and uncertain-outcome tests
 
 Inject failure **after a provider accepts a request but before the worker records its receipt**, not merely between polling cycles. Cover agent launches, notification delivery when required, and a simulated state-changing integration operation.
