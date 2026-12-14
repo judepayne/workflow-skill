@@ -20,6 +20,8 @@ An automatic event start uses a separately authorized activation, not a chat con
 
 ON is a channel ceiling, not a grant. Report effective support **per operation**. No interface for trusted user confirmation? Keep writes blocked in chat, identify partial support and offer a safe handoff. Neither choice switches on real worker dispatch, creates entitlements or authorizes notifications. Do not confuse an action absent from chat with a denied user.
 
+On a fresh installation, distinguish **requested** from **effective** mode. Keep unset policy closed. If ON was requested, arrange a separately authorized administrator change in the isolated environment using the normal control path. Read back the effective mode and revision as the intended user before the first exercise. Never seed ON silently or treat a disposable test database as evidence about the developer’s workspace.
+
 ## Build the control plane
 
 - Use a scoped, durable host policy (environment and tenant where applicable), not workflow data, prompt instructions or a deploy-time constant. Unset, unavailable or uncertain policy blocks protected chat operations. Keep authenticated host pages independently available where authorized.

@@ -10,6 +10,18 @@ Before the first test confirm the developer’s explicit ON/OFF choice for this 
 - Run the [snapshot supplement](../../workflow-core/references/conformance-inventory.md#snapshot-supplement) through the shared host operations. Test stale offers, prior values after reload and unchanged proposals. Preview must not advance a real case. Test disabled capability reporting if support is partial.
 - On returning-author handoff, actually retrieve the draft in a fresh conversation or round-trip the user-held content. An inaccessible workspace path fails delivery.
 
+## Review and repair pass
+
+Switch from implementing to trying to disprove the result. Read the complete change set, including new files, configuration, migrations, client state and delegated work. Trace each approved operation from the actual caller through authorization, persistence, recovery and presentation. Compare against the agreed map and contracts, not the implementation summary. Check the [native integration proofs](optional-facilities.md#prove-the-integration). Identify any feature that works only in a test harness, is never wired into startup, or lacks a reachable authorized caller.
+
+Use fresh examples not copied from the implementation tests. Exercise the installed service and both enabled surfaces, not just pure functions:
+
+- **What was actually shown?** Render A, let a sibling change the underlying value to B without changing this branch’s attempt, then prepare and submit from the original form. Repeat with the change between preparation and confirmation, and two tabs displaying different evidence. Bind a trusted offer at presentation, not first at action selection. Record and snapshot A or reject stale with no writes; never silently substitute B. Compare displayed defaults, edits, omitted optional fields, history and resulting data. Verify that a changed consequence cannot be silently confirmed.
+- **Can published work finish?** For each supported construct, start a freshly published workflow and exercise its paths to completion or a deliberate wait. Reuse local branch and step names in successive parallel groups, reverse completion order, revisit a step and restart mid-case. Try identifiers resembling internal events, unbound display fields and editable prefills. Reject unsupported definitions before publication, not only when a reviewer acts. Check the business result and evidence, not just a success code.
+- **Can people recover?** Find one of several cases by an authorized business reference; verify ambiguous and denied searches. Switch focus, navigate away and return, refresh permissions, lose the confirmation response and reopen in a fresh session. Preserve safe unsent edits only for the same authorized offer or warn before discarding. Never restore stale authority or blindly repeat an effect.
+
+For each defect, reproduce it, add a failing regression where practical, fix the cause within scope, rerun the reproduction and affected suites, then review the integrated changes again. Run the host’s required final checks. Do not weaken tests, change the example to avoid the issue or count documenting an in-scope bug as fixing it. If a remedy needs a policy decision, changed scope or uncertain external replay, stop that path safely and ask. Report findings, repairs, evidence and unresolved risks; do not sign off an affected capability with unresolved correctness or authorization defects.
+
 ## Separate the evidence
 
 - **Skill quality:** check instructions, links and examples for clarity and consistency. The core reference CLI and its tests exercise reference material only. Neither a static skill score nor a passing reference test certifies the installed host.
@@ -63,7 +75,7 @@ Using the host’s normal profile, start cold with an agent capability question 
 | Releases | Test exact, minimum and range selectors numerically; pin once per case/step and reuse on retries/re-entry. A new case resolves independently. Unavailable, withdrawn or unmatched releases block dispatch without substitution; historical cases remain readable. |
 | Case monitoring | Run the [case monitor browser checks](case-monitor.md#browser-acceptance). Verify the caller-specific list and whole-case outline for both processes, including rework, mixed parallel waits and restricted history. An inbox alone is not a pass. |
 | Native UI | Cite the selected authenticated reference form. Compare a generated page and validation error for shared components, layout, labels, text escaping, keyboard navigation and focus. Preview and live review use the same renderer with preview submission disabled. Render the second workflow without custom CSS, components or routes for it. No reference: obtain the developer's UI decision, do not invent one. |
-| Reminders (when required) | With a controlled clock, send one simulated reminder per scheduled time to the role's approved shared destination, not each member. Recheck that the visit is pending. Expiry marks it overdue but leaves it actionable; configured escalation only notifies. Ending a visit cancels its pending scheduling. |
+| Reminders (when required) | With a controlled clock, deliver once per scheduled time to the approved synthetic shared destination or once per explicitly approved test recipient. Never infer role-wide fan-out. Recheck that the visit is pending. Expiry marks it overdue but leaves it actionable; configured escalation only notifies. Ending a visit cancels its pending scheduling. |
 
 ## Second workflow: prove shared infrastructure
 
