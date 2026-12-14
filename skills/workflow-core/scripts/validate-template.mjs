@@ -28,6 +28,13 @@ function validate(template, children, called) {
   if (!structural(template)) return { valid: false, errors: schemaErrors() };
   const errors = [];
   const report = (path, message) => errors.push({ path: path || '/', message });
+  if (template.start_event) {
+    const { inputs } = template.start_event;
+    for (const key of Object.keys(inputs)) if (!own(template.start_inputs, key)) report(ptr('/start_event/inputs', key), 'unknown event start input');
+    for (const [key, input] of Object.entries(template.start_inputs)) {
+      if (input.required && !own(inputs, key)) report('/start_event/inputs', `missing required event start input ${key}`);
+    }
+  }
   const writers = new Map();
   const scopes = [];
   const write = (binding, type, path) => {
@@ -40,7 +47,13 @@ function validate(template, children, called) {
     scopes.push(record);
     for (const [name, state] of Object.entries(graph.states)) {
       const here = ptr(ptr(path, 'states'), name);
-      if (state.operator === 'agent') for (const [key, out] of Object.entries(state.outputs)) write(out.save_to, out.type, ptr(ptr(here, 'outputs'), key));
+      const targets = new Set();
+      for (const [key, out] of Object.entries(state.outputs ?? {})) {
+        const at = ptr(ptr(here, 'outputs'), key);
+        if (state.operator !== 'agent' && targets.has(out.save_to)) report(at, 'duplicate external output target');
+        targets.add(out.save_to);
+        write(out.save_to, out.type, at);
+      }
       if (state.operator === 'person') for (const action of state.form.actions) for (const binding of actionTargets(action)) write(binding, 'string', here);
       if (state.operator === 'parallel') for (const [key, sub] of Object.entries(state.branches)) collect(sub, ptr(ptr(here, 'branches'), key), true);
       if (state.operator === 'workflow') {
@@ -81,7 +94,7 @@ function validate(template, children, called) {
   const retiredHere = Symbol('retired within this branch');
   const enter = (state, values, branch) => {
     const result = copy(values);
-    if (state?.operator === 'workflow') for (const owners of result.values()) {
+    if (['workflow', 'invoke', 'await'].includes(state?.operator)) for (const owners of result.values()) {
       for (const owner of owners) if (producer(owner) === state) {
         owners.delete(owner);
         owners.add(branch && owner === state ? retiredHere : null);
@@ -101,7 +114,7 @@ function validate(template, children, called) {
       const state = graph.states[edge.from];
       const result = copy(incoming.get(edge.from) ?? empty());
       const save = b => { if (writers.has(b)) result.set(b, new Set([state])); };
-      if (state.operator === 'agent') for (const out of Object.values(state.outputs)) save(out.save_to);
+      for (const out of Object.values(state.outputs ?? {})) save(out.save_to);
       if (state.operator === 'workflow') for (const b of Object.values(edge.transition.save ?? {})) save(b);
       if (state.operator === 'person') {
         const action = state.form.actions.find(a => a.emit === edge.event);
@@ -187,6 +200,11 @@ function validate(template, children, called) {
       const here = ptr(statesPath, name);
       const transitions = state.routes ? [['routes', { routes: state.routes }]] : Object.entries(state.on ?? {});
       const human = state.operator === 'person';
+      if (state.operator === 'await') {
+        const at = ptr(here, 'subject');
+        read(state.subject, 'string', at);
+        if (state.subject.startsWith('input.') && !template.start_inputs[state.subject.slice(6)]?.required) report(at, 'wait subject requires a mandatory correlation value');
+      }
       for (const [event, transition] of transitions) {
         const location = state.routes ? ptr(here, 'routes') : ptr(ptr(here, 'on'), event);
         const choice = routes(transition);
@@ -320,6 +338,7 @@ function validate(template, children, called) {
     for (const edge of edges) if (reachable.has(edge.from) && edge.route.when?.field) available(edge.route.when.field, transfer(edge), edge.at);
     for (const name of names) if (reachable.has(name)) {
       const state = graph.states[name], here = ptr(statesPath, name), set = incoming.get(name);
+      if (state.operator === 'await') available(state.subject, set, ptr(here, 'subject'));
       for (const value of Object.values(state.returns ?? {})) available(value.from, set, here);
       for (const field of state.form?.fields ?? []) if (field.from) available(field.from, set, here);
       for (const value of Object.values(state.inputs ?? {})) if (!value.optional) available(value.from, set, here);

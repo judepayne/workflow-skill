@@ -30,6 +30,10 @@ Also run [snapshot-cases.json](../assets/snapshot-cases.json) against its [workf
 
 Native acceptance also requires fresh server evidence per visit, atomically unchanged cases on stale, duplicate, denied or invalid decisions, correct provenance after a sibling commits, two different offers for one attempt (first accepted decision must use its own evidence and close both), and an investigation with either findings-only closure or findings and a revised proposal for one final review. No reset or extra correction. See [snapshot tests](../tests/snapshot.test.mjs) for invalid workflow variants.
 
+## External work
+
+[Inspection](../assets/inspection.template.json) and `tests/external.test.mjs` cover standalone waits, synchronous calls, branches, cycles, typed output and trigger mappings, and rejection of missing or malformed correlation. These are offline checks. Native handlers must separately demonstrate authenticated origin, early completion, redelivery after commit, one start per occurrence, cancellation and stale-visit rejection. Unsupported delivery features are not successful tests.
+
 ## Business boundaries
 
 Use [the paired fixture checks](../tests/business-boundaries.test.mjs) with the snapshot workflow. In the native handler, supply supported results and reject every proposal through exhaustion. Compare **correction visits / retries spent**: gated budget 2 → 2/2; direct first entry then budget 2 → 3/2; direct then budget 1 → 2/1. At zero, gated → 0/0 and direct → 1/0. Record state visits, not transport retries. None of these graphs is intrinsically invalid.

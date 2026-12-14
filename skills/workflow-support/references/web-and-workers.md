@@ -1,6 +1,6 @@
 # Authenticated pages and recoverable workers
 
-Use after developer approval, with the shared operations and confirmed authorization map in [storage-and-operations.md](storage-and-operations.md). Bind each route, job and invocation to its mapped actor, delegation, resource scope and host decision; revisit gaps with the developer and pause only affected operations. Implement only missing host-native routes and jobs; reuse authentication, scheduler, supervision, approved operation interfaces and any required delivery adapters. Do not build a host, permissions system or messaging service. A generic host need not have a registry, MCP, Valence or MongoDB. Register shared facilities idempotently: a new workflow needs no new endpoint or job.
+Use after developer approval, with the shared operations and confirmed authorization map in [storage-and-operations.md](storage-and-operations.md). Bind each route, job and invocation to its mapped actor, delegation, resource scope and host decision; revisit gaps with the developer and pause only affected operations. Implement only missing host-native routes and jobs; reuse authentication, scheduler, supervision, approved operation interfaces and any required delivery adapters. Do not build a host, permissions system or messaging service. No particular registry, connector protocol or storage technology is required. Register shared facilities idempotently: a new workflow needs no new endpoint or job.
 
 The [core model](../../workflow-core/references/model.md) and [case format](../../workflow-core/references/case-format.md) own state, attempt, evidence and dispatch rules. Keep host operational records outside the portable model.
 
@@ -42,6 +42,10 @@ The integration adapter owns retries of external writes such as CRM creation; ne
 - Use the shared native route evaluator for inline guards and named decisions. Evaluate once per decision visit, save ordered evidence and counters atomically, and never expose fabricated decision events to callers. A business retry spends its bounded cycle budget; it is not transport recovery for an uncertain external action.
 - Invalidate prior result mappings as current on new entry and reset, while retaining history and independently produced sibling values. Missing/denied/invalid/unknown technical results pause or report the affected work; they never become `cannot_verify`, false, otherwise or success. Independent branches may proceed, but the unchanged all-success join waits for confirmed branch success.
 
+## Operations and event consumption
+
+Use [shared execution](optional-facilities.md#shared-execution) for direct calls, resumable waits and event starts. Reuse the host’s supported producer and consumer interfaces. A workflow worker handles deliveries; it does not operate a message broker. Acknowledgement is not a human decision. Prove recovery on both sides of the commit.
+
 ## Agent worker
 
 - Scan indexed pending agent steps across root and independent branches. Atomically claim each eligible intent; do not lock a whole case while another branch waits. Ignore person and terminal states and block only affected work on unknown outcome. An all-success join remains conditional case logic, not a submitted worker `completed` event.
@@ -53,7 +57,7 @@ The integration adapter owns retries of external writes such as CRM creation; ne
 
 ## Reminder and escalation job
 
-Implement delivery only when the approved workflow requires reminders or escalation. Missing delivery prerequisites block those operations, not workflows that need no notifications.
+Reuse [human notifications](optional-facilities.md#human-notifications) for the approved alerts, reminders or escalations only. Missing delivery prerequisites block those operations, not workflows that need no notifications.
 
 - Query due reminders and configured escalations on active human visits, including branches. Use trusted time and recheck pending state, attempt and schedule before dispatch. Clear/retire obsolete work on transition; never send a known-stale reminder because it was once queued. Account for an in-flight delivery that cannot be revoked in its receipt.
 - Default to one delivery per scheduled reminder to the role's shared destination, not one per member. Resolve approved destinations through existing host facilities; receiving a message grants no access. Do not send case details to a shared channel whose membership is not authorized; use an access-controlled link or approved minimal content.

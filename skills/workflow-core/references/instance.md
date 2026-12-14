@@ -21,6 +21,10 @@ Each active branch has its own `visit`, `loops`, `child_calls` and `current_resu
 
 Only accepted results are current. On a fresh calling visit remove that step's prior `current_results` entry and data whose provenance still points to its prior result, retaining the original result in the ledger and history. Do not erase a field subsequently produced by a sibling. An outcome that omits a previous field cannot expose an old value to a guard, form or terminal return. Explicitly carried feedback remains separate.
 
+## External evidence
+
+For an active [invocation or wait](external.md), use the root or branch `visit` to resolve the host’s durable intent or interest, including the enclosing parallel visit. `outcome_unknown` may reference an uncertain invocation, not an ordinary pending wait. Keep subscription handles, credentials and delivery leases outside the case. On acceptance use `history.operation` as the stable evidence reference, `event: completed`, `from`, `visit`, projected `values` and the usual branch and route evidence. Record output `data_provenance`. For an automatic start, `started` carries `operation` referencing the trigger and accepted event. Preserve exact contract, scope, authority, receipt or occurrence identity in that trusted record. No extra revision for delivery attempts or acknowledgements. A portable snapshot alone is not sufficient to rebuild a listener or authorize replay.
+
 ## Semantic and transition checks
 
 The schema deliberately cannot establish these checks; native validators and handlers must:

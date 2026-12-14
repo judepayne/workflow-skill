@@ -21,6 +21,10 @@ Trace an existing list/read request, a mutation, and a background run from verif
 
 Mark evidence **verified in code** (cite a path and symbol/test), **developer-confirmed** (record scope and source), or **unresolved**. If observed code and stated policy disagree, ask which applies to the target deployment; do not pick the more permissive one. Map how decisions are obtained, not current role memberships, credentials or copied policy logic. Have the developer confirm the map in the proposal; no repository writes during assessment.
 
+### Optional platform facilities
+
+Follow [optional facilities](optional-facilities.md) alongside the skill-authoring check. Record the actual route, caller, evidence and gaps for application registration, human delivery, and operations/events. A host can support any subset. Explain which designs remain possible without each and what you propose reusing. A similarly named tool or installed library is not sufficient.
+
 ### Host skill authoring
 
 Look for an existing way to **create or revise agent skills**, distinct from authoring workflows. Check trusted catalogue metadata, instructions and references, activation, tool filters, host services and approved editor or request surfaces. Trace the effective profile when the workflow assistant is active: a skill available in ordinary chat may be inaccessible there. Check whether switching skills preserves workflow context, how to restore it, and whether only a user can initiate the switch. Do not assume a skill can call another skill directly.

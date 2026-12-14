@@ -19,6 +19,9 @@
       "type": "integer",
       "minimum": 1
     },
+    "start_event": {
+      "$ref": "#/$defs/startEvent"
+    },
     "start_inputs": {
       "type": "object",
       "propertyNames": {
@@ -41,6 +44,8 @@
           {
             "$ref": "#/$defs/agent"
           },
+          { "$ref": "#/$defs/invoke" },
+          { "$ref": "#/$defs/await" },
           {
             "$ref": "#/$defs/person"
           },
@@ -179,6 +184,63 @@
         "completed": {
           "$ref": "#/$defs/transition"
         }
+      }
+    },
+    "capabilityKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+      "description": "Logical host catalogue identifier, never an address or expression."
+    },
+    "eventContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "event", "contract"],
+      "properties": {
+        "source": { "$ref": "#/$defs/capabilityKey" },
+        "event": { "$ref": "#/$defs/capabilityKey" },
+        "contract": { "$ref": "#/$defs/capabilityKey" }
+      }
+    },
+    "startEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["match", "inputs"],
+      "properties": {
+        "match": { "$ref": "#/$defs/eventContract" },
+        "inputs": {
+          "description": "Start input name to flat field name in the approved event projection.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "invoke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator", "source", "operation", "contract", "effect", "inputs", "outputs", "on"],
+      "properties": {
+        "operator": { "const": "invoke" },
+        "source": { "$ref": "#/$defs/capabilityKey" },
+        "operation": { "$ref": "#/$defs/capabilityKey" },
+        "contract": { "$ref": "#/$defs/capabilityKey" },
+        "effect": { "enum": ["read", "write"] },
+        "inputs": { "$ref": "#/$defs/agent/properties/inputs" },
+        "outputs": { "$ref": "#/$defs/agent/properties/outputs" },
+        "on": { "$ref": "#/$defs/completedTransition" }
+      }
+    },
+    "await": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator", "match", "subject", "window", "outputs", "on"],
+      "properties": {
+        "operator": { "const": "await" },
+        "match": { "$ref": "#/$defs/eventContract" },
+        "subject": { "$ref": "#/$defs/binding" },
+        "window": { "enum": ["from_entry", "correlated"] },
+        "outputs": { "$ref": "#/$defs/agent/properties/outputs" },
+        "on": { "$ref": "#/$defs/completedTransition" }
       }
     },
     "agent": {
@@ -404,6 +466,8 @@
               {
                 "$ref": "#/$defs/agent"
               },
+              { "$ref": "#/$defs/invoke" },
+              { "$ref": "#/$defs/await" },
               {
                 "$ref": "#/$defs/person"
               },

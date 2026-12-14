@@ -43,6 +43,16 @@ Use synthetic examples without personal data or business secrets. Identify which
 - Presentation: <real page names, navigation and controls; preview forms, diagram, sample scenarios and limitations>. Document only observed interactions, not inferred prompts.
 - Model: <trusted action snapshot support, validation and execution separately; approved examples and semantics, not just JSON Schema>. For each release identify normative behaviour vs illustrations and examples.
 
+## Optional host facilities
+
+For each row state supported, restricted, unavailable or unverified, with the authorized discovery route, scope, freshness and evidence. Describe safe user-facing behaviour, not implementation internals.
+
+- Application entry: <actual navigation path, access-checked case links, return route or alternate surface; separate app, case and action rights>
+- Human notification: <supported purposes, audience resolution, shared or individual delivery, preferences, safe destinations and fallback; reading is not deciding>
+- Direct operations: <catalogue keys and exact contracts, read/write, typed arguments, receipt vs final result, authorized execution contexts and safe status lookup>
+- Event waits: <source/event contracts, authorized fields and subject, supported windows, recovery bounds, status and limits; separate from human alerts>
+- Event starts: <eligible contracts and mappings, authority, activation and disablement controls, exact-version binding, receipts, status and replacement behaviour; publication alone does not enable>
+
 ## Typed capability facts
 
 <Supply these together or through the explicit authorized next lookups above. State scope, environment/revision, freshness and completeness; do not require a fixed number of calls. Mark example documents as examples.>
@@ -70,7 +80,7 @@ For narrow transformations give a worked example per relevant pinned release: ex
 
 ## Operations
 
-Inventory scoped capability and channel lookup, publication search/version resolution, exact workflow source read, draft save/resume/export, validate, preview, publish, start, case read/list, authorized evidence, review offer, confirmation and event/review submission capabilities, plus child-contract lookup and child execution/result acceptance with explicit availability for each. Use actual installed names and approved invocation locators, not assumed names. For a missing capability, write `unavailable` and its blocker; do not invent an invocation. Identify worker-only operations as not client-callable.
+Inventory scoped capability and channel lookup, publication search/version resolution, exact workflow source read, draft save/resume/export, validate, preview, publish, manual start, event activation/status/disablement where supported, case read/list, authorized evidence, review offer, confirmation and event/review submission capabilities, plus child-contract lookup and child execution/result acceptance with explicit availability for each. Use actual installed names and approved invocation locators, not assumed names. For a missing capability, write `unavailable` and its blocker; do not invent an invocation. Identify worker-only operations as not client-callable.
 
 | Capability | Actual operation name and approved locator | Caller (client/worker) | Status | Evidence / remaining check |
 | --- | --- | --- | --- | --- |
@@ -103,7 +113,7 @@ Repeat this contract block for each operation, including partial or unavailable 
 - Freshness and recovery: <host visit/branch tokens, producing-visit result invalidation, duplicate/stale rejection, recover/deduplicate original child start or pause unknown; resets require fresh results and preserve evidence>
 - Case monitoring: <approved list and overview locators, relevance and eligibility filters, pagination, branch progress, permitted actor and result fields, read-only links, refresh and partial-view limits>
 - Review UI: <approved preview/live rendering operation, shared native form conventions, disabled preview submission, authorized browser/chat submissions, error/focus/keyboard verification; no new styles required of authors>
-- Publication/start consent: <confirmation binds exact content/version; edits repeat affected validation/preview and require fresh consent; each parent/child publication and case start is separately requested>
+- Publication/start consent: <confirmation binds exact content/version; edits repeat affected validation/preview and require fresh consent; each publication, manual start and trigger configuration change is separately requested; automatic starts follow verified activation only>
 
 ## Verification and readiness
 

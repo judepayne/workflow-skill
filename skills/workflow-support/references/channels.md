@@ -14,7 +14,9 @@ Wait for an explicit choice. An answer for this trial covers all its stages, not
 | Save, recover or export a private draft | Authorized host draft service in chat | Authorized host surface |
 | Render sample preview | Native, effect-free chat card | Host surface |
 | Inspect or open current review | User-scoped reads where permitted; authorized, attempt-bound review card | Host surface only |
-| Publish, start, decide | Separate human confirmations in chat | Host surface only |
+| Publish, manually start, decide, enable or disable event starts | Separate human confirmations in chat | Host surface only |
+
+An automatic event start uses a separately authorized activation, not a chat confirmation per incoming fact. Neither chat mode authorizes or disables unattended work.
 
 ON is a channel ceiling, not a grant. Report effective support **per operation**. No interface for trusted user confirmation? Keep writes blocked in chat, identify partial support and offer a safe handoff. Neither choice switches on real worker dispatch, creates entitlements or authorizes notifications. Do not confuse an action absent from chat with a denied user.
 

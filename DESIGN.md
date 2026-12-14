@@ -94,6 +94,14 @@ The application keeps a lasting record of which child case was started for each 
 
 The application must establish who is authorized to start the child and which results the parent may receive. Access to a parent case does not imply access to the child’s research notes. A user may be able to see that research is pending without having permission to open the research case.
 
+### Calling a service and waiting for a result
+
+Not every automated step needs an agent. An **Invoke** step calls a specific approved operation with declared inputs. A synchronous lookup can return the answer immediately. A request for work may instead return a ticket. In that case it is the *submission* that succeeded, not the work itself.
+
+An **Await** step waits for a particular fact about a particular subject. In this [inspection example](skills/workflow-core/assets/inspection.template.json), a warehouse reports a parcel’s arrival, an inspection service issues a ticket, and the case waits for the result for **that ticket**. Only a verified result can distinguish a pass from a failed inspection. Missing evidence is neither. A wait can also stand alone: a case may be waiting for someone to upload a document without requesting an upload itself.
+
+An event can have two distinct uses. A separately enabled **start trigger** creates a case with mapped inputs. An active wait resumes an existing case at its current visit. Neither a message addressed to a person nor a notification that a resource changed is, by itself, evidence of either business event. The [external step rules](skills/workflow-core/references/external.md) cover early and repeated results, fresh visits and authorized automatic starts.
+
 ## 3. Guards, decisions and retries
 
 A **guard** is a condition on a transition. It tests declared data to determine whether the case may take that route. For example, `name_found` establishes that the research returned a name. A guard can test whether the source qualifies that name for review under the parent’s policy.
@@ -144,7 +152,7 @@ The [example](skills/workflow-core/assets/review-snapshot.template.json) has sep
 
 ### Monitoring a case
 
-Use **Workflows** for both the top-level navigation item and the page heading. The **Workflows** tab lists drafts and published versions. The **Cases** tab lists the cases relevant to the signed-in user under the host’s access rules. This includes work the user may monitor after it has passed to another step. The list distinguishes **Waiting on me**, **Waiting elsewhere** and **Finished**. Waiting on me means the user can act on a current review. A case with simultaneous reviews appears once, with an indication of each visible branch. Blocked work, unknown results and unverified eligibility are labelled separately.
+Use **Workflows** for the navigation entry and page heading. Register it in the host’s application area when available; otherwise follow its usual navigation. The **Workflows** tab lists drafts and published versions. The **Cases** tab lists the cases relevant to the signed-in user under the host’s access rules. This includes work the user may monitor after it has passed to another step. The list distinguishes **Waiting on me**, **Waiting elsewhere** and **Finished**. Waiting on me means the user can act on a current review. A case with simultaneous reviews appears once, with an indication of each visible branch. Blocked work, unknown results and unverified eligibility are labelled separately.
 
 Selecting a case opens a read-only overview of its process. The host combines the case’s published workflow version with its history and current visits. A completed visit shows the result, time and, where permitted, who acted. A rejection and a later approval appear as separate visits. A “Here” marker identifies each current step. Remaining steps use the host’s normal text colour. Completed visits use a quieter colour with sufficient contrast. Labels convey the same information without colour. Conditional alternatives are marked as possibilities rather than scheduled work.
 
@@ -174,9 +182,9 @@ The production skill, [`workflow`](skills/workflow/SKILL.md), supports two activ
 |---|---|
 | Draft | Establish what starts the case, what information is required and what counts as completion. Identify the skills, roles, actions, deadlines and external operations involved. Use the workflow schema published by the host. Forms are part of the workflow document. |
 | Validate | Check the exact draft. Verify that the required skill releases, roles, notification destinations and individual external operations are available to the intended callers. Permission to look up a client record does not establish permission to create one. |
-| Preview | Use sample data to examine ordinary, correction and failure paths. Show the proposed review form. Preview must not create a case or child, publish a version, launch an agent, send notifications or perform external writes. If a rendered preview is unavailable, identify any walkthrough as a simulation. |
+| Preview | Use sample data to examine ordinary, correction and failure paths. Show the proposed review form. Preview must not create a case or child, publish a version, launch an agent, call external operations, register listeners, enable triggers or send notifications. If a rendered preview is unavailable, identify any walkthrough as a simulation. |
 | Publish | Present the content and version for confirmation. After an edit, repeat validation and the affected previews, then obtain fresh confirmation. Publication creates an immutable version: its contents cannot subsequently change. |
-| Start or inspect | Start a case only on a separate request, with the required inputs. Report the case identifier returned by the host. A status request uses authorized reads only. Distinguish waiting for work, a known blocker, confirmed failure and uncertainty about an action already attempted. |
+| Start or inspect | Manually start a case only on a separate request, with the required inputs. Enabling future event starts is a separate decision. Report the case identifier returned by the host. A status request uses authorized reads only. Distinguish waiting for work, a known blocker, confirmed failure and uncertainty about an action already attempted. |
 
 Before describing a draft as ready, check the exact saved revision or identified portable candidate against the business request. Count actual calls along the longest permitted path, not just retries. Check who can identify the subject at each handoff. Trace each terminal return to its producer on every incoming route: an investigator’s approved value can differ from a type-correct but rejected agent result. A static preview or validator pass cannot establish these business properties.
 
@@ -206,7 +214,17 @@ If a required operation is missing, retain the draft and offer to prepare a requ
 
 ## 6. Host integration
 
-The host supplies storage, identity and permission checks, authenticated web pages, periodic jobs, agent execution and access to approved external services. Shared code interprets workflows and records the results. A second workflow should use the same operations, pages and jobs as the first.
+The host supplies storage, identity, permission checks and execution facilities for the work it supports. Shared code interprets workflows and records the results. A second workflow should use the same operations, pages and workers as the first.
+
+Prefer existing facilities where available. Verify each independently; absence limits only the features that depend on it.
+
+| Optional host facility | How Workflows uses it | Without it |
+|---|---|---|
+| Application registration | Register one workspace with native navigation, availability and direct-link checks. Application access is not case or review authority. | Use the host’s normal authenticated surfaces. |
+| Human notifications | Deliver required alerts, reminders and escalations through approved recipient and destination rules. The case remains authoritative. | Use an approved alternative or mark required delivery blocked. Cases without that requirement still work. |
+| External operations and event delivery | Call approved operations directly. Use shared authorized consumption for event starts and waiting cases. Discover calls, observation and reliable delivery separately. | A synchronous call needs no event service. A reliable host lookup may support a wait without push. Otherwise leave that path unsupported, not silently replaced by an agent or manual work. |
+
+These are responsibilities, not required product names or interfaces. Human notifications and software events are independent. The host owns external communication and recovery; Workflows owns business matching, case transitions and evidence. A separate host capability for authoring missing agent skills remains useful regardless of these three.
 
 | Skill | Users and responsibility |
 |---|---|
@@ -220,9 +238,9 @@ The first assessment compares each prerequisite with what the checkout actually 
 
 Before proposing changes, the developer’s agent reads the host’s guidance, including `AGENTS.md` where present, and traces existing operations. For each operation it records who calls it, whom the caller represents, what resource is involved, and how the host decides whether to allow it. This **authorization map** distinguishes observed checks from policy questions that need the developer’s decision. Changes require approval of the proposed scope. Later setup runs should reuse what has already been installed and preserve local adaptations.
 
-Assessment covers storage and conflicting updates; authenticated routes; periodic jobs and their health checks; notification delivery; and the ability to launch an exact agent skill release and retrieve its result. For external services, the agent checks individual operations, their inputs and outputs, and their retry guarantees. Discovery and execution may use different interfaces. The design does not require a particular connector protocol, shell, storage engine or directory layout.
+Assessment covers storage and conflicting updates; application entry and authenticated routes; periodic jobs and their health checks; human notification and software event delivery; and the ability to launch an exact agent skill release and retrieve its result. For external services, the agent checks individual operations, their inputs and outputs, and their retry guarantees. Discovery and execution may use different interfaces. The design does not require a particular connector protocol, shell, storage engine or directory layout.
 
-For example, bank Valence uses MongoDB, versioned skill releases and agents acting on behalf of users. A host using SQL can implement the same model. A separate issue is whose authority an agent uses after a human handoff. If one person starts a case and another approves it, approval alone does not delegate the approver’s identity. The developer must establish the host’s rule and test it with distinct users and with revoked permission. Where the host cannot establish authority, the affected operation remains disabled.
+The storage technology does not determine whose authority a worker uses after a human handoff. If one person starts a case and another approves it, approval alone does not delegate the approver’s identity. The developer must establish the host’s rule and test it with distinct users and with revoked permission. Where the host cannot establish authority, the affected operation remains disabled.
 
 For interactive assistance, compare the same signed-in user’s existing page and tool permissions. Reuse the host’s delegated model, including permitted business-reference lookup. Separate authorization from disclosure to a provider, transcript retention and authority to commit. Before implementation identify any differences and agree them with the developer. Do not silently invent restrictions or pass restricted evidence to a model. Unattended execution has its own authority decision.
 
@@ -243,6 +261,10 @@ For example, `workflow-support` builds the renderer during setup. Later, an auth
 Preview and live review use the same renderer, with submission disabled in preview. The renderer treats field values as text, and the submission handler uses the host’s protection against forged requests. Browser and chat submissions use the same case operation, with authorization checked for the respective caller. Use the [renderer guide](skills/workflow-support/references/review-renderer.md) to check two workflow forms in a browser against the host reference. Test the normal page, a required-field error, keyboard navigation and focus without adding workflow-specific code or styles.
 
 ### External actions and recovery
+
+Discover the precise contract and intended caller, not just a connector name. An author may select a logical operation or event, never a transport address, credential or runtime identity. The underlying integration may use callbacks, a subscription or periodic reconciliation. The workflow neither runs a listener per case nor reads the host’s messaging tables. Persist the wait and a recoverable matching boundary; a result may arrive before registration finishes.
+
+Publishing never enables an automatic start. Separately authorize the exact version, source, mapping, scope and start boundary. A qualifying event then needs no chat confirmation. Changing the published version does not move that authorization. Disabling new starts does not cancel existing cases.
 
 The host saves the decision, evidence, state and revision together, and only if the expected visit is still current. An external action, such as creating a client record or sending a reminder, can succeed even if the host stops before saving its receipt. Before making the call, the workflow therefore records the intended action under a stable identifier for that visit. It restricts which skills, operations and resources a workflow may use and checks authorization again at execution.
 
@@ -437,6 +459,8 @@ The first snapshot is after the initial lookup and two retries. The first guard 
 ### D. Implementation rules
 
 **Scope.** Workflows and cases each have one schema. Reject unknown structural fields. Workflow calls identify exact published workflow versions on one host. A called workflow may not itself call another child. Reject circular calls, self-calls and attachment of an already-running case. Calls and decisions may occur in a parallel branch; loops and destinations stay within their local graph. A branch terminal means that the branch succeeded. It does not return a public outcome for the enclosing case. The join waits for every branch.
+
+**External steps.** The optional root `start_event` maps event fields to declared start inputs. `invoke` and `await` are allowed at root or in a branch. Apply their typed outputs before `on.completed` guards, like agent outputs, but require authenticated operation or event evidence rather than a skill run. Both count as automatic edges. See the [complete example](skills/workflow-core/assets/inspection.template.json) and [portable rules](skills/workflow-core/references/external.md).
 
 **Contracts.** A callable workflow declares a nonempty `outcomes` object at its root. Each key names an outcome; its value maps result names to primitive types (`string`, `boolean`, `integer`, `number`). An empty object means no returned data. Each root terminal supplies exactly the fields of one declared outcome using `returns`, and every declared outcome must have a reachable terminal. Workflows that are not called may omit `outcomes` and use plain terminals. Validate the child against its own declarations and the parent against the exact published child. Reject missing required inputs, an optional binding as the only source of a required input, unknown inputs, uncovered or extra outcomes, misspelled returned fields and incompatible types. All values must satisfy the declared types at execution; do not coerce strings to numbers or treat a missing value as false. The parent need not save every returned field. No caller supplies its own assertion that a child finished.
 

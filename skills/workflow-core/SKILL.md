@@ -1,9 +1,9 @@
 ---
 name: workflow-core
-description: Use when adding workflow format support to a host or checking workflow, case and transition rules for child calls, trusted review snapshots, guards, bounded retries and parallel joins.
+description: Use when adding workflow format support to a host or checking workflow, case and transition rules for child calls, trusted review snapshots, external calls, event starts and waits, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.5.0"
+  version: "1.6.0"
   tags: "workflow, validation, conformance"
 ---
 
@@ -20,7 +20,7 @@ The [model rules](references/model.md) are the source of execution semantics. Sc
 ## Procedure
 
 1. Read the target project's `AGENTS.md`, existing model code, validation libraries and tests. Identify advertised model capabilities. Prefer existing Draft 2020-12 validation with RFC 3339 date-time assertion; otherwise implement equivalent native checks. Do not add Node as a production dependency solely for this reference CLI.
-2. Read [model.md](references/model.md). Use the canonical schemas and reject unknown structural fields. Keep each case pinned to its immutable workflow version.
+2. Read [model.md](references/model.md). Use the canonical schemas and reject unknown structural fields. Keep each case pinned to its immutable workflow version. For `invoke`, `await` or `start_event`, apply [external step rules](references/external.md). Check the [inspection example](assets/inspection.template.json) and [pure mappings](scripts/external-mappings.mjs); verify live contracts and delivery separately. Do not require those facilities for unrelated workflows.
 3. Implement pure `validate_template(document, exact_child_contracts)` checks: schema, local graphs, declarations, typed mappings, outcome coverage, ordered guards and finite retry cycles. The reference CLI accepts local child documents; a publishing host must separately retrieve the exact immutable published contract using authorized discovery. Local files cannot prove publication, availability or caller permissions.
 4. Implement `validate_instance(document, pinned_template)` using the case schema and exact workflow version. Validate types, states, visits, branches, schedules, pins, counters, provenance and public results. A legal snapshot does not prove that a transition to it was legal. Keep trusted identity, review snapshots, child receipts and recovery authority on the host side.
 5. Implement [trusted snapshots](references/model.md#trusted-review-snapshots) from server-held review evidence, not the submitted form. Test the [review example](assets/review-snapshot.template.json) against the [snapshot vectors](assets/snapshot-cases.json). The [pure mapping helper](scripts/review-mappings.mjs) illustrates only candidate writes, not authorization or commit.
