@@ -1,5 +1,7 @@
 # Workflow skills
 
+<a href="img/museum-loan.svg"><img align="right" width="46%" src="img/museum-loan.svg" alt="Museum loan workflow: an AI agent reads the file, an automatic rule routes missing paperwork to the registrar, and a curator decides whether to approve courier collection."></a>
+
 **Your agentic platform needs workflows! Here are the skills to add them and run them.** Built for multi-user chat applications where people and agents share work across sessions, with human reviews along the way.
 
 At **development time**, use [`workflow-support`](skills/workflow-support/SKILL.md) to integrate workflows and [`workflow-core`](skills/workflow-core/SKILL.md) for the rules, examples and tests. For the full integration, we recommend a frontier model that can read the included diagrams. At **runtime**, people use [`workflow`](skills/workflow/SKILL.md) in chat to author workflows, start cases and review steps. The host runs the workflow.
@@ -11,6 +13,8 @@ A workflow is modelled as a state machine (stored as JSON). Steps in the flow ca
 - Other workflows
 - tool calls (which can wrap for example calling an API on some other system)
 - Receiving async events from tools (e.g. the system calling you back).
+
+<br clear="right">
 
 ## Getting Started
 
