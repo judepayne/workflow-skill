@@ -1,11 +1,27 @@
 # Workflow skills
 
-**Your agentic platform needs workflows. Here are the skills to add them and run them.** Built for multi-user chat applications where people and agents share work across sessions, with human reviews along the way.
+**Your agentic platform needs workflows! Here are the skills to add them and run them.** Built for multi-user chat applications where people and agents share work across sessions, with human reviews along the way.
 
 At **development time**, use [`workflow-support`](skills/workflow-support/SKILL.md) to integrate workflows and [`workflow-core`](skills/workflow-core/SKILL.md) for the rules, examples and tests. For the full integration, we recommend a frontier model that can read the included diagrams. At **runtime**, people use [`workflow`](skills/workflow/SKILL.md) in chat to author workflows, start cases and review steps. The host runs the workflow.
+
+A workflow is modelled as a state machine (stored as JSON). Steps in the flow can be:
+- Human steps (the workflow skill will generate UI's for you)
+- Agentic steps (an Agentic step maps to a skill. Helpful if your application has a skill-authoring skill!)
+- Other workflows
+- tool calls (which can wrap for example calling an API on some other system)
+- Receiving async events from tools (e.g. the system calling you back).
+
+## Getting Started
+
+Open your coding agent in the repo of your agentic platform. Tell the agent, using the workflow-support, workflow-core and workflow skills, please add workflows to my app!
+
+The agent will explore the codebase, outline its approach and ask you key questions. Once that is done, the addition of workflow functionality is usually autonomous and takes several hours. Once the implementation is complete, independently reviewed (see below), tested and defects fixed, the agent will tell you if there are any outstanding defects that require your attention and offer to walk you through the new functionality that's been added to your agentic platform.
+
+## Pre-reqs
 
 - **Host prerequisites:** Authentication, authorization, skill discovery, tool calling, web forms, durable storage.
 - **For automation:** Background jobs, service identities, versioned skills.
 - **Reused when available:** App registration, human notifications, connector operations, event delivery, skill authoring.
+- **For your coding harness:** The ability to fire off subagents (to independently review code added by the main implementing agent).
 
 [Design](DESIGN.md) · [MIT License](LICENSE)
