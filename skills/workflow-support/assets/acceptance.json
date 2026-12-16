@@ -1,0 +1,224 @@
+{
+  "E1.1": {
+    "scenario": "Author a human handoff with a review, correction and final value. Preview, publish and start separately.",
+    "assertions": {
+      "01": "After preview: zero publications and zero cases for this definition.",
+      "02": "After publication confirmation: one exact version and still zero cases.",
+      "03": "After separate start confirmation: exactly one case pinned to that version and content."
+    }
+  },
+  "E1.2": {
+    "scenario": "Reviewer requests change. Try a blank reason, then enter reason R, go back from confirmation, submit and have the investigator open the alert.",
+    "assertions": {
+      "01": "Blank required reason is identified at the field; case, evidence and work assignments remain unchanged.",
+      "02": "Back restores R and other edits without submitting.",
+      "03": "Submit creates one inbox handoff to the intended investigator.",
+      "04": "Opening the task shows exact R and original value A without advancing the case.",
+      "05": "Where supported, the authorized alert opens that same task without deciding it."
+    }
+  },
+  "E1.3": {
+    "scenario": "Investigator replaces A with distinct B. Original reviewer approves B. Reload and check independent persisted evidence.",
+    "assertions": {
+      "01": "Returning review displays original A.",
+      "02": "Displayed reason equals R.",
+      "03": "Displayed correction equals B.",
+      "04": "Approval confirmation identifies B, not A.",
+      "05": "Persisted approved value equals B.",
+      "06": "Terminal return to the caller equals B, independently of the form and stored proposal.",
+      "07": "Recorded outcome is the declared approval outcome.",
+      "08": "Exactly one finish is recorded.",
+      "09": "Human sequence is starter, original reviewer, investigator, original reviewer with exact test identities.",
+      "10": "No pending review remains.",
+      "11": "Initial approval is muted and labelled not taken at the initial review.",
+      "12": "Final rejection is muted and labelled not taken at the returning review.",
+      "13": "After reload the authorized history and fresh readback still agree with the confirmed evidence and result."
+    }
+  },
+  "E2.1": {
+    "scenario": "Set one lookup and a two-correction limit. Approve immediately in one case and after a changed correction in a second.",
+    "assertions": {
+      "01": "First case executed exactly one lookup and zero corrections; return equals lookup value.",
+      "02": "Second executed exactly one lookup and one correction with the rejected value and reason.",
+      "03": "New review shows the changed value and one correction remaining.",
+      "04": "Second terminal return equals the changed value."
+    }
+  },
+  "E2.2": {
+    "scenario": "Repeat the same instruction twice with a supported unchanged second result. Reject again; approve a distinct manual resolution.",
+    "assertions": {
+      "01": "Second correction used the latest rejected value and same feedback, not a reset to the initial input.",
+      "02": "Fresh visit shows equal previous and current proposals as unchanged, with a blank new reason.",
+      "03": "Zero remaining is accurate on review, confirmation and finished history, including unused exits.",
+      "04": "Third rejection goes directly to investigation; final execution counts are one lookup and two corrections.",
+      "05": "Approved terminal return equals the investigator's distinct value."
+    }
+  },
+  "E2.3": {
+    "scenario": "First correction reports unsupported; decline the manual proposal.",
+    "assertions": {
+      "01": "Immediate investigation, no invented change or unchanged-success review.",
+      "02": "Exactly one lookup and one correction executed.",
+      "03": "Terminal outcome unresolved, with no approved value."
+    }
+  },
+  "E3.1": {
+    "scenario": "Expose an example without a publication. Preview, save and reopen a draft referencing it. Compare a valid control.",
+    "assertions": {
+      "01": "Preview draws the process and identifies the missing dependency without treating the example as callable.",
+      "02": "Reopened draft still has its exact source, visible map and dependency blocker.",
+      "03": "Publication fails for that dependency, creates no version; the valid control succeeds."
+    }
+  },
+  "E3.2": {
+    "scenario": "Publish the child separately, repair and publish the parent. Run each outcome with distinguishable result values.",
+    "assertions": {
+      "01": "Retrieved contract matches the exact published version, input types and outcome-specific return fields.",
+      "02": "Each child receives the mapped inputs and is linked to the correct parent visit and version.",
+      "03": "For every outcome, actual child values map to the specified parent values and recorded route.",
+      "04": "For each visit the displayed taken destination and each untaken alternative match those records."
+    }
+  },
+  "E4.1": {
+    "scenario": "Run both lane completion orders. Retry one lane while its sibling is complete.",
+    "assertions": {
+      "01": "In both orders the first success alone does not join.",
+      "02": "Retry changes only that lane's attempt; sibling retains its result, actor and completion.",
+      "03": "Both successful results survive with exactly one final join in each order."
+    }
+  },
+  "E4.2": {
+    "scenario": "Chain a second group reusing local names. Test automatic decision and immediate all-success join, then a variant with a different human action under the reused names.",
+    "assertions": {
+      "01": "Last confirmation in group one succeeds; repeating it produces no second effect.",
+      "02": "Automatic second group finishes without another human action; exactly one join per group.",
+      "03": "In the variant the second group's own action opens and completes, not the earlier action.",
+      "04": "History and map match actors, branch routes and joins separately for each group visit."
+    }
+  },
+  "E4.3": {
+    "scenario": "Write A through a step. One lane overwrites A with a child result, retries and retires it. Compare active sibling and post-join required reads.",
+    "assertions": {
+      "01": "Active sibling read rejected before publication because the value may disappear.",
+      "02": "Post-join read alone with no replacement also rejected; A cannot reappear.",
+      "03": "Guaranteed later replacement makes the join-only definition valid and returns the replacement.",
+      "04": "Keep the same replacement and restore the active sibling read: publication still refused for that read."
+    }
+  },
+  "E4.4": {
+    "scenario": "Parallel join followed by scheduled work. Use a controlled clock: enter Legal and Finance at T, approve at T+1h and T+4h in both orders on separate cases. Join directly into a human review with after_entry P1D and remind_before PT1H.",
+    "assertions": {
+      "01": "Both approval commits succeed in each order, not just their preparations.",
+      "02": "Persisted history retains each approval exactly once with the correct actor and lane.",
+      "03": "No join after the first approval; exactly one join commits with the last approval.",
+      "04": "The scheduled review visit starts at the final approval time T+4h.",
+      "05": "Persisted due_at is T+28h, exactly 24 hours after that visit begins.",
+      "06": "Persisted remind_at is T+27h, one hour before due_at.",
+      "07": "Reload and restart before the reminder preserve the same visit, due_at and remind_at.",
+      "08": "No early reminder. At T+27h deliver exactly once to the approved synthetic destination; repeated scans and restart do not duplicate delivery.",
+      "09": "The scheduled reviewer can complete the case; no pending schedule remains for that visit.",
+      "10": "Repeat with the join entering a second parallel group reusing lane and step names. Schedule its Finance review, complete its sibling and verify 01–09 in both first-group orders, with separate joins and no inherited timestamps."
+    }
+  },
+  "E5.1": {
+    "scenario": "Switch drafts and refresh. Open revision 1 in sessions A and B. Save a title in B. Reopen that draft in place in A, edit a different field and save.",
+    "assertions": {
+      "01": "Refresh opens the selected draft with its own source, not the previous selection.",
+      "02": "Reopening never combines stale editable fields with a newer revision token.",
+      "03": "Independent read preserves both edits or shows B intact with an explicit stale refusal in A."
+    }
+  },
+  "E5.2": {
+    "scenario": "Leave one chat offer pending, confirm another. Navigate away and back, send plain text, reload, then edit the subject elsewhere.",
+    "assertions": {
+      "01": "Before the plain turn, returning shows original read-only cards without live pending controls.",
+      "02": "After the turn and reload each card remains on its originating turn; adjacent text does not contradict the matching receipt.",
+      "03": "No effect for the pending offer, one for the confirmed offer, no replay.",
+      "04": "After the edit, dated or revision-labelled history stays distinct from links to current work.",
+      "05": "Renewal produces a distinct offer for the unchanged visit with the old offer invalid and zero effects. After re-entry require reselection."
+    }
+  },
+  "E5.3": {
+    "scenario": "Drop a response after commit, complete another request, then reload.",
+    "assertions": {
+      "01": "Original request recovers its own authorized receipt and effect, not the latest receipt.",
+      "02": "Reconciliation causes no second write or external execution."
+    }
+  },
+  "E6.1": {
+    "scenario": "Give private and public inputs identical default labels. Swap only the designated reference. Search distinct values, duplicates and as a denied viewer.",
+    "assertions": {
+      "01": "Publication preview and confirmation visibly distinguish the selected key and audience; swap requires fresh consent.",
+      "02": "Start entry and confirmation distinguish both fields and the audience of the disclosed one.",
+      "03": "Authorized search matches only the designated value; duplicates require selection.",
+      "04": "Private and denied searches disclose no protected matches, metadata or counts."
+    }
+  },
+  "E6.2": {
+    "scenario": "Display A. Sibling writes B before selection and separately between preparation and confirmation. Race reviewers, then revoke access on another open offer.",
+    "assertions": {
+      "01": "Keep action, consequence, authority and attempt valid. For each timing the submission succeeds with A in persisted evidence, never B or a refusal solely for sibling progress.",
+      "02": "Delay start and review preparation on each enabled surface. Edits are blocked or invalidate preparation; the stored effect equals the visible confirmation.",
+      "03": "Two eligible reviewers race valid offers: one commit and one unchanged refusal.",
+      "04": "After revocation an otherwise current offer cannot commit or renew evidence, with no new decision.",
+      "05": "Change the reviewed branch attempt and keep the reviewer eligible. The old offer fails for freshness without mutation; the new offer succeeds."
+    }
+  },
+  "E6.3": {
+    "scenario": "Use synthetic markers in restricted material. Inspect actual model inputs, file exposure and managed input/result reads through direct and indirect support paths.",
+    "assertions": {
+      "01": "Restricted markers absent from unauthorized model requests and accessible file contents; contrast a permitted control.",
+      "02": "After mode or access changes, old and fresh conversation payloads omit markers forbidden for further processing by the agreed policy matrix, even when previously retained. Verify a permitted control.",
+      "03": "For each route including history and exports, ordinary unauthorized users cannot read managed data.",
+      "04": "Each support request is denied or independently authorized and audited with matching actor, action and target; no implied case rights."
+    }
+  },
+  "E7.1": {
+    "scenario": "Submit once per case. Deliver completion before and after registration in separate cases. Restart and redeliver.",
+    "assertions": {
+      "01": "Independent service evidence proves one submission per case, no restart resubmit.",
+      "02": "Both observed arrival orders yield one correctly correlated transition each despite duplication.",
+      "03": "Attempt a second wait on the spent ticket: reject reuse, never strand in normal waiting."
+    }
+  },
+  "E7.2": {
+    "scenario": "Deliver independent arrivals before and after entry across source clock rollback. Publish, then independently activate an automatic start.",
+    "assertions": {
+      "01": "Only the eligible occurrence advances the wait once, independent of sender time.",
+      "02": "Before activation, a viewer authorized for service-started cases observes zero starts after an eligible event.",
+      "03": "After activation a distinct eligible occurrence and its duplicate create exactly one pinned case."
+    }
+  },
+  "E7.3": {
+    "scenario": "Change only the event contract identity after activation. Separately exhaust delivery retries.",
+    "assertions": {
+      "01": "Delivery to the old activation starts no case; matching contract control starts one.",
+      "02": "Delivery to the old wait does not resume it; matching contract control resumes once.",
+      "03": "Exhausted delivery surfaces intervention in authorized case status, not ordinary waiting."
+    }
+  },
+  "E8.1": {
+    "scenario": "Withdraw alert and event permissions one at a time, restore them, and separately fail alert delivery.",
+    "assertions": {
+      "01": "For each independently withdrawn grant, unrelated authorized human decisions still commit.",
+      "02": "Revoke wait delivery authority after claim but before effect: zero unauthorized transitions.",
+      "03": "Restore event access: reconcile eligible pending work once or expose a recoverable blocker.",
+      "04": "Optional alert failure does not undo a decision.",
+      "05": "Revoke start delivery authority after claim but before effect: zero unauthorized starts.",
+      "06": "Revoke alert delivery authority before dispatch: zero unauthorized deliveries.",
+      "07": "Restore alerts: eligible pending alerts reconcile once or visibly block; obsolete ones retire.",
+      "08": "For each withdrawal, unrelated eligible timers still fire.",
+      "09": "For each withdrawal, unrelated eligible waits still advance.",
+      "10": "Where delivery is mandatory, its failure remains visible as a blocker until reconciled."
+    }
+  },
+  "E8.2": {
+    "scenario": "Age a managed claim and deny recovery, both before worker startup and during execution. Restore authority and race claimants.",
+    "assertions": {
+      "01": "Each resume path including general host controls leaves execution, ownership and evidence unchanged while denied.",
+      "02": "Ordinary conversation cannot take ownership before first worker turn.",
+      "03": "An expired holder returning late cannot finalize unknown work without authorized reconciliation.",
+      "04": "After restoration one owner reconciles the original intent, with one accepted result and no blind replay."
+    }
+  }
+}

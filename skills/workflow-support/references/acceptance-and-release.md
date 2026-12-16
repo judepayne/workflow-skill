@@ -4,23 +4,21 @@ Use this checklist for the generated host integration, not as permission to oper
 
 ## Trial entry and required checks
 
-Before the first test confirm the developer’s explicit ON/OFF choice for this trial and verify effective mode. If missing, ask and wait per [channels](channels.md). Do not count an earlier trial or policy default as an answer.
+Confirm the developer’s explicit ON/OFF choice before any trial tests. The unchanged-host baseline may predate the control; verify effective mode as the intended user before workflow business tests. If missing, ask and wait per [channels](channels.md). Do not count an earlier trial or policy default as an answer.
 
 - Run the [channel tests](channels.md#prove-it) and [screen checks](screens.md#5-acceptance-evidence) with recorded evidence. No silent read-only fallback.
 - Run the [snapshot supplement](../../workflow-core/references/conformance-inventory.md#snapshot-supplement) through the shared host operations. Test stale offers, prior values after reload and unchanged proposals. Preview must not advance a real case. Test disabled capability reporting if support is partial.
-- On returning-author handoff, actually retrieve the draft in a fresh conversation or round-trip the user-held content. An inaccessible workspace path fails delivery.
+- In fresh sessions test both the original author revising their publication and an authorized second author; retrieve the draft or round-trip user-held content. An inaccessible workspace path fails delivery.
 
 ## Review and repair pass
 
-Switch from implementing to trying to disprove the result. Read the complete change set, including new files, configuration, migrations, client state and delegated work. Trace each approved operation from the actual caller through authorization, persistence, recovery and presentation. Compare against the agreed map and contracts, not the implementation summary. Check the [native integration proofs](optional-facilities.md#prove-the-integration). Identify any feature that works only in a test harness, is never wired into startup, or lacks a reachable authorized caller.
+**Build, retain and run this end-to-end suite in the host.** Give it one repeatable entry point. Reuse existing tests where they prove a row. Use fresh isolated data, separate authenticated users, installed routes, real persistence and normal startup. Drive enabled screens in a browser; compare displayed evidence with authorized independent readback. Never seed the state being tested. Use approved substitutes only at external boundaries and label them. Detailed checks below extend these journeys.
 
-Use fresh examples not copied from the implementation tests. Exercise the installed service and both enabled surfaces, not just pure functions:
+**Exit conditions.** Copy the [E1–E8 test manifest](../assets/acceptance.json) unchanged into host tests. It prescribes scenarios and expected results, not implementation names or business defaults. E2 uses a separate bounded example. For E7–8 exercise the [native integrations](optional-facilities.md#prove-the-integration).
 
-- **What was actually shown?** Render A, let a sibling change the underlying value to B without changing this branch’s attempt, then prepare and submit from the original form. Repeat with the change between preparation and confirmation, and two tabs displaying different evidence. Bind a trusted offer at presentation, not first at action selection. Record and snapshot A or reject stale with no writes; never silently substitute B. Compare displayed defaults, edits, omitted optional fields, history and resulting data. Verify that a changed consequence cannot be silently confirmed.
-- **Can published work finish?** For each supported construct, start a freshly published workflow and exercise its paths to completion or a deliberate wait. Reuse local branch and step names in successive parallel groups, reverse completion order, revisit a step and restart mid-case. Try identifiers resembling internal events, unbound display fields and editable prefills. Reject unsupported definitions before publication, not only when a reviewer acts. Check the business result and evidence, not just a success code.
-- **Can people recover?** Find one of several cases by an authorized business reference; verify ambiguous and denied searches. Switch focus, navigate away and return, refresh permissions, lose the confirmation response and reopen in a fresh session. Preserve safe unsent edits only for the same authorized offer or warn before discarding. Never restore stale authority or blindly repeat an effect.
-
-For each defect, reproduce it, add a failing regression where practical, fix the cause within scope, rerun the reproduction and affected suites, then review the integrated changes again. Run the host’s required final checks. Do not weaken tests, change the example to avoid the issue or count documenting an in-scope bug as fixing it. If a remedy needs a policy decision, changed scope or uncertain external replay, stop that path safely and ask. Report findings, repairs, evidence and unresolved risks; do not sign off an affected capability with unresolved correctness or authorization defects.
+1. Each entry contains a scenario and keyed assertions. Join keys with a dot (`E1.3.06` checks the terminal return). Build host-native executable proofs for **every assertion**. Several can share a journey but each needs its own executed comparison. Record ID, test locator, expected, independently observed actual, verdict and evidence. Never infer a return from its declaration, a denial from an unrelated error or a pass from a screenshot, marker, aggregate, manifest text or a sibling assertion. Use authorized test readers; do not broaden production disclosure to collect proof.
+2. Bind assertions and evidence to this run, build and agreed criteria. Fail the command on missing, skipped, failed or unevidenced checks. In throwaway runs prove rejection of omitted, failed, stale and duplicate results masking a missing test. Preserve the full manifest: report pre-agreed exclusions separately from scoped success, never as passes. If a required facility or approval is unavailable, verify safe refusal, mark blocked and continue independent checks. Never represent a partial run as a full pass.
+3. Use pass, fail, blocked or not applicable (pre-agreed with rationale). A scenario passes only when all applicable assertions pass; no applicable assertions is not a pass. Maintain separate [host regression results](host-regression.md) and [independent review decisions](independent-review.md). Preserve failures, repair in scope, rerun each reproduction then the suite and host gates. Do not replay uncertain effects. Hand over commands and the final result matrix. No full sign-off without all three evidence tracks or with open correctness or authorization defects, even if the command succeeds.
 
 ## Separate the evidence
 
@@ -46,7 +44,7 @@ Let the host owner choose execution authority; record initiator, triggering deci
 
 ## Client-name end-to-end test
 
-Use the supplied, already-authored [client-name workflow](../../workflow-core/assets/client-name.template.json) unchanged. A native test client can validate, preview, publish and start it through the same installed operations the authoring skill will call; then submit through the shared review route and read back the persisted result through an authorized status operation. The [case awaiting review](../../workflow-core/assets/client-name.instance.json) is useful for isolated handler tests, not a substitute for starting a case. The conversational `workflow` client is not required to prove the runtime. When installed, lead the developer through the [actual production-skill walkthrough](#developer-walkthrough-with-the-production-skill) in the isolated environment; do not merely offer a later test. Record the client release, host revision, operations exercised and outcome, including any blocked stage. Do not label a native harness run or document inspection as a client end-to-end pass. If the client is absent, record that test as unavailable; continue native runtime acceptance.
+Use the [client-name workflow](../../workflow-core/assets/client-name.template.json) unchanged for the baseline below. The [case awaiting review](../../workflow-core/assets/client-name.instance.json) is a handler fixture, not a start. For E2’s bounded variants use a separate authorized definition with explicit limits and failure routes. Native runtime tests do not replace the [production-skill walkthrough](#developer-walkthrough-with-the-production-skill).
 
 1. Validate and preview the workflow. Confirm neither operation publishes, starts a case, launches work nor notifies anyone. Publish a confirmed immutable version; start separately with valid inputs. Verify the case pins that workflow version and rejects missing, mistyped or undeclared inputs.
 2. Run the agent step through the host test execution path. Persist the selected exact approved skill release before dispatch, then the run receipt. Accept only validated declared outputs for the outstanding run and visit. Verify the proposed name is rendered by the shared authenticated review page.
@@ -54,7 +52,7 @@ Use the supplied, already-authored [client-name workflow](../../workflow-core/as
 4. Let the agent receive the rejection feedback and resubmit a corrected name. Reuse its pinned release and record the new run. Verify a fresh review visit, revision and deadline; retain the original rejection evidence and original displayed name.
 5. Submit approval from the old tab, including after re-entry into the same state. Expect rejection with the entire case unchanged. Approve from the current page: finish once, clear active scheduling and retain the corrected name in decision evidence. Repeated submission must not append history or advance again.
 
-Race two eligible role members on the same review attempt: only the first valid commit wins, and the review step disappears from everyone's eligible inbox. Reject unknown events, extra or read-only fields, control-field writes, forged actor/destination values and results from obsolete or mismatched runs. For every refusal compare the whole stored case, not just its state.
+Race two eligible role members on the same review attempt: only the first valid commit wins, and the review step disappears from everyone's eligible inbox. Reject unknown events, extra or read-only fields, control-field writes, forged actor/destination values and results from obsolete or mismatched runs. For every refusal compare the whole stored case, not just its state. Include two tabs with different evidence, edited defaults, omitted fields, changed consequences, identifiers resembling internal events and unbound display fields.
 
 ### Check the real operation contract
 
@@ -88,6 +86,8 @@ Keep the canonical branches and entitlements unchanged. If the trial policy supp
 - Exercise both final-approval orderings and a real storage-boundary race. Both decisions survive; the all-success join commits exactly once with the final decision, with no extra revision or lost history.
 - An unknown external outcome pauses only the affected branch; independent work continues, but the join cannot treat uncertainty as success.
 
+For **E4.4**, publish separate variants, leaving the canonical example intact. Drive both approval orders through the installed service. Derive expected times independently from the controlled clock, not the scheduler under test or the last history row with a matching lane name. Compare persisted visits and actual reminder deliveries across restarts. A successful unscheduled control does not pass the scheduled variant.
+
 ## Child, guard and cycle acceptance
 
 Use the core [research child](../../workflow-core/assets/research-client-name.template.json) and [review parent](../../workflow-core/assets/review-client-name.template.json) unchanged as the positive fixtures. Resolve their test skills and entitlement through the approved fixture policy, not shared business-specific code. Run the following through actual host operations, native persistence and workers; core document checks alone do not pass these gates. Mutations are negative test copies, not new dialects. Compare the whole case on every refusal and the observable children, evidence and counters after recovery.
@@ -115,7 +115,7 @@ If child execution, decisions or loops are not in the approved implementation sc
 
 Inspect the first saved candidate **before coaching**. Independently count actual corrections to exhaustion and trace distinct initial, corrected and investigator-approved names through the terminal returns. Check both unresolved exits. Record missed requirements separately from repairs after a user challenge. Never publish an incorrect candidate to test a hypothesis.
 
-When `workflow` is installed, guide the developer through the following now using synthetic data and a test identity. Keep confirmations explicit; installation approval is not workflow publication or case-start consent. If absent, record the client stage as unavailable and continue native acceptance.
+When `workflow` is installed, exercise this journey in Phase VI with an authorized test participant or approved isolated harness using the actual client. In VII offer the developer a guided version; declining does not change the evidence. Use synthetic data and explicit confirmations; installation approval is not workflow publication or case-start consent. If the client is absent, record that stage as unavailable and continue native acceptance.
 
 1. Discover the host-owned guide through its approved locator and report model capabilities and actual callable operations. No development-skill, repository, command or storage fallback.
 2. Ask for a representative case and exception and draft a **different** workflow within the advertised available capabilities. Resolve skills, roles and individual external-operation contracts through authorized discovery. On a partial host, use the available scope and stop honestly at its boundary.
@@ -173,7 +173,17 @@ Identify host, environment, host release/revision and document revision; give al
 
 Check this document on every setup, upgrade and repair; update it when operations, auth, model capabilities or availability change. Evidence must identify environment, host revision, tested identity class, result and remaining limits without exposing sensitive data. Production-visible evidence links must themselves be authorized and safe; keep detailed internal evidence separately. Remove secrets, credential references, private infrastructure details, internal runbook links and host code/command fallbacks from the exposed contract. Keep chat-authoring readiness, document verification and runtime acceptance separate.
 
-Lead sign-off with a concise human summary of what users can do, substitutions/target differences, blockers and next action, then the per-capability evidence matrix. Never infer an overall pass from a demonstration or green test count.
+Lead with what users can do, substitutions and differences from the target. Never infer an overall pass from a demonstration or green test count.
+
+### Developer report of partial results
+
+After repairs and reviews, deliver **What remains unproved** in conversation before the optional demonstration. Reconcile the final build against every agreed assertion, regression and reviewer finding. Group by user impact, most consequential first. Distinguish **confirmed defects**, **partial or missing proof** (including blocked tests and fixes awaiting independent recheck) and **agreed exclusions**. Do not relabel a failed check as partial. If none remain, say so and identify the scope and evidence supporting that conclusion.
+
+For each item give the affected capability and IDs, what worked, what failed or remains unknown, the practical consequence, and a precise evidence locator. Offer a next investigation or a safe, reproducible demonstration step with the required role, setup and expected observation. Where demonstration is unsafe or impossible, explain the prerequisite instead. For example: “Approval displays the corrected value, but the caller’s return was not verified (E1.3.06). A downstream step might still receive the original. Inspect the authorized test caller’s result for a synthetic A → B correction; expect B.”
+
+Link to the full matrix, including each finding’s disposition, repair and independent recheck or reason still open. Keep the summary available if the developer declines the demo. A walkthrough is not a waiver, a repair or a substitute for evidence.
+
+### Operator handover
 
 For a completed integration, hand over deployable host code and a short operator runbook containing:
 

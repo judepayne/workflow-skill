@@ -59,6 +59,31 @@ test('numeric order is not lexicographic', () => {
   check(t, 0);
 });
 invalid('bindings reject inherited input names', t => { t.states.gather_name.inputs.client_ref.from = 'input.constructor'; }, /undeclared start input/);
+invalid('optional start input cannot strand a review', t => {
+  t.start_inputs.note = { type: 'string', required: false };
+  t.states.awaiting_validation.form.fields[0].from = 'input.note';
+}, /form\/fields\/0\/from: .*input.note.*optional/);
+invalid('optional start input cannot supply a required agent argument', t => {
+  t.start_inputs.client_ref.required = false;
+}, /input.client_ref.*optional/);
+invalid('missing guard value must not silently select otherwise', t => {
+  t.start_inputs.flag = { type: 'boolean', required: false };
+  t.states.gather_name.on.completed = { routes: [
+    { when: { field: 'input.flag', eq: true }, next: 'name_validated' },
+    { otherwise: true, next: 'awaiting_validation' },
+  ] };
+}, /input.flag.*optional/);
+invalid('terminal returns cannot promise an optional start value', t => {
+  t.start_inputs.note = { type: 'string', required: false };
+  t.outcomes = { verified: { note: 'string' } };
+  Object.assign(t.states.name_validated, { outcome: 'verified', returns: { note: { from: 'input.note' } } });
+}, /returns\/note\/from: .*input.note.*optional/);
+test('optional start input can supply an explicitly optional argument', () => {
+  const t = example();
+  t.start_inputs.client_ref.required = false;
+  t.states.gather_name.inputs.client_ref.optional = true;
+  check(t, 0);
+});
 invalid('optional data still needs writer', t => { t.states.gather_name.inputs.reviewer_feedback.from = 'data.missing'; }, /no declared writer/);
 invalid('deadline positive', t => { t.states.awaiting_validation.deadline.after_entry = 'P0D'; }, /positive elapsed/);
 invalid('reminder before entry rejected', t => { t.states.awaiting_validation.deadline.remind_before = 'P3D'; }, /shorter than after_entry/);

@@ -17,7 +17,7 @@ Do this before presenting a new or revised candidate as ready, and repeat affect
 
 ## Preview without effects
 
-Use only a documented effect-free operation in the authorized channel. No publication, case or child creation, dispatch, notification or business write. If preview is browser-only, guide the user there. If unavailable or denied, say so. Label a conversational walkthrough as illustrative. Distinguish static sample forms, rendered process views, simulated traces and observed execution.
+Use only a documented effect-free operation in the authorized channel. No publication, case or child creation, dispatch, notification or business write. If preview is browser-only, guide the user there. If blocked, check the exact candidate and its dependencies. Validation, presentation and preview may share one failing lookup; repeated errors on one draft do not establish a host outage. Name the affected step and the smallest verified remedy, distinguishing absence from lack of visibility. Offer an illustrative plain-language outline if needed, not unrendered diagram code or publication. Distinguish static sample forms, rendered process views, simulated traces and observed execution.
 
 Show the agreed step → skill choices with release selectors and material limits in the preview or alongside it. Flag unresolved choices and differences from the recommendation; do not ask again about unchanged accepted choices. A selector is not an observed execution pin.
 

@@ -10,7 +10,7 @@ Map permissions separately for case summaries, detail, visible step labels, deci
 
 ## List the caller’s cases
 
-Use one row per relevant, visible case. Show the workflow name, safe case reference, current work, who or what is awaited, and any visible deadline or overdue label. Link the row to its progress panel. Provide **All**, **Waiting on me**, **Waiting elsewhere** and **Finished** filters or equivalent host controls. Keep blocked work and uncertain outcomes identifiable, not indistinguishable from normal waiting.
+Use one row per relevant, visible case. Designate an authorized business reference per publication, including children; otherwise use an opaque case ID. Never infer it from field order or type. Apply the same disclosure rule to search, cards, chat and alerts. Show the workflow name, safe case reference, current work, who or what is awaited, and any visible deadline or overdue label. Link the row to its progress panel. Provide **All**, **Waiting on me**, **Waiting elsewhere** and **Finished** filters or equivalent host controls. Keep blocked work and uncertain outcomes identifiable, not indistinguishable from normal waiting.
 
 - **Waiting on me** means the caller currently has at least one actionable review on that case. Check case access, current visit, action authority and required entitlement through the same host rules as the inbox. An overdue step can still qualify. A past decision, starting the case or receiving a reminder is insufficient.
 - **Waiting elsewhere** covers active cases without an action for this user, such as another role’s review, an agent run, a pending child or an external result. Distinguish submission accepted from final result received. A stopped monitor or missing correlation is a blocker, not normal waiting. Show the reason only when authorized. Where action eligibility cannot be verified, show that limitation rather than guessing who can act. Finished cases show their actual terminal result, which need not be approval.
@@ -24,17 +24,25 @@ Support business-reference lookup consistently across permitted surfaces. Separa
 
 Use the case’s exact workflow version, current root and branch visits, accepted history and trusted work status. Return a safe display of the process from the host. Case access need not grant access to full authoring source. Do not send a hidden graph, private results or actor details to the browser and hide them with CSS.
 
-Show the whole permitted process in sequence. Use the connected diagram and an equivalent accessible outline. The text below describes the information, not a substitute for the diagram in a graphical host. The following illustration shows a rejected proposal returning for a fresh decision:
+Show the whole permitted process in sequence. Use the connected diagram and an equivalent accessible outline. The text below describes the information, not a substitute for the diagram in a graphical host. This example shows a completed choice, the current handoff and a future choice. Note the hollow dot at the start of every side exit. The checking team makes both decisions; the investigation team performs the intervening correction:
 
 ```text
-Client name review · case 42 · business version 2
-Done      Gather name       Completed by research agent
-Done      Review · visit 1  Rejected by A. Lee · 09:18 UTC
-Done      Correct name      Completed by correction agent
-→ HERE    Review · visit 2  Waiting on me · due Thursday 14:00 UTC
-  If approved               Finish: name validated
-  If rejected               Use last correction (1 of 2 used), then fresh review if supported
-  If unsupported/exhausted  Start a human investigation step
+Dispatch clearance · PK-809 · v1
+✓  Check the dispatch reference
+│  Team · Checking · Reviewer A · 08:30 UTC
+│  Decision: Repair requested
+│
+├── ○ Clear dispatch → Cleared · Not taken
+│
+◉  HERE · Enter a corrected label
+│  Team · Investigation
+│  Waiting for correction
+│
+○  Review the corrected label
+   Team · Checking
+   │
+   ├── ○ If approved → Cleared
+   └── ○ If refused → Unresolved
 ```
 
 - **Counts:** a case revision, branch token or run ID is not a review number. Derive any ordinal from recorded visits with an explicit scope (e.g. Legal, this branch and cycle). Distinguish operation visits from metered retries. One direct correction plus one retry allows two corrections; “0 of 1 retries” alone obscures that. Show business counts where proven, otherwise describe the stage and known next route. Omit unsupported totals. Use the same facts in chat, forms and progress views.
@@ -48,5 +56,7 @@ Use the host’s subdued, legible text colour for completed visits (for example,
 ## Browser acceptance
 
 Use synthetic identities. Open the same case as an eligible reviewer and a permitted observer. Check their different lists and labels, then have a colleague complete the step. Refresh both views and verify that the action disappears and the recorded result appears with only permitted attribution. Repeat after revocation, with a restricted child and with a hidden case on a later page. Check direct links and response payloads as well as visible text.
+
+Inspect a real case with a bypassed early finish and a later decision that can reach the same outcome. Capture overview → open review → confirmation → receipt on both enabled surfaces. Fail if the map disappears, a side exit has no connector and dot, an untaken outcome interrupts the actual route, or an actor or handoff can only be found in activity, raw source or a tooltip. Verify the selected path changes only after the recorded decision. Check the finished view for phantom future steps.
 
 Exercise rejection and fresh review, simultaneous active branches, one completed sibling, an overdue step, a blocked or uncertain step, conditional alternatives and a finished case. Publish a new workflow version and confirm the old case still displays its own route. Check the outline without colour and with a keyboard. Select from each filter, refresh and return from a review. Assert filter, selection and scroll persist, including when the selected row legitimately leaves the filter. Record the views actually exercised, not just the underlying API results.

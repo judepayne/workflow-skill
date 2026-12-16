@@ -147,7 +147,7 @@ test('revisiting a child retires its result without restoring an overwritten pro
   // Even a required input to the new visit cannot consume that visit's old result.
   t.states.call.inputs.reviewer_feedback = { from: 'data.value' };
   const result = validateTemplate(t, [child()]);
-  assert.ok(result.errors.some(e => e.path === '/states/call' && /not available/.test(e.message)));
+  assert.ok(result.errors.some(e => e.path === '/states/call/inputs/reviewer_feedback/from' && /not available/.test(e.message)));
 });
 function parallelProvenance() {
   const t = provenanceTemplate();
@@ -176,6 +176,44 @@ test('parallel join cannot retain an input invalidated in one branch', () => {
     start_state: 'write', states: { write: valueWriter('done'), done: { terminal: true } }
   };
   assert.deepEqual(validateTemplate(t, [child()]), { valid: true, errors: [] });
+});
+test('retiring an inherited child result cannot invalidate an independent sibling rewrite', () => {
+  const t = parallelProvenance();
+  t.states.work.on.completed = 'review';
+  t.states.review = repeatAction('work');
+  const { sibling } = t.states.work.branches;
+  sibling.start_state = 'inspect';
+  sibling.states.inspect = repeatAction('write');
+  sibling.states.inspect.on.finish = 'write';
+  sibling.states.write = valueWriter('done');
+  assertUnavailable(t);
+  // Move the independent write before the read, leaving the same joined result.
+  sibling.start_state = 'write';
+  sibling.states.write.on.completed = 'inspect';
+  sibling.states.inspect.on = { again: 'done', finish: 'done' };
+  assert.deepEqual(validateTemplate(t, [child()]), { valid: true, errors: [] });
+});
+test('retiring a fresh write can strand an active sibling even when every join has a value', () => {
+  const t = parallelProvenance();
+  const { child: research, sibling } = t.states.work.branches;
+  sibling.start_state = 'review';
+  sibling.states.review = repeatAction('done');
+  sibling.states.review.on.finish = 'done';
+  const check = () => validateTemplate(t, [child()]);
+  assert.deepEqual(check(), { valid: true, errors: [] });
+  research.states.call.on.name_found.next = 'again';
+  research.states.again = repeatAction('call');
+  research.states.again.on.finish = 'done';
+  // Even if a later write guarantees the join, the sibling can open mid-retry.
+  research.states.call.on.cannot_verify.next = 'restore';
+  research.states.restore = valueWriter('done');
+  const path = '/states/work/branches/sibling/states/review/form/fields/0/from';
+  for (const reverse of [false, true]) {
+    if (reverse) t.states.work.branches = { sibling, child: research };
+    assert.ok(check().errors.some(e => e.path === path && /not available/.test(e.message)));
+  }
+  sibling.states.review.form.fields[0].from = 'input.client_ref';
+  assert.deepEqual(check(), { valid: true, errors: [] });
 });
 test('a sibling snapshot cannot guarantee a join read after local child overwrite and retirement', () => {
   const t = parallelProvenance();

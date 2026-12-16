@@ -92,17 +92,18 @@ function validate(template, children, called) {
   // Unlike retiring an inherited value on branch entry, retiring a fresh
   // branch write may erase a sibling's earlier write in some commit orders.
   const retiredHere = Symbol('retired within this branch');
-  const enter = (state, values, branch) => {
+  const enter = (state, values, branch, retirements) => {
     const result = copy(values);
-    if (['workflow', 'invoke', 'await'].includes(state?.operator)) for (const owners of result.values()) {
+    if (['workflow', 'invoke', 'await'].includes(state?.operator)) for (const [binding, owners] of result) {
       for (const owner of owners) if (producer(owner) === state) {
+        retirements?.get(binding).add(owner);
         owners.delete(owner);
         owners.add(branch && owner === state ? retiredHere : null);
       }
     }
     return result;
   };
-  function definite(graph, initial, branch = false) {
+  function definite(graph, initial, branch = false, retirements) {
     const names = Object.keys(graph.states);
     const localEdges = Object.entries(graph.states).flatMap(([from, state]) =>
       (state.routes ? [['routes', { routes: state.routes }]] : Object.entries(state.on ?? {})).flatMap(([event, transition]) =>
@@ -153,16 +154,31 @@ function validate(template, children, called) {
       for (const name of names) {
         const predecessors = localEdges.filter(e => e.to === name && reachable.has(e.from)).map(transfer);
         if (name === graph.start_state) predecessors.push(initial);
-        const next = enter(graph.states[name], merge(predecessors), branch);
+        const next = enter(graph.states[name], merge(predecessors), branch, retirements);
         if ([...next].some(([b, owners]) => owners.size !== incoming.get(name).get(b).size || [...owners].some(owner => !incoming.get(name).get(b).has(owner)))) { incoming.set(name, next); changed = true; }
       }
     }
-    // Refresh branch analyses with the converged entry values, including dead ends.
-    for (const name of names) if (graph.states[name].operator === 'parallel') for (const sub of Object.values(graph.states[name].branches)) definite(sub, incoming.get(name), true);
+    // A sibling may be read mid-retry, before a later write repairs the join.
+    // Track retirement separately from exit effects. A fresh write can overwrite
+    // any sibling first; an inherited producer can only retire its own value.
+    for (const name of names) if (graph.states[name].operator === 'parallel') {
+      const entry = copy(incoming.get(name));
+      for (const [b, owners] of entry) entry.set(b, new Set([...owners].map(owner => owner === null ? null : { inherited: true, owner })));
+      const lanes = Object.values(graph.states[name].branches).map(sub => {
+        const retired = empty();
+        return { retired, reads: definite(sub, entry, true, retired).incoming };
+      });
+      for (const lane of lanes) for (const other of lanes) if (lane !== other) {
+        for (const [b, owners] of other.retired) for (const owner of owners) {
+          for (const reads of lane.reads.values()) if (!owner.inherited || reads.get(b).has(owner)) reads.get(b).add(null);
+        }
+      }
+    }
     const terminals = names.filter(n => reachable.has(n) && graph.states[n].terminal).map(n => incoming.get(n));
     const exit = merge(terminals);
     const result = { incoming, transfer, exit };
-    assignments.set(graph, result);
+    // Temporary join probes (including guard checks) must not replace final reads.
+    if (!branch || retirements) assignments.set(graph, result);
     return result;
   }
   definite(template, new Map([...writers.keys()].map(b => [b, new Set([null])])));
@@ -333,15 +349,16 @@ function validate(template, children, called) {
     }
     const { incoming, transfer } = assignments.get(graph);
     const available = (binding, set, location) => {
+      if (binding.startsWith('input.') && template.start_inputs[binding.slice(6)]?.required === false) report(location, `binding ${binding} is optional but this read requires a value`);
       if (binding.startsWith('data.') && writers.has(binding) && (!set.get(binding)?.size || set.get(binding).has(null) || set.get(binding).has(retiredHere))) report(location, `binding ${binding} is not available on every incoming outcome/path`);
     };
     for (const edge of edges) if (reachable.has(edge.from) && edge.route.when?.field) available(edge.route.when.field, transfer(edge), edge.at);
     for (const name of names) if (reachable.has(name)) {
       const state = graph.states[name], here = ptr(statesPath, name), set = incoming.get(name);
       if (state.operator === 'await') available(state.subject, set, ptr(here, 'subject'));
-      for (const value of Object.values(state.returns ?? {})) available(value.from, set, here);
-      for (const field of state.form?.fields ?? []) if (field.from) available(field.from, set, here);
-      for (const value of Object.values(state.inputs ?? {})) if (!value.optional) available(value.from, set, here);
+      for (const [key, value] of Object.entries(state.returns ?? {})) available(value.from, set, `${here}/returns/${key}/from`);
+      for (const [i, field] of (state.form?.fields ?? []).entries()) if (field.from) available(field.from, set, `${here}/form/fields/${i}/from`);
+      for (const [key, value] of Object.entries(state.inputs ?? {})) if (!value.optional) available(value.from, set, `${here}/inputs/${key}/from`);
     }
   }
   return { valid: errors.length === 0, errors };

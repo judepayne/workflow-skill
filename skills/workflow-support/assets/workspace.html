@@ -215,10 +215,73 @@
       box-shadow: 0 0 0 4px #dceaff;
       border-color: #2259bd;
     }
+    .map .done,
+    .bypassed {
+      color: #536478;
+    }
+    .actor {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 3px 0;
+    }
+    .map .now > strong {
+      color: #144a99;
+    }
+    /* Side exits attach to their decision, never to the following step. */
     .fork {
-      margin: 9px 0 0 4px;
-      padding: 4px 12px;
-      border-left: 2px dashed #93a8c2;
+      margin: 10px 0 0 -23px;
+      display: grid;
+      gap: 10px;
+    }
+    .map li:last-child:has(> .fork) {
+      border-color: #b4c3d4;
+    }
+    .map li:last-child > .fork {
+      margin-left: -24px;
+    }
+    .exit .fork {
+      margin-left: 0;
+      border-left: 2px solid #b4c3d4;
+    }
+    .exit {
+      position: relative;
+      padding-left: 44px;
+    }
+    .exit::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 26px;
+      border-top: 2px solid #93a8c2;
+    }
+    .exit::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border: 2px solid #6c7f99;
+      border-radius: 50%;
+      background: white;
+    }
+    .bypassed::before {
+      border-top-style: dashed;
+    }
+    .exit .fork > .exit:last-child {
+      margin-left: -2px;
+    }
+    .map li:last-child .fork > .exit:last-child {
+      background: linear-gradient(#b4c3d4 12px, white 12px) left / 2px 100% no-repeat;
+    }
+    .exit .return {
+      margin-top: 6px;
+    }
+    #dispatch {
+      max-width: 800px;
+      margin-inline: auto;
     }
     .event {
       display: grid;
@@ -262,25 +325,48 @@
       background: #f2f7ff;
       padding: 8px 12px;
     }
-    .join {
-      border-top: 3px double #79899a;
-      text-align: center;
-      padding: 8px;
-    }
-    .links {
+    .tracks {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .links .step {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
       position: relative;
+      padding: 18px 0;
     }
-    .links .step:before {
-      content: "↓";
+    .tracks::before,
+    .tracks::after {
+      content: "";
+      position: absolute;
+      inset-inline: calc(25% - 4px);
+      height: 16px;
+      border: 2px solid #93a8c2;
+    }
+    .tracks::before {
+      top: 0;
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+    }
+    .tracks::after {
+      bottom: 0;
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
+    }
+    .junction {
+      text-align: center;
+    }
+    .junction::after {
+      content: "";
       display: block;
-      color: #56708c;
-      font-size: 1.25rem;
+      height: 14px;
+      width: 2px;
+      margin: auto;
+      background: #93a8c2;
+    }
+    .tracks .return {
+      border-radius: 8px;
+      border: 2px solid #255cb5;
+      border-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
     }
     .end {
       border-radius: 16px;
@@ -297,9 +383,20 @@
       main {
         padding: 14px;
       }
+      .tracks {
+        padding: 0 0 0 12px;
+        border-left: 2px solid #93a8c2;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tracks::before,
+      .tracks::after {
+        display: none;
+      }
+      .tracks .step {
+        padding: 10px;
+      }
       .grid,
-      .pair,
-      .links {
+      .pair {
         grid-template-columns: minmax(0, 1fr);
       }
       .panel,
@@ -328,7 +425,11 @@
   <div class="notice line">
     <nav aria-label="Main"><a href="#workspace" aria-current="page">Workflows</a></nav>
     <span>Design reference · synthetic data · inert controls · simulated agents</span>
-    <a href="#chat">Chat example</a>
+    <nav aria-label="Examples">
+      <a href="#dispatch">Decision branches</a>
+      <a href="#parallel">Parallel reviews</a>
+      <a href="#chat">Chat example</a>
+    </nav>
   </div>
   <main id="workspace">
     <header class="line">
@@ -402,38 +503,52 @@
         <h2>Process</h2>
         <ol class="map">
           <li class="done">
-            ✓ Client Services accepted
-            <small>· Person</small>
-            <div class="quiet">Not taken: decline → closed</div>
-          </li>
-          <li class="done">
-            ✓ Research completed
-            <small>· Simulated agent</small>
-          </li>
-          <li class="done">✓ Legal rejected · visit 1 → correction 1 completed</li>
-          <li class="now" aria-current="step">
-            <strong>Here · Legal review · visit 2</strong>
-            <div class="links">
-              <div class="step">
-                <b>If approved</b>
-                <p class="end">Finish · Approved</p>
-              </div>
-              <div class="step rail">
-                <b>If rejected</b>
-                <small>Workflow engine · 1 of 2 used</small>
-                <p>Attempts left → correct name · simulated agent</p>
-                <p class="return">↩ Supported → new Legal review, even if unchanged</p>
-                <p>Unsupported or out of attempts → investigate ↓</p>
-              </div>
+            ✓ Request accepted
+            <span class="actor">Team · Client Services · K. Vale · 09:02 UTC</span>
+            <div class="fork">
+              <div class="exit bypassed">Decline → Closed · Not taken</div>
             </div>
           </li>
-          <li>
-            <b>If investigation is needed</b>
-            · Client Services
+          <li class="done">
+            ✓ Proposed Ridge Trading
+            <span class="actor">AI agent · Name research · Simulated · 09:02 UTC</span>
+          </li>
+          <li class="done">
+            ✓ Legal review 1 · Rejected
+            <span class="actor">Team · Legal · A. Lee · 09:08 UTC</span>
             <div class="fork">
-              Unable to resolve → finish unresolved
-              <br />
-              Resolved → final Legal review → approved or unresolved
+              <div class="exit bypassed">Approve → Approved · Not taken on review 1</div>
+            </div>
+          </li>
+          <li class="done">
+            ✓ Correction 1 permitted · 1 of 2 used
+            <span class="actor">Workflow engine · 09:08 UTC</span>
+          </li>
+          <li class="done">
+            ✓ Correction 1 · Proposed Ridge Trading LLC
+            <span class="actor">AI agent · Name corrector · Simulated · 09:08 UTC</span>
+          </li>
+          <li class="now" aria-current="step">
+            <strong>Here · Legal review 2 · Compare the corrected name</strong>
+            <span class="actor">Team · Legal · Due today, 15:00 UTC</span>
+            <div class="fork">
+              <div class="exit"><b>If approved</b> → Approved</div>
+              <div class="exit">
+                <b>If rejected</b> → Request the last correction
+                <span class="actor">Workflow engine · 1 of 2 corrections remaining</span>
+                <span class="actor">AI agent · Name corrector · Simulated</span>
+                <div class="fork">
+                  <div class="exit"><p class="return">↩ If supported → Legal team reviews again, even if unchanged</p></div>
+                  <div class="exit">
+                    <b>If unsupported or rejected after the last correction</b> → Investigate
+                    <span class="actor">Team · Client Services</span>
+                    <div class="fork">
+                      <div class="exit">If unresolved → Finish unresolved</div>
+                      <div class="exit">If resolved → Legal team makes the final decision: approved or unresolved</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </li>
         </ol>
@@ -498,25 +613,117 @@
         </div>
       </article>
     </div>
-    <h2 class="spec">Parallel example · case 57</h2>
-    <section class="panel">
-      <h3>Document review · two teams</h3>
-      <div class="links">
-        <div class="step">
-          <b class="here">Here · Legal · visit 2</b>
-          <p>Check supporting evidence</p>
-          <p class="return">↩ Request changes → rework → fresh Legal review</p>
-        </div>
-        <div class="step new">
-          <b>✓ Finance · Approved</b>
-          <p>Complete · no further decision needed</p>
-        </div>
+    <section id="dispatch" class="panel spec" aria-labelledby="dispatch-title">
+      <div class="line">
+        <h2 id="dispatch-title">Dispatch clearance · v1</h2>
+        <span class="pill active">Waiting elsewhere</span>
       </div>
-      <p class="join">
-        Waiting for Legal · 1 of 2 complete
-        <br />
-        Both approve → finish
-      </p>
+      <p class="quiet">Case 63 · Reference PK-809</p>
+      <div class="review">
+        <h3>Repair requested · Reviewer A · Checking team</h3>
+        <p>Reason: The destination code is missing. Please append LON to the reference.</p>
+        <p><b>Next:</b> The Investigation team will enter a corrected label.</p>
+      </div>
+      <div class="rule"></div>
+      <h3>Process</h3>
+      <ol class="map">
+        <li class="done">
+          <strong>✓ Check the dispatch reference</strong>
+          <span class="actor">Team · Checking · Reviewer A · 08:30 UTC</span>
+          <p>Decision: Repair requested</p>
+          <div class="fork">
+            <div class="exit bypassed">Clear dispatch → Cleared · <b>Not taken</b></div>
+          </div>
+        </li>
+        <li class="now" aria-current="step">
+          <strong>Here · Enter a corrected label</strong>
+          <span class="actor">Team · Investigation</span>
+          <p>Waiting for correction</p>
+        </li>
+        <li>
+          <strong>Review the corrected label</strong>
+          <span class="actor">Team · Checking</span>
+          <div class="fork">
+            <div class="exit">If approved → Cleared</div>
+            <div class="exit">If refused → Unresolved</div>
+          </div>
+        </li>
+      </ol>
+      <details>
+        <summary>Compare the same case after approval</summary>
+        <h3>Dispatch cleared · No further action required</h3>
+        <ol class="map">
+          <li class="done">✓ Check the dispatch reference · Repair requested
+            <span class="actor">Checking team · Reviewer A · 08:30 UTC</span>
+            <div class="fork"><div class="exit bypassed">Clear dispatch → Cleared · Not taken</div></div>
+          </li>
+          <li class="done">✓ Submit corrected label · PK-809-LON
+            <span class="actor">Investigation team · 08:38 UTC</span>
+          </li>
+          <li class="done">✓ Review corrected label · Approved
+            <span class="actor">Checking team · Reviewer A · 08:42 UTC</span>
+            <div class="fork"><div class="exit bypassed">Refuse → Unresolved · Not taken</div></div>
+          </li>
+          <li class="done"><strong>✓ Cleared · Case completed</strong></li>
+        </ol>
+      </details>
+    </section>
+    <section id="parallel" class="panel spec" aria-labelledby="parallel-title">
+      <div class="line">
+        <h2 id="parallel-title">Document review · Case 57</h2>
+        <span class="pill active">Waiting on Legal</span>
+      </div>
+      <div class="rule"></div>
+      <div class="junction">
+        <p class="quiet">✓ Client Services received the documents</p>
+        <b>Workflow engine · Start both reviews in parallel</b>
+      </div>
+      <div class="tracks">
+        <section class="step" aria-labelledby="legal-title">
+          <div class="line">
+            <h3 id="legal-title">Legal</h3>
+            <span class="pill active">In review</span>
+          </div>
+          <ol class="map">
+            <li class="done">✓ Review 1 · Changes requested<span class="actor">Team · Legal · A. Lee · 10:05 UTC</span></li>
+            <li class="done">✓ Correction 1 · Added the missing appendix<span class="actor">AI agent · Document repair · Simulated · 10:06 UTC</span></li>
+            <li class="now" aria-current="step">
+              <strong>Here · Legal review 2</strong>
+              <span class="actor">Team · Legal</span>
+              <p>Check the revised evidence.</p>
+              <div class="fork">
+                <div class="exit"><b>If approved</b> → Legal complete</div>
+                <div class="exit">
+                  <b>If changes are needed</b> → Correct the document again
+                  <span class="actor">AI agent · Document repair · Simulated</span>
+                  <small>1 of 2 corrections used · 1 remaining</small>
+                  <p class="return">↩ Return to the Legal team for review 3</p>
+                  <div class="fork">
+                    <div class="exit">If approved → Legal complete</div>
+                    <div class="exit">If changes are still needed → Client Services team investigates before final Legal sign-off.</div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <section class="step" aria-labelledby="finance-title">
+          <div class="line">
+            <h3 id="finance-title">Finance</h3>
+            <span class="pill new">Complete</span>
+          </div>
+          <ol class="map">
+            <li class="done">✓ Payment details verified<span class="actor">External service · Payment register · 10:02 UTC</span></li>
+            <li class="done">✓ Finance approved<span class="actor">Team · Finance · R. Chen · 10:07 UTC</span></li>
+          </ol>
+          <p class="value quiet spec">Finance’s approval stands while Legal requests changes. Finance does not review the document again.</p>
+        </section>
+      </div>
+      <div class="junction">
+        <b>Both approvals required · 1 of 2 complete</b>
+        <p class="quiet">Workflow engine · Waiting for Legal</p>
+      </div>
+      <p style="text-align: center"><span class="end">After both approvals → Finish document review</span></p>
     </section>
     <h2 class="spec" id="definitions">Workflows · separate screen examples</h2>
     <div class="grid">
