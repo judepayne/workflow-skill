@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1050" viewBox="0 0 900 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Museum loan · From request to collection</title>
+  <desc id="desc">A registrar submits a loan request. An agent extracts the details. A rule checks for a loan agreement and insurance certificate. If either is missing, the registrar adds the paperwork and the agent checks the updated file. A curator approves or declines the loan. Approval books a collection through the courier API. Only a pickup event from the courier moves the loan into transit.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Helvetica Neue', Arial, sans-serif; fill:#172d39 }
+      .heading { font-size:34px; font-weight:700; letter-spacing:-.7px }
+      .title { font-size:21px; font-weight:700 }
+      .detail { font-size:16px; fill:#455d68 }
+      .label { font-size:13px; letter-spacing:1.3px; font-weight:700 }
+      .action { font-size:16px; font-weight:600; fill:#354e5c }
+      .person { fill:#15579a } .agent { fill:#6c3bb0 } .rule { fill:#925006 }
+      .service { fill:#006c67 } .event { fill:#9b365c }
+      .flow { stroke:#516b78; stroke-width:2.2; fill:none; marker-end:url(#arrow) }
+      .icon { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#516b78"/></marker>
+    <g id="person" class="icon" color="#15579a"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></g>
+    <g id="agent" class="icon" color="#6c3bb0"><path d="M10 3Q10 13 1 13Q10 13 10 23Q10 13 19 13Q10 13 10 3Z M19 1v6m-3-3h6"/></g>
+    <g id="rule" class="icon" color="#925006"><path d="M12 1 23 12 12 23 1 12Z M8 12l3 3 5-6"/></g>
+    <g id="service" class="icon" color="#006c67"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></g>
+    <g id="event" class="icon" color="#9b365c"><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></g>
+  </defs>
+  <rect width="900" height="1050" rx="18" fill="#fbfcfd"/>
+  <text x="48" y="42" class="label" style="fill:#526977">MUSEUM OPERATIONS  /  OUTGOING LOAN</text>
+  <text x="46" y="87" class="heading">From request to collection</text>
+  <path d="M48 111H852" stroke="#d8e2e8"/>
+  <use href="#person" x="62" y="131"/>
+  <text x="100" y="150" class="action">Registrar submits a loan request</text>
+  <g class="flow">
+    <path d="M243 164V192"/>
+    <path d="M243 292V343"/>
+    <path d="M243 443V494"/>
+    <path d="M243 594V645"/>
+    <path d="M243 745V796"/>
+    <path d="M243 896V957"/>
+    <path d="M438 393H560"/>
+    <path d="M706 343V256Q706 242 692 242H438"/>
+    <path d="M438 544H560"/>
+  </g>
+  <g class="action">
+    <text x="260" y="324">Details extracted</text>
+    <text x="260" y="475">Both present</text>
+    <text x="260" y="626">Approve</text>
+    <text x="260" y="777">Booking accepted</text>
+    <text x="260" y="933">Pickup confirmed</text>
+    <text x="499" y="379" text-anchor="middle">Missing</text>
+    <text x="570" y="226" text-anchor="middle">Resubmit updated file</text>
+    <text x="499" y="530" text-anchor="middle">Decline</text>
+  </g>
+  <g transform="translate(48 192)">
+    <rect width="390" height="100" rx="14" fill="#f4efff" stroke="#bba4e4"/>
+    <use href="#agent" x="18" y="12"/>
+    <text x="52" y="29" class="label agent">AI AGENT · LOAN ASSISTANT</text>
+    <text x="20" y="59" class="title">Read the loan file</text>
+    <text x="20" y="83" class="detail">Extract the artwork, borrower and dates.</text>
+  </g>
+  <g transform="translate(48 343)">
+    <rect width="390" height="100" rx="14" fill="#fff6e4" stroke="#ddb676"/>
+    <use href="#rule" x="18" y="12"/>
+    <text x="52" y="29" class="label rule">AUTOMATIC RULE</text>
+    <text x="20" y="59" class="title">Are both documents attached?</text>
+    <text x="20" y="83" class="detail">Loan agreement and insurance certificate</text>
+  </g>
+  <g transform="translate(560 343)">
+    <rect width="292" height="100" rx="14" fill="#edf5ff" stroke="#8eb7df"/>
+    <use href="#person" x="18" y="12"/>
+    <text x="52" y="29" class="label person">PERSON · REGISTRAR</text>
+    <text x="20" y="59" class="title">Complete the file</text>
+    <text x="20" y="83" class="detail">Attach the missing paperwork.</text>
+  </g>
+  <g transform="translate(48 494)">
+    <rect width="390" height="100" rx="14" fill="#edf5ff" stroke="#8eb7df"/>
+    <use href="#person" x="18" y="12"/>
+    <text x="52" y="29" class="label person">PERSON · CURATOR</text>
+    <text x="20" y="59" class="title">Decide whether to lend</text>
+    <text x="20" y="83" class="detail">Review the terms and exhibition dates.</text>
+  </g>
+  <rect x="560" y="514" width="292" height="60" rx="30" fill="#e8edf1"/>
+  <text x="706" y="551" text-anchor="middle" class="title">Loan declined</text>
+  <g transform="translate(48 645)">
+    <rect width="390" height="100" rx="14" fill="#e8f8f5" stroke="#78bbb3"/>
+    <use href="#service" x="18" y="12"/>
+    <text x="52" y="29" class="label service">TOOL CALL · COURIER API</text>
+    <text x="20" y="59" class="title">Book collection</text>
+    <text x="20" y="83" class="detail">Save the courier’s booking reference.</text>
+  </g>
+  <g transform="translate(48 796)">
+    <rect width="390" height="100" rx="14" fill="#fff0f5" stroke="#ce92a8"/>
+    <use href="#event" x="18" y="12"/>
+    <text x="52" y="29" class="label event">EXTERNAL EVENT · COURIER</text>
+    <text x="20" y="59" class="title">Wait for pickup confirmation</text>
+    <text x="20" y="83" class="detail">Match the notice to the booking reference.</text>
+  </g>
+  <rect x="48" y="957" width="390" height="60" rx="30" fill="#173e45"/>
+  <text x="243" y="994" text-anchor="middle" class="title" style="fill:white">Artwork in transit</text>
+  <g transform="translate(545 657)">
+    <text x="0" y="0" class="label" style="fill:#526977">WHAT MOVES THE CASE?</text>
+    <path d="M0 17H307" stroke="#d8e2e8"/>
+    <g class="detail">
+      <use href="#person" y="35"/><text x="38" y="53">A person submits a decision.</text>
+      <use href="#agent" y="80"/><text x="38" y="98">An AI agent returns a result.</text>
+      <use href="#rule" y="125"/><text x="38" y="143">A rule selects a route.</text>
+      <use href="#service" y="170"/><text x="38" y="188">A service answers a request.</text>
+      <use href="#event" y="215"/><text x="38" y="233">An event arrives later.</text>
+    </g>
+  </g>
+</svg>

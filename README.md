@@ -7,6 +7,7 @@ At **development time**, use [`workflow-support`](skills/workflow-support/SKILL.
 A workflow is modelled as a state machine (stored as JSON). Steps in the flow can be:
 - Human steps (the workflow skill will generate UI's for you)
 - Agentic steps (an Agentic step maps to a skill. Helpful if your application has a skill-authoring skill!)
+- guards (automatic rules)
 - Other workflows
 - tool calls (which can wrap for example calling an API on some other system)
 - Receiving async events from tools (e.g. the system calling you back).
