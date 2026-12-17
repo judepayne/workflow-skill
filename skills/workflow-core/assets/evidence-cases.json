@@ -1,0 +1,26 @@
+{
+  "trusted_completions": [
+    {
+      "transitions": ["named-retry-stale-then-fresh", "inline-retry-stale-then-fresh"],
+      "recorded_child": {
+        "visit": "V5", "child": "C-5",
+        "template": {"id":"research_client_legal_name", "version":1},
+        "confirmed": true,
+        "outcome": "name_found",
+        "values": {"legal_name":"Fresh Name LLC", "source_type":"official_registry"}
+      },
+      "contrasts": [
+        {"id":"same-child-altered-value", "request_patch":[{"op":"replace","path":"/values/legal_name","value":"Different Name LLC"}], "expected":{"unchanged":true,"error":"child-result-mismatch"}},
+        {"id":"same-child-altered-outcome", "request_patch":[{"op":"replace","path":"/outcome","value":"cannot_verify"},{"op":"replace","path":"/values","value":{"reason":"No qualifying record"}}], "expected":{"unchanged":true,"error":"child-result-mismatch"}}
+      ]
+    }
+  ],
+  "validation": [
+    {"id":"history-revision-gap", "instance":"review", "instance_patch":[{"op":"replace","path":"/revision","value":8}], "error":"revision-history"},
+    {"id":"active-call-missing", "instance":"pending", "instance_patch":[{"op":"remove","path":"/child_calls/V4"}], "error":"missing-intent"},
+    {"id":"decision-borrowed-result", "instance":"review", "instance_patch":[{"op":"replace","path":"/history/6/result_visit","value":"V1"}], "error":"producer-visit"},
+    {"id":"retry-input-from-later-count", "instance":"review", "instance_patch":[{"op":"replace","path":"/child_calls/V1/input/retry_number","value":1}], "error":"pre-transition-counter"},
+    {"id":"inline-borrowed-named-history", "before_transition":"inline-guard-unofficial-0-max-2", "borrow_from":"pending", "fields":["history","revision"], "error":"history-graph"},
+    {"id":"corrupt-before-refusal", "before_transition":"denied-review", "instance_patch":[{"op":"replace","path":"/history/1/from","value":"missing_state"}], "error":"history-source"}
+  ]
+}

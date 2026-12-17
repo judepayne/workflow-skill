@@ -1,6 +1,6 @@
 # Workflows → Cases: list and progress panel
 
-Follow the [screen contract](screens.md) and [visual reference](../assets/workspace.html). Build two linked views using the host’s existing navigation, list and detail components. The list answers “Which cases concern me, and which need me now?” The panel answers “What happened, where is the case, and what can follow?” These are shared views of running and finished cases, separate from the catalogue of reusable workflows.
+Follow the [screen contract](screens.md) and [visual reference](visual-reference.md). Build two linked views using the host’s existing navigation, list and detail components. The list answers “Which cases concern me, and which need me now?” The panel answers “What happened, where is the case, and what can follow?” These are shared views of running and finished cases, separate from the catalogue of reusable workflows.
 
 ## Establish scope in the assessment
 

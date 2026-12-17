@@ -33,4 +33,4 @@ Publication, enabling starts, disabling starts and starting one case are separat
 
 For both paths commit the consumer key, evidence and case effect together or with equivalent recoverable idempotency **before** acknowledgement. A crash after commit must recover the same case or transition. For a parallel wait, an unrelated sibling’s progress is not revocation; a changed enclosing visit is. An event may serve independent eligible interests, not a blanket update of all matching text. Keep transport retries distinct from workflow retries.
 
-The [pure mapping examples](../scripts/external-mappings.mjs) check candidate values, not dispatch, trusted evidence or authorization. See [case representation](instance.md) for the evidence boundary.
+The [projection rules and examples](mappings.md#external-projections) check candidate values, not dispatch, trusted evidence or authorization. See [case representation](instance.md) for the evidence boundary.

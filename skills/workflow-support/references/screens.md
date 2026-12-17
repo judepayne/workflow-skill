@@ -1,6 +1,6 @@
 # Workflow workspace: screen contract
 
-Start from the [visual reference](../assets/workspace.html). Open it locally at desktop and phone widths. It is a static specimen with synthetic data, **not** a renderer or test result. Map these regions and behaviours to the host’s navigation, spacing, typography, themes and components. Do not copy fixed names, colours, example steps or role rules into shared code. Show the developer an annotated layout and any proposed departures before building. A text dump of the state graph is not a visual workflow.
+Start from the [visual reference](visual-reference.md). Inspect each desktop and phone image. It is a static specimen with synthetic data, **not** a renderer or test result. Map these regions and behaviours to the host’s navigation, spacing, typography, themes and components. Do not copy fixed names, colours, example steps or role rules into shared code. Show the developer an annotated layout and any proposed departures before building. A text dump of the state graph is not a visual workflow.
 
 **Navigation:** register one **Workflows** entry in the host’s application area when available, otherwise use normal navigation. Keep **Workflows** as the page heading. The reference shell illustrates placement, not a required menu hierarchy. The tabs are **Workflows** (drafts and published versions) and **Cases** (work in progress and finished cases), in that order. Call each unit of work a **step**. Keep state-machine terms out of user-facing labels.
 
@@ -16,7 +16,7 @@ Each row: workflow title, version, safe reference, current step or result, respo
 
 ## 2. Process map and activity
 
-Follow the **Decision branches** and **Parallel reviews** examples in the [visual reference](../assets/workspace.html). The following layout rules are required, not styling suggestions:
+Follow the **Decision branches** and **Parallel reviews** examples in the [visual reference](visual-reference.md). The following layout rules are required, not styling suggestions:
 
 1. **Vertical route.** Draw a connected line through the actual visits in order (muted ✓), the current step (accented ◉ Here) and the still-required work (○). Never use a depth-first list of graph nodes. If the next destination depends on an unresolved choice, stop the line at the choice and draw side branches. Continue below a merge only for common work. A terminal outcome ends its path.
 2. **Side exits.** A short horizontal connector must run from the deciding step’s line to a hollow dot **before** each alternative label: `├── ○ Clear dispatch → Cleared`. For a past decision, show the chosen action on the main route; show each bypassed exit in legible muted text with **Not taken**, scoped to that visit. For a pending choice, use normal text and **If…**. A shared outcome can be named on multiple exits but must not become a repeated step on the main line. Never place a bypassed outcome between a completed step and Here. On completion show the actual result, not future possibilities.

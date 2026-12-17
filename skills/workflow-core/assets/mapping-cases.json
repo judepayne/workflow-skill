@@ -1,0 +1,96 @@
+{
+  "groups": [
+    {
+      "template": "inspection.template.json",
+      "operation": "start_event",
+      "input": {"source":"warehouse","event":"parcel.arrived","contract":"arrival-v1","fields":{"parcel_code":"P-1","private_note":"omit"}},
+      "cases": [
+        {"id":"start-project-only","expected":{"parcel":"P-1"}},
+        {"id":"start-missing","replace":{"fields":{}},"error":"missing field"},
+        {"id":"start-source","replace":{"source":"other"},"error":"unmatched source"},
+        {"id":"start-type","replace":{"fields":{"parcel_code":1}},"error":"wrong type"}
+      ]
+    },
+    {
+      "template":"inspection.template.json",
+      "operation":"invoke",
+      "step":"submit",
+      "input":{"source":"inspection_desk","operation":"request_check","contract":"request-v2","fields":{"ticket":"T-1"}},
+      "cases":[
+        {"id":"submit-ticket","expected":{"data.ticket":"T-1"}},
+        {"id":"submit-other-operation","replace":{"operation":"cancel"},"error":"unmatched operation"},
+        {"id":"submit-unknown-output","replace":{"fields":{"ticket":"T-1","next":"cleared"}},"error":"unknown output"}
+      ]
+    },
+    {
+      "template":"inspection.template.json",
+      "operation":"await",
+      "step":"wait_for_check",
+      "frozen_subject":"T-1",
+      "input":{"source":"inspection_desk","event":"check.finished","contract":"result-v1","subject":"T-1","fields":{"passed":false}},
+      "cases":[
+        {"id":"wait-negative-result","expected":{"data.passed":false}},
+        {"id":"wait-subject","replace":{"subject":"T-0"},"error":"unmatched subject"},
+        {"id":"wait-contract","replace":{"contract":"later"},"error":"unmatched contract"},
+        {"id":"wait-event","replace":{"event":"started"},"error":"unmatched event"},
+        {"id":"wait-missing","replace":{"fields":{}},"error":"missing field"},
+        {"id":"wait-coercion","replace":{"fields":{"passed":"false"}},"error":"wrong type"},
+        {"id":"wait-extra","replace":{"fields":{"passed":true,"next":"cleared"}},"error":"unknown output"}
+      ]
+    },
+    {
+      "template":"review-snapshot.template.json",
+      "operation":"review",
+      "step":"review",
+      "input":{"event":"rejected","reviewed":{"proposal":"original"},"submitted":{"reason":"why"}},
+      "cases":[
+        {"id":"offer-original","expected":{"previous":"original","feedback":"why"}},
+        {"id":"offer-later","replace":{"reviewed":{"proposal":"different"}},"expected":{"previous":"different","feedback":"why"}},
+        {"id":"offer-forged","replace":{"submitted":{"proposal":"other","reason":"why"}},"error":"invalid submission"},
+        {"id":"offer-unknown-action","replace":{"event":"invented"},"error":"unknown action"},
+        {"id":"offer-whitespace","replace":{"submitted":{"reason":"  why\n  now "}},"expected":{"previous":"original","feedback":"  why\n  now "}}
+      ]
+    },
+    {
+      "template":"review-snapshot.template.json",
+      "operation":"review",
+      "step":"investigate",
+      "input":{"event":"resolved","reviewed":{"client":"X","prior":"B","feedback":"R3"},"submitted":{}},
+      "cases":[
+        {"id":"resolve-missing-findings","replace":{"submitted":{"revision":"D"}},"error":"required: findings"},
+        {"id":"close-missing-findings","replace":{"event":"unresolved"},"error":"required: findings"},
+        {"id":"close-findings-only","replace":{"event":"unresolved","submitted":{"findings":"Checked"}},"expected":{"findings":"Checked"}},
+        {"id":"resolve-missing-revision","replace":{"submitted":{"findings":"Checked"}},"error":"required: revision"},
+        {"id":"resolve-new-proposal","replace":{"submitted":{"findings":"Checked","revision":"D"}},"expected":{"findings":"Checked","revised":"D"}}
+      ]
+    },
+    {
+      "template":"review-snapshot.template.json",
+      "operation":"review",
+      "step":"final_review",
+      "input":{"event":"rejected","reviewed":{"client":"X","prior":"B","proposal":"D","findings":"Checked"},"submitted":{}},
+      "cases":[
+        {"id":"final-missing-reason","error":"required: reason"},
+        {"id":"final-reason-only","replace":{"submitted":{"reason":"No"}},"expected":{"final_reason":"No"}},
+        {"id":"final-approval-no-write","replace":{"event":"approved"},"expected":{}}
+      ]
+    },
+    {
+      "variant":"snapshot-03",
+      "operation":"review",
+      "step":"return_review",
+      "input":{"event":"rejected","reviewed":{"proposal":"B"},"submitted":{}},
+      "cases":[{"id":"optional-save-omitted","before":{"feedback":"old"},"expected":{"previous":"B"},"after":{"feedback":"old","previous":"B"}}]
+    },
+    {
+      "variant":"snapshot-05",
+      "operation":"review",
+      "step":"return_review",
+      "input":{"event":"rejected","reviewed":{"proposal":"B","feedback":"investigate"},"submitted":{"reason":"new reason"}},
+      "cases":[
+        {"id":"two-snapshots","expected":{"previous":"B","earlier_feedback":"investigate","feedback":"new reason"}},
+        {"id":"second-snapshot-missing","replace":{"reviewed":{"proposal":"B"}},"error":"invalid review evidence"}
+      ]
+    }
+  ]
+}
