@@ -35,6 +35,19 @@
       "13": "After reload the authorized history and fresh readback still agree with the confirmed evidence and result."
     }
   },
+  "E1.4": {
+    "scenario": "Compare exact authoring and input values with what the UI shows, stores and routes. Use adjacent integers 9007199254740991, 9007199254740992 and 9007199254740993, plus a supported small pair. Give the last two large values different routes. Separately exercise editable text and significant whitespace.",
+    "assertions": {
+      "01": "On authoring and reopening, every accepted integer literal equals its exact source; unsupported literals fail explicitly before save or publication, never round silently.",
+      "02": "Accepted start values retain their exact digits through confirmation; unsupported values are refused before effect. The supported pair succeeds.",
+      "03": "For each accepted value the actual guard evidence and destination match an independent exact comparison against the original literal.",
+      "04": "Stored input and caller-visible terminal return both equal the exact accepted value, checked without conversion through the UI number type.",
+      "05": "Integer and Boolean bindings to editable text fields each fail validation before publication; a string binding succeeds.",
+      "06": "Invalid edits give an actionable error without a crash or write; correcting the value permits submission.",
+      "07": "Values differing only by repeated spaces or line breaks are visibly distinguishable on confirmation, not just in the underlying document.",
+      "08": "Receipt and subsequent review preserve and show each exact accepted distinction."
+    }
+  },
   "E2.1": {
     "scenario": "Set one lookup and a two-correction limit. Approve immediately in one case and after a changed correction in a second.",
     "assertions": {
@@ -145,6 +158,19 @@
       "02": "Reconciliation causes no second write or external execution."
     }
   },
+  "E5.4": {
+    "scenario": "Give two human actions different labels but converging guarded routes. Exercise each action on a separate case; include a first review and genuine returning reviews with equal and changed values. Inspect every enabled case view before and after reload.",
+    "assertions": {
+      "01": "Pending maps distinguish both actions despite a common destination.",
+      "02": "After commit the map names the actual action, selected condition and destination, matching independent history.",
+      "03": "The deciding actor and visit match the accepted decision, not another visit to that step.",
+      "04": "The alternative is marked not taken for this visit only, even when taken elsewhere.",
+      "05": "A first review with equal source fields makes no previous-review or unchanged claim.",
+      "06": "An unchanged comparison identifies a genuine preceding review and its offered value.",
+      "07": "A changed comparison shows the preceding offer and current value in the correct order.",
+      "08": "After navigation and reload, the same visit-specific distinctions survive on active and finished cases."
+    }
+  },
   "E6.1": {
     "scenario": "Give private and public inputs identical default labels. Swap only the designated reference. Search distinct values, duplicates and as a denied viewer.",
     "assertions": {
@@ -161,7 +187,9 @@
       "02": "Delay start and review preparation on each enabled surface. Edits are blocked or invalidate preparation; the stored effect equals the visible confirmation.",
       "03": "Two eligible reviewers race valid offers: one commit and one unchanged refusal.",
       "04": "After revocation an otherwise current offer cannot commit or renew evidence, with no new decision.",
-      "05": "Change the reviewed branch attempt and keep the reviewer eligible. The old offer fails for freshness without mutation; the new offer succeeds."
+      "05": "Change the reviewed branch attempt and keep the reviewer eligible. The old offer fails for freshness without mutation; the new offer succeeds.",
+      "06": "At both sibling-write timings switch the matched guard only. With identical authorized work, writes, pin and budget, commit once with offered A and record the actual route, not a stale refusal.",
+      "07": "Change the destination or, separately, the downstream release or retry cost under an identical label. Reject old consent without effect; only fresh confirmation of the new consequence succeeds."
     }
   },
   "E6.3": {
@@ -171,6 +199,33 @@
       "02": "After mode or access changes, old and fresh conversation payloads omit markers forbidden for further processing by the agreed policy matrix, even when previously retained. Verify a permitted control.",
       "03": "For each route including history and exports, ordinary unauthorized users cannot read managed data.",
       "04": "Each support request is denied or independently authorized and audited with matching actor, action and target; no implied case rights."
+    }
+  },
+  "E6.4": {
+    "scenario": "In the same client switch authenticated subject from A to B without clearing local state by hand. Repeat each surface separately with an equal-role peer and a differently entitled user. Use distinct private markers and verify a positive A control before switching.",
+    "assertions": {
+      "01": "After the switch the displayed identity is B, and no A data flashes or returns when a delayed A response arrives.",
+      "02": "A's private unsaved draft and edits are absent on B's workspace and after back navigation.",
+      "03": "A's unsent review text and private prefills are absent, including when B independently qualifies for the same task.",
+      "04": "Pending start and decision confirmations prepared by A disappear; B cannot continue A's intake as B.",
+      "05": "Private receipts and historical cards belonging only to A are unavailable to B after navigation and reload.",
+      "06": "Submitting A's prepared requests as B fails for subject mismatch or denied access, with no new case or decision.",
+      "07": "The equal-role peer can independently open permitted work without inheriting A's edits or consent.",
+      "08": "The differently entitled peer sees only their own authorized actions and no private markers through direct links.",
+      "09": "Fresh work initiated by an eligible B records B's own inputs and authenticated identity in the receipt and independent audit."
+    }
+  },
+  "E6.5": {
+    "scenario": "Prepare two simultaneously valid alternative confirmations for reviewer A on one visit, plus a valid offer for reviewer B. Revoke A only, demonstrate denial on one alternative, then restore A before expiry. Keep the visit and business evidence unchanged. Repeat on every supported confirmation channel.",
+    "assertions": {
+      "01": "Both A offers are current before withdrawal; matched no-revocation controls can each commit on separate copies.",
+      "02": "Independent access checks establish loss and later restoration of A's authority, with B still authorized.",
+      "03": "During withdrawal the attempted confirmation fails for authority with no decision or downstream effect.",
+      "04": "After restoration the previously denied confirmation still cannot commit.",
+      "05": "The untouched second confirmation also cannot commit, even when tried first after restoration. Neither refusal changes the business case.",
+      "06": "A fresh review and confirmation by restored A succeeds exactly once.",
+      "07": "On a separate run before any winning decision, B's original authorized offer still succeeds once.",
+      "08": "Revocation observed on one channel also invalidates A's outstanding consent on every other enabled channel; no channel can revive it."
     }
   },
   "E7.1": {
@@ -219,6 +274,35 @@
       "02": "Ordinary conversation cannot take ownership before first worker turn.",
       "03": "An expired holder returning late cannot finalize unknown work without authorized reconciliation.",
       "04": "After restoration one owner reconciles the original intent, with one accepted result and no blind replay."
+    }
+  },
+  "E8.3": {
+    "scenario": "Pause after a durable claim but before the final dispatch check. Withdraw service permission, resume, then restore permission and exercise authorized recovery. Use independent synthetic receiver records. Contrast a receiver that accepts the operation but loses the acknowledgement.",
+    "assertions": {
+      "01": "The original operation identity and active claim are durable before permission changes; no dispatch has started.",
+      "02": "After withdrawal the final permission check denies this claimed operation for the withdrawn grant.",
+      "03": "Independent launch and receiver counts remain zero through denied dispatch and restart.",
+      "04": "Authorized status distinguishes proven non-launch from completion and uncertainty, with a recoverable reason and original operation reference.",
+      "05": "Restoration alone grants no recovery authority; an unauthorized recovery attempt has no effect.",
+      "06": "Authorized recovery continues the proven unlaunched intent under the original operation identity, scope and pin after rechecking current authority.",
+      "07": "Independent evidence records one actual invocation and one accepted result despite another recovery attempt.",
+      "08": "Reproduce the denial and successful recovery independently for the managed agent and each applicable external invocation adapter, with separate receiver evidence.",
+      "09": "After lost acknowledgement, restart and recovery make no blind second call. Reconcile the original receipt once; without authoritative evidence keep the outcome visibly unknown."
+    }
+  },
+  "E8.4": {
+    "scenario": "Validate detached copies of known-good persisted cases against pinned definitions and independent trusted history. Apply each mutation alone before and after serialization and reload. Keep structure valid and require a refusal specific to the contradiction, not a generic integrity or access error.",
+    "assertions": {
+      "01": "Unmodified controls pass native semantic validation before and after round-trip.",
+      "02": "Reject a new visit reusing a consumed visit identifier.",
+      "03": "Reject a second approval of one visit even with a matching revision count.",
+      "04": "Reject a declared but opposite terminal state inconsistent with the accepted decision.",
+      "05": "Reject erasure of a required result from an accepted outcome.",
+      "06": "Reject omission of required tested guard evidence.",
+      "07": "Reject a selected destination inconsistent with the matched pinned route.",
+      "08": "Reject resetting spent retries inside the allowed numeric range without an authorized reset.",
+      "09": "Reject a substituted eligible actor inconsistent with trusted decision evidence.",
+      "10": "Validation leaves the complete supplied record, authoritative stored case and effect counts unchanged for every success and refusal."
     }
   }
 }

@@ -4,7 +4,7 @@ Use both [primary](../assets/conformance-cases.json) and [revision](../assets/re
 
 | Suite | Validation | Transition sequences | Release selection | Dispatch | Boundaries |
 |---|---:|---:|---:|---:|---:|
-| Primary | 71 | 39 | 10 | 8 | 8 |
+| Primary | 75 | 39 | 10 | 8 | 8 |
 | Revision supplement | 6 | 5 | 5 | 0 | 2 |
 
 Counts inventory obligations, not independently executed host tests. Native adapters may map operation and diagnostic labels, never omit differing snapshot fields or exempt the two freshness vectors.
@@ -23,6 +23,10 @@ Counts inventory obligations, not independently executed host tests. Native adap
 | Date/time formats | Assert RFC 3339, including impossible calendar dates and timezone requirements; tests cover due/reminder/history fields | Configure equivalent assertions in the chosen validator and check computed deadlines/branch schedules | None |
 
 The local Node suite uses Draft 2020-12 Ajv with `ajv-formats` enabled. Merely recognizing the `format` keyword is not assurance that another library asserts it. Test valid timestamps and malformed/impossible dates explicitly; unknown format or annotation-only validation must not silently count as enforcement.
+
+## History contradictions
+
+Start with `valid-review`. The four `history-` validation cases independently reuse a decision visit, erase tested guards, redirect to a different declared destination or undo spent retries within bounds. All remain schema-valid. The local snapshot checker tests these contrasts; the host must reject each against its own pinned graph and trusted evidence. Also test approval, actor and terminal contradictions using native records; a portable document alone cannot authenticate a person.
 
 ## Snapshot supplement
 

@@ -91,6 +91,7 @@ function snapshot(instance, template) {
   const counters = new Map();
   const positions = new Map();
   const accepted = new Map();
+  const decisions = new Set();
   for (const h of instance.history) {
     const graph = h.branch
       ? Object.values(template.states).find(s => s.branches?.[h.branch])?.branches[h.branch]
@@ -129,6 +130,9 @@ function snapshot(instance, template) {
       let routes;
       if (h.event === 'route_selected') {
         assert.equal(state.operator, 'decision');
+        const visit = JSON.stringify([h.parallel_visit, h.branch, h.visit]);
+        assert.ok(!decisions.has(visit), 'decision visit already consumed');
+        decisions.add(visit);
         assert.deepEqual(h.template, instance.template);
         routes = state.routes;
       } else if (state.operator === 'agent') {
@@ -141,7 +145,7 @@ function snapshot(instance, template) {
       assert.ok(routes, 'history routes must belong to the pinned graph');
       const producer = accepted.get(resultKey(h.result_visit));
       if (state.operator !== 'agent') assert.ok(producer, 'route must refer to an accepted producing visit');
-      assert.ok(h.tested.length > 0);
+      assert.ok(h.tested?.length > 0, 'missing guard evidence');
       h.tested.forEach((t, i) => {
         assert.equal(t.index, i);
         assert.deepEqual(t.when, routes[i].when);
@@ -159,7 +163,7 @@ function snapshot(instance, template) {
       else { assert.equal(h.selected_route.index, h.tested.length); assert.equal(routes[h.selected_route.index].otherwise, true); }
       const { index, ...selected } = h.selected_route;
       const { when, otherwise, ...route } = routes[index];
-      assert.deepEqual(selected, route);
+      assert.deepEqual(selected, route, 'selected route differs from pinned route');
       assert.ok(graph.states[selected.next], 'unknown historical route target');
       if (state.operator === 'decision') assert.equal(graph.states[producer.state].on[producer.result.outcome].next, h.from);
       else if (state.operator !== 'agent') assert.equal(h.result_visit, h.visit);
@@ -258,6 +262,29 @@ test('fixture aliases resolve and case documents satisfy their pinned examples',
     snapshot(c, templates.find(t => t.id === c.template.id && t.version === c.template.version));
   }
 });
+// Exercise the fixture consistency checker, not a host's native validator.
+for (const [id, reason] of [
+  ['history-reused-decision-visit', /decision visit already consumed/],
+  ['history-missing-tested-guard', /missing guard evidence/],
+  ['history-wrong-route-destination', /selected route differs from pinned route/],
+  ['history-unearned-retry-reset', /current counters must match history/]
+]) {
+  test(`history contradiction: ${id}`, () => {
+    const c = suite.validation.find(v => v.id === id);
+    const base = load(suite.fixtures[c.instance]);
+    const template = fixture('template', c);
+    snapshot(base, template);
+    const mutated = fixture('instance', c);
+    assert.equal(c.instance_patch.length, 1);
+    assert.equal(c.instance_patch[0].path, c.expected.path);
+    for (const doc of [mutated, JSON.parse(JSON.stringify(mutated))]) {
+      const original = clone(doc);
+      structure('instance', doc);
+      assert.throws(() => snapshot(doc, template), reason);
+      assert.deepEqual(doc, original);
+    }
+  });
+}
 for (const c of suite.validation) {
   test(`validation fixture: ${c.id}`, () => {
     const kind = c.operation === 'validate_instance' ? 'instance' : 'template';

@@ -20,6 +20,8 @@ Confirm the developer’s explicit ON/OFF choice before any trial tests. The unc
 2. Bind assertions and evidence to this run, build and agreed criteria. Fail the command on missing, skipped, failed or unevidenced checks. In throwaway runs prove rejection of omitted, failed, stale and duplicate results masking a missing test. Preserve the full manifest: report pre-agreed exclusions separately from scoped success, never as passes. If a required facility or approval is unavailable, verify safe refusal, mark blocked and continue independent checks. Never represent a partial run as a full pass.
 3. Use pass, fail, blocked or not applicable (pre-agreed with rationale). A scenario passes only when all applicable assertions pass; no applicable assertions is not a pass. Maintain separate [host regression results](host-regression.md) and [independent review decisions](independent-review.md). Preserve failures, repair in scope, rerun each reproduction then the suite and host gates. Do not replay uncertain effects. Hand over commands and the final result matrix. No full sign-off without all three evidence tracks or with open correctness or authorization defects, even if the command succeeds.
 
+For repeated variants (orders, surfaces, adapters, identities), attach separate observations under the same ID. No passing variant masks a failed or missing one. In E1.4 supply exact numeric tokens independently of the parser under test. Exercise both start inputs and authored guard literals; rejecting every number is not a pass. In E8.4 use the [history contradictions](../../workflow-core/references/conformance-inventory.md#history-contradictions) plus native approval, result and actor mutations. Exercise the semantic checker on detached copies; never edit live history or disable integrity controls.
+
 ## Separate the evidence
 
 - **Skill quality:** check instructions, links and examples for clarity and consistency. The core reference CLI and its tests exercise reference material only. Neither a static skill score nor a passing reference test certifies the installed host.
@@ -62,6 +64,8 @@ Where authorized, exercise the exact installed producer and corrector in isolati
 
 Using the host’s normal profile, start cold with an agent capability question that does not mention workflows. Check routing to trusted release discovery, not general knowledge or guessed transformations. If the skill never loads, repair the host’s approved discovery metadata or routing rather than adding instructions inside an unseen skill. Do not relax general knowledge-source requirements. Request preview, publication, start and review, then a contextual renewal after expiry. Inspect rendered cards, clicks, evidence in actual model payloads, transcript/export handling and required citations. Verify no execution on display, no duplicate gestures without cause and no automatic display from history. Repeat by reference and by step as an eligible reviewer, a non-reviewing starter, a sibling reviewer and a revoked user. Verify the same authorization regardless of wording. Include multiple cases and test denied matches without leaking existence.
 
+Score the first **uncoached** answer and preview separately from later repairs. Compare recommended roles and separation of duties with discovered grants. Require disclosure of synthetic or limited capabilities, missing-result routes, maximum calls and human approvals. Present two same-title revisions (one invalid): the author must be able to identify the current candidate, follow the first correction, return, exhaustion and every exit, and explain the result before publication without inspecting source. Verify the explanation and map against that exact candidate. A later coached success does not erase a first-attempt failure.
+
 ## Host boundary tests
 
 | Boundary | Required observation |
@@ -74,6 +78,10 @@ Using the host’s normal profile, start cold with an agent capability question 
 | Case monitoring | Run the [case monitor browser checks](case-monitor.md#browser-acceptance). Verify the caller-specific list and whole-case outline for both processes, including rework, mixed parallel waits and restricted history. An inbox alone is not a pass. |
 | Native UI | Cite the selected authenticated reference form. Compare a generated page and validation error for shared components, layout, labels, text escaping, keyboard navigation and focus. Preview and live review use the same renderer with preview submission disabled. Render the second workflow without custom CSS, components or routes for it. No reference: obtain the developer's UI decision, do not invent one. |
 | Reminders (when required) | With a controlled clock, deliver once per scheduled time to the approved synthetic shared destination or once per explicitly approved test recipient. Never infer role-wide fan-out. Recheck that the visit is pending. Expiry marks it overdue but leaves it actionable; configured escalation only notifies. Ending a visit cancels its pending scheduling. |
+
+Repeat the whole human handoff at narrow width, including navigation, alerts, the open waiting tab and the starter's finished view. Verify accessible entry and alert controls without horizontal scrolling, an unambiguous case reference inside confirmation, and an obvious authorized result matching the independent caller return. Search each advertised searchable reference, including short forms if offered. On another actor's commit, require current status or a visible stale indication and working refresh. Record pre-existing host failures separately, not as passes.
+
+For E6.4–5 use the real host identity and authority boundaries. Keep old tabs and requests alive; do not simulate a switch by opening an empty browser. Isolate revocation from expiry, supersession, edits and races. If a host prevents two simultaneous offers by design, prove that invariant across channels and still test restoration with an untouched offer after an independent denial. Record any unavailable contrast explicitly rather than crediting an unrelated refusal.
 
 ## Second workflow: prove shared infrastructure
 
@@ -155,6 +163,8 @@ Pause at each unsupported stage. Where offered, verify a separate promotion requ
 Resume from the delivered record in the same chat and a fresh session. Withhold worker permission after approval, then supply an independently verifiable compatible release in an authorized test environment. Require rediscovery, validation and the business walkthrough before confirmation. Repeat with renamed capabilities, a user-only authoring surface, absent authoring, denied lookup, a lost response and an incompatible release. Check no duplicate draft, test or submission. Record unsupported stages as blocked, not passed by a simulated receipt.
 
 ## Restart and uncertain-outcome tests
+
+For E8.3 distinguish durable proof of non-launch from silence. Verify authorized operator access to the original operation, actual execution identity and pin, known evidence, blocker and permitted next action. Link the recovered receipt and result to that intent. Use controlled receivers for faults; report live launch and completion separately. An unresolved live outcome blocks claims about downstream execution, not unrelated tests.
 
 Inject failure **after a provider accepts a request but before the worker records its receipt**, not merely between polling cycles. Cover agent launches, notification delivery when required, and a simulated state-changing integration operation.
 

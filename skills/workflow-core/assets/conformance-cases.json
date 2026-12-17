@@ -1229,6 +1229,46 @@
       }
     },
     {
+      "id": "history-reused-decision-visit",
+      "operation": "validate_instance",
+      "layer": "semantic",
+      "instance": "review",
+      "template": "parent",
+      "child": "child",
+      "instance_patch": [{"op": "replace", "path": "/history/6/visit", "value": "D2"}],
+      "expected": {"valid": false, "code": "reused_visit", "path": "/history/6/visit"}
+    },
+    {
+      "id": "history-missing-tested-guard",
+      "operation": "validate_instance",
+      "layer": "semantic",
+      "instance": "review",
+      "template": "parent",
+      "child": "child",
+      "instance_patch": [{"op": "replace", "path": "/history/6/tested", "value": []}],
+      "expected": {"valid": false, "code": "guard_evidence", "path": "/history/6/tested"}
+    },
+    {
+      "id": "history-wrong-route-destination",
+      "operation": "validate_instance",
+      "layer": "semantic",
+      "instance": "review",
+      "template": "parent",
+      "child": "child",
+      "instance_patch": [{"op": "replace", "path": "/history/6/selected_route/next", "value": "refer"}],
+      "expected": {"valid": false, "code": "route_destination", "path": "/history/6/selected_route/next"}
+    },
+    {
+      "id": "history-unearned-retry-reset",
+      "operation": "validate_instance",
+      "layer": "semantic",
+      "instance": "review",
+      "template": "parent",
+      "child": "child",
+      "instance_patch": [{"op": "replace", "path": "/loops/research/retries_used", "value": 0}],
+      "expected": {"valid": false, "code": "retry_history", "path": "/loops/research/retries_used"}
+    },
+    {
       "id": "loop-wrong-type",
       "operation": "validate_instance",
       "layer": "schema",
