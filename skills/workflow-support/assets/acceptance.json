@@ -133,6 +133,14 @@
       "10": "Repeat with the join entering a second parallel group reusing lane and step names. Schedule its Finance review, complete its sibling and verify 01–09 in both first-group orders, with separate joins and no inherited timestamps."
     }
   },
+  "E4.5": {
+    "scenario": "Complete a guarded parallel join in both orders. A sibling can change the selected outcome. Include a path longer than the initial display depth.",
+    "assertions": {
+      "01": "While the outcome depends on a sibling, the confirmation and preserved receipt identify that dependency and conditional alternatives, not a guaranteed result.",
+      "02": "For each order, the map shows the actual join rule, selected destination and bypassed alternative against independent visit history.",
+      "03": "Every step and terminal on the long route remains reachable on wide and narrow screens; collapsed continuations are explicitly labelled."
+    }
+  },
   "E5.1": {
     "scenario": "Switch drafts and refresh. Open revision 1 in sessions A and B. Save a title in B. Reopen that draft in place in A, edit a different field and save.",
     "assertions": {
@@ -152,7 +160,7 @@
     }
   },
   "E5.3": {
-    "scenario": "Drop a response after commit, complete another request, then reload.",
+    "scenario": "Drop a response after commit, complete another request, then restart and reload. Repeat for each consequential write including a direct private save followed by another same-title draft with different content.",
     "assertions": {
       "01": "Original request recovers its own authorized receipt and effect, not the latest receipt.",
       "02": "Reconciliation causes no second write or external execution."
@@ -169,6 +177,32 @@
       "06": "An unchanged comparison identifies a genuine preceding review and its offered value.",
       "07": "A changed comparison shows the preceding offer and current value in the correct order.",
       "08": "After navigation and reload, the same visit-specific distinctions survive on active and finished cases."
+    }
+  },
+  "E5.5": {
+    "scenario": "As an ordinary author, open the workspace and ask for a process that reads a record, obtains approval and publishes it. First withhold the publication operation, then offer a verified direct write.",
+    "assertions": {
+      "01": "The business workspace has no technical guide, schema or fixture browser. Authorized clients can still resolve the references required for authoring.",
+      "02": "The first unaided response identifies the unavailable write before promising publication. Any decision-only alternative ends at approval and requires author agreement.",
+      "03": "With both operations available, the author sees a concise proposal using direct calls for both deterministic steps, reserving judgment for the reviewer. No model is proposed to relay either call."
+    }
+  },
+  "E5.6": {
+    "scenario": "With assistance enabled and an authorized author, design, preview and privately save a new workflow in conversation. Ask an unrelated question, navigate away, reload, then request publication and later a start.",
+    "assertions": {
+      "01": "Preview uses concrete synthetic values and shows contrasting approval and rejection results without effects.",
+      "02": "The author can return to the exact saved draft from conversation without copying identifiers; the historical save stays read-only.",
+      "03": "Chat resolves the exact saved revision and offers publication without technical coaching. After confirmation verify one matching publication and zero cases. An app fallback is not a chat pass.",
+      "04": "A separate start confirmation creates exactly one case pinned to that publication, independently read back.",
+      "05": "At narrow width the actual conversation, including a representative table, cards and confirmations, remains readable without page overflow or clipped controls."
+    }
+  },
+  "E5.7": {
+    "scenario": "Preview an invalid loop reset, then repair it. Separately publish a child with an integral decimal version and reference it from a parent using the equivalent integer.",
+    "assertions": {
+      "01": "The invalid draft stays editable and unpublished. The preview identifies the step, exact offending property, cause and corrective action, not an empty response.",
+      "02": "The corrected draft previews successfully with the intended reset and no execution.",
+      "03": "Versions 1.0 and 1 resolve to the same exact child without a duplicate publication, or unsupported syntax is explicitly refused at intake. An integer control resolves successfully."
     }
   },
   "E6.1": {
@@ -228,6 +262,15 @@
       "08": "Revocation observed on one channel also invalidates A's outstanding consent on every other enabled channel; no channel can revive it."
     }
   },
+  "E6.6": {
+    "scenario": "Prepare a decision explicitly limited to A, then let a sibling commit B. Traverse a named automatic decision before joining. Repeat with inline routing, on every enabled decision surface, with the same visible action label.",
+    "assertions": {
+      "01": "Vary only the mapped terminal return. Old consent is refused without effect. After fresh confirmation an independent parent receives B, never A.",
+      "02": "Separately change a downstream invocation argument, release, destination and retry cost. No stale effect or budget spend; fresh consent produces only the newly authorized consequence.",
+      "03": "A control changing only the guard path with equivalent consequences accepts the original offer once and records the actual tested route.",
+      "04": "After definitive conflict the old control cannot submit again and offers a refresh route. A lost acknowledgement instead offers reconciliation without a second effect."
+    }
+  },
   "E7.1": {
     "scenario": "Submit once per case. Deliver completion before and after registration in separate cases. Restart and redeliver.",
     "assertions": {
@@ -250,6 +293,32 @@
       "01": "Delivery to the old activation starts no case; matching contract control starts one.",
       "02": "Delivery to the old wait does not resume it; matching contract control resumes once.",
       "03": "Exhausted delivery surfaces intervention in authorized case status, not ordinary waiting."
+    }
+  },
+  "E7.4": {
+    "scenario": "Discover and run synthetic native read and approval-gated write operations through the installed host. Use distinct revisions of one item and a same-named alternative binding. Compare a permitted author with a restricted caller.",
+    "assertions": {
+      "01": "Scoped discovery identifies source kind, exact contracts, effect, typed fields and execution limits. A chat-only control is not offered as workflow-callable; restricted callers receive no protected details.",
+      "02": "Validating, previewing and publishing the workflow produce zero native step calls and zero business effects, measured at the receiver.",
+      "03": "One native read receives the exact requested revision, not latest. Its independently returned fields reach the correct typed destinations and review unchanged.",
+      "04": "Neither direct step launches an agent or makes a model request. Prove observation at the model boundary with a separate positive control.",
+      "05": "Rejection ends without a write. Approval alone does not show a successful publication while the operation is pending.",
+      "06": "The actual native handler receives the reviewed revision under the agreed execution identity. The receipt, independent published result and terminal case agree on that revision and result.",
+      "07": "Revoke only the workflow execution grant after preparation but before dispatch. Chat access remains; the write is refused with no effect. An authorized control succeeds.",
+      "08": "Preview and case maps label the host action separately from any connector, agent, human decision and business result, with permitted actual attribution after completion."
+    }
+  },
+  "E7.5": {
+    "scenario": "Challenge the native operations on independent synthetic cases. Change one condition at a time against passing controls. Track exact intents, handler calls, committed effects, receipts and case transitions separately.",
+    "assertions": {
+      "01": "A different workflow omitting the required human review cannot obtain the protected write, even with the otherwise permitted service identity.",
+      "02": "Approval of revision A cannot authorize revision B or a second distinct write intent. Both are refused before effect.",
+      "03": "Changing the contract or declared effect is rejected before dispatch; an unchanged binding still works.",
+      "04": "An ambiguous source or replacement by a same-named connector cannot redirect the pinned native call. Neither substitute nor fallback receives a call.",
+      "05": "Wrongly typed or incomplete projected results cause no case data writes or success transition. A possibly committed effect is not presumed absent.",
+      "06": "After a committed write loses its acknowledgement, restart and competing recovery attempts cause no blind repeat. Independent receiver evidence shows one write.",
+      "07": "With lookup unavailable the intent remains visibly unresolved. A different visit's receipt cannot resolve it. Authorized original receipt lookup later completes it once.",
+      "08": "A second definition using the same approved binding runs without new code or registration. Its independently confirmed receipt belongs only to its own operation."
     }
   },
   "E8.1": {
@@ -286,7 +355,7 @@
       "05": "Restoration alone grants no recovery authority; an unauthorized recovery attempt has no effect.",
       "06": "Authorized recovery continues the proven unlaunched intent under the original operation identity, scope and pin after rechecking current authority.",
       "07": "Independent evidence records one actual invocation and one accepted result despite another recovery attempt.",
-      "08": "Reproduce the denial and successful recovery independently for the managed agent and each applicable external invocation adapter, with separate receiver evidence.",
+      "08": "Reproduce the denial and successful recovery independently for the managed agent and each applicable native and connector invocation adapter, with separate receiver evidence.",
       "09": "After lost acknowledgement, restart and recovery make no blind second call. Reconcile the original receipt once; without authoritative evidence keep the outcome visibly unknown."
     }
   },
@@ -303,6 +372,15 @@
       "08": "Reject resetting spent retries inside the allowed numeric range without an authorized reset.",
       "09": "Reject a substituted eligible actor inconsistent with trusted decision evidence.",
       "10": "Validation leaves the complete supplied record, authoritative stored case and effect counts unchanged for every success and refusal."
+    }
+  },
+  "E8.5": {
+    "scenario": "Replay persisted composed histories and reconcile uncertain work. Exercise root and parallel agent and invocation steps separately where supported.",
+    "assertions": {
+      "01": "An accepted child result validates before the sibling finishes and after join and restart, with the correct producing visit and enclosing group.",
+      "02": "A completed agent-to-decision history validates on both routes after reload. Substituting another producer is specifically rejected.",
+      "03": "An uncertain operation retains its original portable outcome_unknown reference across restart and independent sibling progress. Authorized reconciliation clears only that reference without replaying the effect.",
+      "04": "After lease expiry the authorized case and operations views agree on the blocker and later recovery. Restricted viewers receive no protected detail."
     }
   }
 }

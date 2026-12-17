@@ -1,0 +1,31 @@
+{
+  "parallel": {
+    "template": "parallel-child.template.json",
+    "child": "research-client-name.template.json",
+    "input": { "client_ref": "TEST-42" },
+    "search": { "located": true, "report_ref": "R-7", "summary": "One match" },
+    "extract": { "name": "Willow Ltd", "source": "official_registry" },
+    "expected_child": { "outcome": "name_found", "values": { "legal_name": "Willow Ltd", "source_type": "official_registry" } },
+    "expected_data": { "proposed_name": "Willow Ltd", "source": "official_registry" },
+    "cases": [
+      { "id": "child-first", "order": ["child", "research", "finance"], "after_child": { "research": "review", "finance": "review" } },
+      { "id": "finance-first", "order": ["finance", "child", "research"], "after_child": { "research": "review", "finance": "done" } }
+    ],
+    "expected_final": { "current_state": "done", "joins": 1, "accepted_children": 1 }
+  },
+  "agent_decision": {
+    "template": "research-client-name.template.json",
+    "input": { "client_ref": "TEST-42" },
+    "template_patch": [
+      { "op": "replace", "path": "/states/search/on/completed", "value": "check_match" },
+      { "op": "add", "path": "/states/check_match", "value": { "operator": "decision", "routes": [
+        { "when": { "field": "data.located", "eq": true }, "next": "extract" },
+        { "otherwise": true, "next": "no_record" }
+      ] } }
+    ],
+    "cases": [
+      { "id": "agent-found", "search": { "located": true, "report_ref": "R-7", "summary": "One match" }, "extract": { "name": "Willow Ltd", "source": "official_registry" }, "next": "extract", "outcome": "name_found", "returns": { "legal_name": "Willow Ltd", "source_type": "official_registry" } },
+      { "id": "agent-missing", "search": { "located": false, "report_ref": "R-8", "summary": "No match" }, "next": "no_record", "outcome": "cannot_verify", "returns": { "reason": "No match" } }
+    ]
+  }
+}

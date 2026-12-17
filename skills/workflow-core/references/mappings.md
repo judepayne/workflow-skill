@@ -14,9 +14,9 @@ These are pure transformations, not instructions to contact a service. Validate 
 Use only host-approved flat projections, not raw transport envelopes. Check literal primitive types, including finite numbers and exact integers. A false Boolean is a value, not absence.
 
 - **Event start:** require a trigger and exact source, event and contract. For each mapped start input, read its named projected field. Fail if a required value is missing or any supplied mapped value has the wrong type. Omit absent optional inputs. Ignore unrelated source fields and expose only declared inputs.
-- **Invocation:** require the expected source, operation and contract plus the independently verified original receipt. A returned ticket is a result of submission, not proof of later completion.
+- **Invocation (native or connector):** require the expected source, operation and contract plus the independently verified original receipt. A returned ticket is a result of submission, not proof of later completion.
 - **Wait:** require the expected source, event and contract. Match the nonblank string subject frozen at entry exactly; never recalculate it from later edits. Check the declared delivery window and single use separately.
-- **Invocation and wait outputs:** require the complete declared field set and no extra projected outputs. Map each value once to its typed destination. An empty declaration requires an empty projection. External fixture writes use full `data.` names.
+- **Invocation and wait outputs:** require the complete declared field set and no extra projected outputs. Map each value once to its typed destination. An empty declaration requires an empty projection. Invocation and wait fixture writes use full `data.` names.
 
 ## Checks
 

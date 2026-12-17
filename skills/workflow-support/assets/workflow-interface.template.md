@@ -49,7 +49,7 @@ For each row state supported, restricted, unavailable or unverified, with the au
 
 - Application entry: <actual navigation path, access-checked case links, return route or alternate surface; separate app, case and action rights>
 - Human notification: <supported purposes, audience resolution, shared or individual delivery, preferences, safe destinations and fallback; reading is not deciding>
-- Direct operations: <catalogue keys and exact contracts, read/write, typed arguments, receipt vs final result, authorized execution contexts and safe status lookup>
+- Direct operations: <scoped author lookup by purpose; for each eligible native or connector binding give source kind, source and operation keys, exact contract, read/write, typed arguments and results, approval requirements, receipt vs final result, execution context, availability and safe status lookup. Distinguish discovery, chat use and deterministic execution. Do not expose credentials or callable internals.>
 - Event waits: <source/event contracts, authorized fields and subject, supported windows, recovery bounds, status and limits; separate from human alerts>
 - Event starts: <eligible contracts and mappings, authority, activation and disablement controls, exact-version binding, receipts, status and replacement behaviour; publication alone does not enable>
 
@@ -90,7 +90,7 @@ Repeat this contract block for each operation, including partial or unavailable 
 
 ### <Actual operation name, or unavailable capability>
 
-- Purpose and side effects: <what changes; validation/preview never create cases/children, dispatch, notify or write externally; publication never starts a case>
+- Purpose and side effects: <what changes; validation/preview never create cases/children, dispatch, notify or invoke native or connector steps; publication never starts a case>
 - Availability: <verified / simulated / unavailable; environment and scope; blocker or simulation boundaries>
 - Invocation: <approved transport, exact operation/route and method where applicable; no host code or command fallback>
 - Inputs: <field names, types, required/optional, constraints, resource IDs, freshness/revision and idempotency fields; safe example>

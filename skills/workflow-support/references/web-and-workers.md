@@ -22,7 +22,7 @@ Separate typed output validation from the approved operation’s business contra
 
 ## Durable dispatch protocol
 
-Use this protocol for agent launch and, when required by the approved workflow, notification delivery; a database claim alone cannot make an external effect exactly once.
+Use this protocol for agent launch, [native and connector invocations](optional-facilities.md#shared-execution) and required notification delivery; a database claim alone cannot guarantee a single effect.
 
 1. Before dispatch, persist an intent with a stable identifier unique to case, root visit or parallel-group visit, branch, attempt and operation. Include scheduled time/type for notifications. Store target, exact skill where relevant, trusted delegation and recovery context. Repeated scans and restarts find the same intent, not a fresh identifier.
 2. Claim with an atomic conditional write and bounded lease; fence stale claim holders from saving receipts or advancing work. Recheck the case is still pending for the same visit and that dispatch remains authorized. Expired leases permit inspection/recovery, not automatic repetition of an uncertain call.

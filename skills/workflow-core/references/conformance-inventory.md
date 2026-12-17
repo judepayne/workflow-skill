@@ -48,7 +48,18 @@ Also run [snapshot-cases.json](../assets/snapshot-cases.json) against its [workf
 
 Native acceptance also requires fresh server evidence per visit, atomically unchanged cases on stale, duplicate, denied or invalid decisions, correct provenance after a sibling commits, two different offers for one attempt (first accepted decision must use its own evidence and close both), and an investigation with either findings-only closure or findings and a revised proposal for one final review. No reset or extra correction. Use the `snapshot-` validation variants for invalid definitions and contrasting legal mappings.
 
+## Composed histories
+
+Run the four [composition cases](../assets/composition-cases.json) through the same handlers as single features, with fresh identities per row. `search` and `extract` are synthetic worker outputs, not case writes. Produce every mapping, route and return independently. Validate genuine stored records before and after reload, including the intermediate checkpoint and terminal state. On detached, schema-valid copies only, substitute a different case’s producing visit in the decision evidence; require semantic refusal and unchanged originals.
+
+- **Parallel:** validate the parent against its exact child. `child` completes the outstanding research call via both agent results and advances through `check_evidence`; `research` and `finance` approve their respective reviews. Follow `order`, restart immediately after `child` and compare both branch states, exact child outcome and values, shared data, accepted ledger, producer and group visit. The review and child result must survive sibling progress. After joining, verify retained history, counts and final state, not a still-active branch ledger.
+- **Agent decision:** apply the two template edits to a fresh copy for each row. Execute search, then `check_match` once. Check `next` and the search visit as producer; call extract once only on the positive route. Compare terminal outcome and exact returned values. The decision visit is not the search visit. Replay must not look for a child call.
+
+These are prescribed controls, not a substitute for independently generated interactions.
+
 ## External work
+
+For [notice publication](../assets/native-publication.template.json), use all nine [native operation contrasts](../assets/native-operation-cases.json) even without a live binding. `subject` supplies start inputs. Resolve both invocation arguments independently; each must equal that exact revision object. For each `cases` row take `source`, operation and contract key from the fixture catalogue for the named step, use `result` as `fields` in the [invocation mapping](mappings.md), comparing exact `writes` and `next` or the indicated refusal with no applied data or transition. A malformed response does not prove a write failed. For `binding_cases`, derive the original binding from `source`, `kind` and the keyed contract, then overlay `change` on a fresh catalogue entry, not on the pinned requirement. Compare resolution to `expected`. These are offline contrasts, not host permissions or proof that a publication occurred. Independently prove human approval and receiver effects where available.
 
 [Inspection](../assets/inspection.template.json), the `external-` validation variants and mapping cases cover standalone waits, synchronous calls, branches, cycles, typed output and trigger mappings, and rejection of missing or malformed correlation. These are offline checks. Native handlers must separately demonstrate authenticated origin, early completion, redelivery after commit, one start per occurrence, cancellation and stale-visit rejection. Unsupported delivery features are not successful tests.
 

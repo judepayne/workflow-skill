@@ -28,7 +28,15 @@ The agent will explore the codebase, outline its approach and ask you key questi
 
 - **Host prerequisites:** Authentication, authorization, skill discovery, tool calling, web forms, durable storage.
 - **For automation:** Background jobs, service identities, versioned skills.
-- **Reused when available:** App registration, human notifications, connector operations, event delivery, skill authoring.
+- **Reused when available:** App registration, human notifications, native tools, connector operations, event delivery, skill authoring.
 - **For your coding harness:** The ability to fire off subagents (to independently review code added by the main implementing agent).
+
+## Testing combinations
+
+Alongside prescribed scenarios, the builder designs tests for risky interactions, such as a parallel review changing the value that another person approved. An independent reviewer designs fresh challenges. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records what was tested, what was not and why.
+
+## Direct tool calls
+
+A workflow can call an approved tool directly, without asking an AI agent to relay the call. The same `invoke` step works for a host’s own tools and for operations supplied by other systems. In the [notice publication example](skills/workflow-core/assets/native-publication.template.json), the host reads a notice, AI checks its clarity, an editor decides and the host publishes the approved revision. Approval alone is not publication.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)
