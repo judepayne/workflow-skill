@@ -4,10 +4,10 @@ Use the [case format and fixture locators](case-format.md#documents-and-patches)
 
 | Suite | Validation | Transition sequences | Release selection | Dispatch | Boundaries |
 |---|---:|---:|---:|---:|---:|
-| Primary | 75 | 39 | 10 | 8 | 8 |
+| Primary | 77 | 39 | 10 | 8 | 8 |
 | Revision supplement | 6 | 5 | 5 | 0 | 2 |
 
-These counts cover the two original suites only. Also run all [127 validation variants](../assets/validation-cases.json) using the [validation procedure](validation-procedure.md#portable-validation-cases), [30 mapping cases](../assets/mapping-cases.json) using the [mapping checks](validation-procedure.md#mapping-cases), the [evidence supplement](../assets/evidence-cases.json) and the [snapshot](#snapshot-supplement) and [composition](#composed-histories) supplements below. Count distinct IDs per suite, not duplicated executions or expected snapshots as independent host tests. Native adapters may map operation and diagnostic labels, never omit differing snapshot fields or exempt the two freshness vectors.
+These counts cover the two original suites only. Also run all [125 validation variants](../assets/validation-cases.json) using the [validation procedure](validation-procedure.md#portable-validation-cases), [30 mapping cases](../assets/mapping-cases.json) using the [mapping checks](validation-procedure.md#mapping-cases), the [evidence supplement](../assets/evidence-cases.json) and the [snapshot](#snapshot-supplement) and [composition](#composed-histories) supplements below. Count distinct IDs per suite, not duplicated executions or expected snapshots as independent host tests. Native adapters may map operation and diagnostic labels, never omit differing snapshot fields or exempt the two freshness vectors.
 
 | Area / discoverable checks | Pure local check | Native host obligation | Real external execution |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Native acceptance also requires fresh server evidence per visit, atomically unch
 
 Run the four [composition cases](../assets/composition-cases.json) through the same handlers as single features, with fresh identities per row. `search` and `extract` are synthetic worker outputs, not case writes. Produce every mapping, route and return independently. Validate genuine stored records before and after reload, including the intermediate checkpoint and terminal state. On detached, schema-valid copies only, substitute a different case’s producing visit in the decision evidence; require semantic refusal and unchanged originals.
 
-- **Parallel:** validate the parent against its exact child. `child` completes the outstanding research call via both agent results and advances through `check_evidence`; `research` and `finance` approve their respective reviews. Follow `order`, restart immediately after `child` and compare both branch states, exact child outcome and values, shared data, accepted ledger, producer and group visit. The review and child result must survive sibling progress. After joining, verify retained history, counts and final state, not a still-active branch ledger.
+- **Parallel:** validate the parent against its exact child. `child` completes the outstanding research call via both agent results and advances through `check_evidence`; `research` and `finance` approve their respective reviews. Follow `order`, restart immediately after `child` and compare both branch states, exact child outcome and values, `expected_research_data`, unchanged `expected_parent_data`, accepted ledger, producer and group visit. The review and child result must survive sibling progress. After joining, compare `expected_final.results` with the join record and verify retained history, counts, unchanged parent data and final state.
 - **Agent decision:** apply the two template edits to a fresh copy for each row. Execute search, then `check_match` once. Check `next` and the search visit as producer; call extract once only on the positive route. Compare terminal outcome and exact returned values. The decision visit is not the search visit. Replay must not look for a child call.
 
 These are prescribed controls, not a substitute for [independently generated interactions](compositional-testing.md#three-layers).

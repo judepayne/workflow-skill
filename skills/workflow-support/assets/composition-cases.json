@@ -6,12 +6,18 @@
     "search": { "located": true, "report_ref": "R-7", "summary": "One match" },
     "extract": { "name": "Willow Ltd", "source": "official_registry" },
     "expected_child": { "outcome": "name_found", "values": { "legal_name": "Willow Ltd", "source_type": "official_registry" } },
-    "expected_data": { "proposed_name": "Willow Ltd", "source": "official_registry" },
+    "expected_parent_data": {},
+    "expected_research_data": { "proposed_name": "Willow Ltd", "source": "official_registry" },
     "cases": [
       { "id": "child-first", "order": ["child", "research", "finance"], "after_child": { "research": "review", "finance": "review" } },
       { "id": "finance-first", "order": ["finance", "child", "research"], "after_child": { "research": "review", "finance": "done" } }
     ],
-    "expected_final": { "current_state": "done", "joins": 1, "accepted_children": 1 }
+    "expected_final": { "current_state": "done", "joins": 1, "accepted_children": 1,
+      "results": {
+        "research": { "decision": "accept", "proposal": "Willow Ltd" },
+        "finance": { "decision": "done" }
+      }
+    }
   },
   "agent_decision": {
     "template": "research-client-name.template.json",

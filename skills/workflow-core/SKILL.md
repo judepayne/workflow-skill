@@ -3,7 +3,7 @@ name: workflow-core
 description: Use when reading, writing or checking workflow definitions, case records and transitions, including child calls, trusted review snapshots, external calls, event starts and waits, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.8.0"
+  version: "1.9.0"
   tags: "workflow, model, validation"
 ---
 
@@ -21,7 +21,7 @@ This skill defines the language. It does not install a runtime, authorize access
 
 ## Worked examples
 
-- [Name workflow](assets/client-name.template.json), [case](assets/client-name.instance.json), [parallel review](assets/parallel-review.template.json), [parallel case](assets/parallel-review.instance.json).
+- [Name workflow](assets/client-name.template.json), [case](assets/client-name.instance.json), [independent reviews and fresh rework](assets/parallel-review.template.json), [parallel case](assets/parallel-review.instance.json).
 - [Research child](assets/research-client-name.template.json), [review parent](assets/review-client-name.template.json), [review case](assets/review-client-name.instance.json), [reset](assets/review-client-name.reset.instance.json), [fresh result](assets/review-client-name.fresh.instance.json), [parallel child workflow](assets/parallel-child.template.json), [parallel child case](assets/parallel-child.instance.json).
 - [Snapshot workflow](assets/review-snapshot.template.json), [business version 2 correction](assets/client-name-correction.template.json), [revision walkthrough](references/revision-example.md) and [inspection](assets/inspection.template.json).
 

@@ -27,7 +27,7 @@ Use distinct synthetic values. Check the paths that apply:
 - **Human:** who sees each field, permitted actions and required reasons, missing values, rejection and resubmission. Explain the actual case surface, supported alerts and deadlines. Expiry does not decide or reassign; reminder recipients do not gain access.
 - **Rework:** run the [correction checks](corrections.md). Compare initial and later visits including unchanged text. Previous evidence must remain historical; old submissions must not act again.
 - **Decisions and children:** try each outcome, first match under overlapping guards, zero and last retry, qualifying and nonqualifying results, fallback and explicit reset. Compare inline and named routing where applicable. Verify a fresh child/result after reset. Omitted fields cannot revive old results; invalid or unknown technical results cannot take a business fallback.
-- **Parallel:** preserve sibling progress during rework. Join once after all branches succeed. Show only permitted child information.
+- **Parallel:** walk both completion orders and a split decision. Check the frozen proposal, separate contributions, one join and the parent’s next rule. A revised proposal needs fresh reviews from everyone. Show only permitted results.
 
 ## Confirm and verify
 

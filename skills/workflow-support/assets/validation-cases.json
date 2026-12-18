@@ -181,318 +181,6 @@
         }
       }
     },
-    "provenance-4": {
-      "id": "provenance",
-      "version": 1,
-      "start_inputs": {
-        "client_ref": {
-          "type": "string",
-          "required": true
-        },
-        "reviewer_feedback": {
-          "type": "string",
-          "required": false
-        },
-        "source_hint": {
-          "type": "string",
-          "required": false
-        },
-        "retry_number": {
-          "type": "integer",
-          "required": false
-        }
-      },
-      "start_state": "seed",
-      "outcomes": {
-        "done": {
-          "value": "string"
-        }
-      },
-      "states": {
-        "seed": {
-          "operator": "agent",
-          "task": "Produce a value",
-          "skill": "produce_value",
-          "skill_version": "1.0.0",
-          "inputs": {},
-          "outputs": {
-            "value": {
-              "type": "string",
-              "save_to": "data.value"
-            }
-          },
-          "on": {
-            "completed": "work"
-          }
-        },
-        "read": {
-          "terminal": true,
-          "outcome": "done",
-          "returns": {
-            "value": {
-              "from": "data.value"
-            }
-          }
-        },
-        "work": {
-          "operator": "parallel",
-          "branches": {
-            "child": {
-              "start_state": "call",
-              "states": {
-                "call": {
-                  "operator": "workflow",
-                  "task": "Research value",
-                  "template": {
-                    "id": "research_client_legal_name",
-                    "version": 1
-                  },
-                  "inputs": {
-                    "client_ref": {
-                      "from": "input.client_ref"
-                    }
-                  },
-                  "on": {
-                    "name_found": {
-                      "save": {
-                        "legal_name": "data.value"
-                      },
-                      "next": "done"
-                    },
-                    "cannot_verify": {
-                      "next": "done"
-                    }
-                  }
-                },
-                "done": {
-                  "terminal": true
-                }
-              }
-            },
-            "sibling": {
-              "start_state": "done",
-              "states": {
-                "done": {
-                  "terminal": true
-                }
-              }
-            }
-          },
-          "on": {
-            "completed": "review"
-          }
-        },
-        "review": {
-          "operator": "person",
-          "task": "Check the proposed legal name",
-          "required_entitlement": "client-name-review",
-          "form": {
-            "fields": [
-              {
-                "id": "value",
-                "type": "text",
-                "label": "Value",
-                "from": "data.value",
-                "read_only": true
-              }
-            ],
-            "actions": [
-              {
-                "label": "Again",
-                "emit": "again"
-              },
-              {
-                "label": "Finish",
-                "emit": "finish"
-              }
-            ]
-          },
-          "on": {
-            "again": "work",
-            "finish": "read"
-          }
-        }
-      }
-    },
-    "provenance-5": {
-      "id": "provenance",
-      "version": 1,
-      "start_inputs": {
-        "client_ref": {
-          "type": "string",
-          "required": true
-        },
-        "reviewer_feedback": {
-          "type": "string",
-          "required": false
-        },
-        "source_hint": {
-          "type": "string",
-          "required": false
-        },
-        "retry_number": {
-          "type": "integer",
-          "required": false
-        }
-      },
-      "start_state": "seed",
-      "outcomes": {
-        "done": {
-          "value": "string"
-        }
-      },
-      "states": {
-        "seed": {
-          "operator": "agent",
-          "task": "Produce a value",
-          "skill": "produce_value",
-          "skill_version": "1.0.0",
-          "inputs": {},
-          "outputs": {
-            "value": {
-              "type": "string",
-              "save_to": "data.value"
-            }
-          },
-          "on": {
-            "completed": "work"
-          }
-        },
-        "read": {
-          "terminal": true,
-          "outcome": "done",
-          "returns": {
-            "value": {
-              "from": "data.value"
-            }
-          }
-        },
-        "work": {
-          "operator": "parallel",
-          "branches": {
-            "child": {
-              "start_state": "call",
-              "states": {
-                "call": {
-                  "operator": "workflow",
-                  "task": "Research value",
-                  "template": {
-                    "id": "research_client_legal_name",
-                    "version": 1
-                  },
-                  "inputs": {
-                    "client_ref": {
-                      "from": "input.client_ref"
-                    }
-                  },
-                  "on": {
-                    "name_found": {
-                      "save": {
-                        "legal_name": "data.value"
-                      },
-                      "next": "again"
-                    },
-                    "cannot_verify": {
-                      "next": "restore"
-                    }
-                  }
-                },
-                "done": {
-                  "terminal": true
-                },
-                "again": {
-                  "operator": "person",
-                  "task": "Check the proposed legal name",
-                  "required_entitlement": "client-name-review",
-                  "form": {
-                    "fields": [
-                      {
-                        "id": "value",
-                        "type": "text",
-                        "label": "Value",
-                        "from": "data.value",
-                        "read_only": true
-                      }
-                    ],
-                    "actions": [
-                      {
-                        "label": "Again",
-                        "emit": "again"
-                      },
-                      {
-                        "label": "Finish",
-                        "emit": "finish"
-                      }
-                    ]
-                  },
-                  "on": {
-                    "again": "call",
-                    "finish": "done"
-                  }
-                },
-                "restore": {
-                  "operator": "agent",
-                  "task": "Produce a value",
-                  "skill": "produce_value",
-                  "skill_version": "1.0.0",
-                  "inputs": {},
-                  "outputs": {
-                    "value": {
-                      "type": "string",
-                      "save_to": "data.value"
-                    }
-                  },
-                  "on": {
-                    "completed": "done"
-                  }
-                }
-              }
-            },
-            "sibling": {
-              "start_state": "review",
-              "states": {
-                "done": {
-                  "terminal": true
-                },
-                "review": {
-                  "operator": "person",
-                  "task": "Check the proposed legal name",
-                  "required_entitlement": "client-name-review",
-                  "form": {
-                    "fields": [
-                      {
-                        "id": "value",
-                        "type": "text",
-                        "label": "Value",
-                        "from": "data.value",
-                        "read_only": true
-                      }
-                    ],
-                    "actions": [
-                      {
-                        "label": "Again",
-                        "emit": "again"
-                      },
-                      {
-                        "label": "Finish",
-                        "emit": "finish"
-                      }
-                    ]
-                  },
-                  "on": {
-                    "again": "done",
-                    "finish": "done"
-                  }
-                }
-              }
-            }
-          },
-          "on": {
-            "completed": "read"
-          }
-        }
-      }
-    },
     "parallel": {
       "id": "parallel",
       "version": 1,
@@ -512,6 +200,24 @@
           "operator": "parallel",
           "branches": {
             "research": {
+              "inputs": {
+                "client_ref": {
+                  "from": "input.client_ref"
+                },
+                "source_hint": {
+                  "optional": true,
+                  "from": "input.source_hint"
+                }
+              },
+              "outputs": {
+                "decision": {
+                  "from": "terminal"
+                },
+                "proposal": {
+                  "optional": true,
+                  "from": "data.proposed_name"
+                }
+              },
               "start_state": "research_name",
               "loops": {
                 "research": {
@@ -676,6 +382,16 @@
           "operator": "parallel",
           "branches": {
             "check": {
+              "inputs": {
+                "parcel": {
+                  "from": "input.parcel"
+                }
+              },
+              "outputs": {
+                "decision": {
+                  "from": "terminal"
+                }
+              },
               "states": {
                 "submit": {
                   "operator": "invoke",
@@ -741,6 +457,12 @@
               "start_state": "submit"
             },
             "other": {
+              "inputs": {},
+              "outputs": {
+                "decision": {
+                  "from": "terminal"
+                }
+              },
               "start_state": "ok",
               "states": {
                 "ok": {
@@ -817,17 +539,6 @@
     {"id": "contract-49", "check": "an intervening independent write remains current when the child is revisited", "template": {"base": "provenance-3", "patch": [{"op": "replace", "path": "/start_state", "value": "seed"}, {"op": "add", "path": "/states/call/inputs/reviewer_feedback", "value": {"from": "data.value"}}, {"op": "replace", "path": "/states/call/on/name_found/next", "value": "review"}, {"op": "remove", "path": "/states/choose"}, {"op": "add", "path": "/states/review", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.value", "read_only": true}], "actions": [{"label": "Again", "emit": "again"}, {"label": "Finish", "emit": "finish"}]}, "on": {"again": "seed", "finish": "read"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
     {"id": "contract-50", "check": "revisiting a child retires its result without restoring an overwritten producer", "template": {"base": "provenance-3", "patch": [{"op": "replace", "path": "/start_state", "value": "seed"}, {"op": "replace", "path": "/states/call/on/name_found/next", "value": "review"}, {"op": "remove", "path": "/states/choose"}, {"op": "add", "path": "/states/review", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.value", "read_only": true}], "actions": [{"label": "Again", "emit": "again"}, {"label": "Finish", "emit": "finish"}]}, "on": {"again": "call", "finish": "read"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/read/returns/value/from", "reason": "binding data.value is not available on every incoming outcome/path"}},
     {"id": "contract-51", "check": "revisiting a child retires its result without restoring an overwritten producer", "template": {"base": "provenance-3", "patch": [{"op": "replace", "path": "/start_state", "value": "seed"}, {"op": "add", "path": "/states/call/inputs/reviewer_feedback", "value": {"from": "data.value"}}, {"op": "replace", "path": "/states/call/on/name_found/next", "value": "review"}, {"op": "remove", "path": "/states/choose"}, {"op": "add", "path": "/states/review", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.value", "read_only": true}], "actions": [{"label": "Again", "emit": "again"}, {"label": "Finish", "emit": "finish"}]}, "on": {"again": "call", "finish": "read"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/call/inputs/reviewer_feedback/from", "reason": "binding data.value is not available on every incoming outcome/path"}},
-    {"id": "contract-52", "check": "parallel child omitted mapping preserves independently produced entry value", "template": {"base": "provenance", "patch": [{"op": "replace", "path": "/states/seed/on/completed", "value": "work"}, {"op": "remove", "path": "/states/call"}, {"op": "add", "path": "/states/work", "value": {"operator": "parallel", "branches": {"child": {"start_state": "call", "states": {"call": {"operator": "workflow", "task": "Research value", "template": {"id": "research_client_legal_name", "version": 1}, "inputs": {"client_ref": {"from": "input.client_ref"}}, "on": {"name_found": {"save": {"legal_name": "data.value"}, "next": "done"}, "cannot_verify": {"next": "done"}}}, "done": {"terminal": true}}}, "sibling": {"start_state": "done", "states": {"done": {"terminal": true}}}}, "on": {"completed": "read"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
-    {"id": "contract-53", "check": "parallel join cannot retain an input invalidated in one branch", "template": {"base": "provenance-4"}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/read/returns/value/from", "reason": "binding data.value is not available on every incoming outcome/path"}},
-    {"id": "contract-54", "check": "parallel join cannot retain an input invalidated in one branch", "template": {"base": "provenance-4", "patch": [{"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "write"}, {"op": "add", "path": "/states/work/branches/sibling/states/write", "value": {"operator": "agent", "task": "Produce a value", "skill": "produce_value", "skill_version": "1.0.0", "inputs": {}, "outputs": {"value": {"type": "string", "save_to": "data.value"}}, "on": {"completed": "done"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
-    {"id": "contract-55", "check": "retiring an inherited child result cannot invalidate an independent sibling rewrite", "template": {"base": "provenance-4", "patch": [{"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "inspect"}, {"op": "add", "path": "/states/work/branches/sibling/states/inspect", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.value", "read_only": true}], "actions": [{"label": "Again", "emit": "again"}, {"label": "Finish", "emit": "finish"}]}, "on": {"again": "write", "finish": "write"}}}, {"op": "add", "path": "/states/work/branches/sibling/states/write", "value": {"operator": "agent", "task": "Produce a value", "skill": "produce_value", "skill_version": "1.0.0", "inputs": {}, "outputs": {"value": {"type": "string", "save_to": "data.value"}}, "on": {"completed": "done"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/work/branches/sibling/states/inspect/form/fields/0/from", "reason": "binding data.value is not available on every incoming outcome/path"}},
-    {"id": "contract-56", "check": "retiring an inherited child result cannot invalidate an independent sibling rewrite", "template": {"base": "provenance-4", "patch": [{"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "write"}, {"op": "add", "path": "/states/work/branches/sibling/states/inspect", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.value", "read_only": true}], "actions": [{"label": "Again", "emit": "again"}, {"label": "Finish", "emit": "finish"}]}, "on": {"again": "done", "finish": "done"}}}, {"op": "add", "path": "/states/work/branches/sibling/states/write", "value": {"operator": "agent", "task": "Produce a value", "skill": "produce_value", "skill_version": "1.0.0", "inputs": {}, "outputs": {"value": {"type": "string", "save_to": "data.value"}}, "on": {"completed": "inspect"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
-    {"id": "contract-57", "check": "retiring a fresh write can strand an active sibling even when every join has a value", "template": {"base": "provenance-4", "patch": [{"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "review"}, {"op": "add", "path": "/states/work/branches/sibling/states/review", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.value", "read_only": true}], "actions": [{"label": "Again", "emit": "again"}, {"label": "Finish", "emit": "finish"}]}, "on": {"again": "done", "finish": "done"}}}, {"op": "replace", "path": "/states/work/on/completed", "value": "read"}, {"op": "remove", "path": "/states/review"}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
-    {"id": "contract-58", "check": "retiring a fresh write can strand an active sibling even when every join has a value", "template": {"base": "provenance-5"}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/work/branches/sibling/states/review/form/fields/0/from", "reason": "binding data.value is not available on every incoming outcome/path"}},
-    {"id": "contract-60", "check": "retiring a fresh write can strand an active sibling even when every join has a value", "template": {"base": "provenance-5", "patch": [{"op": "replace", "path": "/states/work/branches/sibling/states/review/form/fields/0/from", "value": "input.client_ref"}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
-    {"id": "contract-61", "check": "a sibling snapshot cannot guarantee a join read after local child overwrite and retirement", "template": {"base": "provenance-4", "patch": [{"op": "replace", "path": "/states/seed/outputs/value/save_to", "value": "data.source"}, {"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "keep"}, {"op": "add", "path": "/states/work/branches/sibling/states/keep", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.source", "read_only": true}], "actions": [{"label": "Keep", "emit": "keep", "snapshot": {"value": "data.value"}}]}, "on": {"keep": "done"}}}, {"op": "replace", "path": "/states/work/on/completed", "value": "read"}, {"op": "remove", "path": "/states/review"}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
-    {"id": "contract-62", "check": "a sibling snapshot cannot guarantee a join read after local child overwrite and retirement", "template": {"base": "provenance-5", "patch": [{"op": "replace", "path": "/states/seed/outputs/value/save_to", "value": "data.source"}, {"op": "replace", "path": "/states/work/branches/child/states/call/on/cannot_verify/next", "value": "done"}, {"op": "remove", "path": "/states/work/branches/child/states/restore"}, {"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "keep"}, {"op": "remove", "path": "/states/work/branches/sibling/states/review"}, {"op": "add", "path": "/states/work/branches/sibling/states/keep", "value": {"operator": "person", "task": "Check the proposed legal name", "required_entitlement": "client-name-review", "form": {"fields": [{"id": "value", "type": "text", "label": "Value", "from": "data.source", "read_only": true}], "actions": [{"label": "Keep", "emit": "keep", "snapshot": {"value": "data.value"}}]}, "on": {"keep": "done"}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/read/returns/value/from", "reason": "binding data.value is not available on every incoming outcome/path"}},
-    {"id": "contract-64", "check": "independent parallel branch producers remain valid on a later child visit", "template": {"base": "provenance-4", "patch": [{"op": "replace", "path": "/states/work/branches/sibling/start_state", "value": "write"}, {"op": "add", "path": "/states/work/branches/sibling/states/write", "value": {"operator": "agent", "task": "Produce a value", "skill": "produce_value", "skill_version": "1.0.0", "inputs": {}, "outputs": {"value": {"type": "string", "save_to": "data.value"}}, "on": {"completed": "done"}}}, {"op": "replace", "path": "/states/work/on/completed", "value": "later"}, {"op": "remove", "path": "/states/review"}, {"op": "add", "path": "/states/later", "value": {"operator": "workflow", "task": "Research value", "template": {"id": "research_client_legal_name", "version": 1}, "inputs": {"client_ref": {"from": "input.client_ref"}, "reviewer_feedback": {"from": "data.value"}}, "on": {"name_found": {"save": {"legal_name": "data.value"}, "next": "read"}, "cannot_verify": {"next": "read"}}}}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
     {"id": "contract-65", "check": "workflow and decision in branch; branch-local loops and plain terminals", "template": {"base": "parallel"}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": true}},
     {"id": "contract-66", "check": "workflow and decision in branch; branch-local loops and plain terminals", "template": {"base": "parallel", "patch": [{"op": "replace", "path": "/states/work/branches/research/states/review/on/approved", "value": "done"}]}, "children": [{"base": "research-client-name.template.json"}], "expected": {"valid": false, "layer": "semantic", "path": "/states/work/branches/research/states/review/on/approved", "reason": "unknown destination done in this scope"}},
     {"id": "external-01", "check": "arrival starts an inspection; a ticket is not clearance", "template": {"base": "inspection.template.json"}, "children": [], "expected": {"valid": true}},
@@ -886,6 +597,15 @@
     {"id": "model-24", "check": "reminder at entry rejected", "template": {"base": "client-name.template.json", "patch": [{"op": "replace", "path": "/states/awaiting_validation/deadline/remind_before", "value": "P2D"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/awaiting_validation/deadline", "reason": "reminder must be positive and shorter than after_entry"}},
     {"id": "model-25", "check": "runtime control writes forbidden", "template": {"base": "client-name.template.json", "patch": [{"op": "replace", "path": "/states/gather_name/outputs/legal_name/save_to", "value": "current_state"}]}, "children": [], "expected": {"valid": false, "layer": "schema"}},
     {"id": "model-26", "check": "nested data paths forbidden", "template": {"base": "client-name.template.json", "patch": [{"op": "replace", "path": "/states/gather_name/outputs/legal_name/save_to", "value": "data.case.revision"}]}, "children": [], "expected": {"valid": false, "layer": "schema"}},
-    {"id": "model-27", "check": "parallel branch graph checked locally", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/start_state", "value": "gather_name"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/parallel_review/branches/legal/start_state", "reason": "unknown local state"}}
+    {"id": "model-27", "check": "parallel branch graph checked locally", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/start_state", "value": "gather_name"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/parallel_review/branches/legal/start_state", "reason": "unknown local state"}},
+    {"id": "isolation-parent-read", "check": "undeclared local data", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/states/review/form/fields/0/from", "value": "data.proposed_name"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/parallel_review/branches/legal/states/review/form/fields/0/from", "reason": "undeclared local data"}},
+    {"id": "isolation-sibling-read", "check": "joined bindings are root-only", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/states/review/form/fields/0/from", "value": "joined.parallel_review.finance.note"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/parallel_review/branches/legal/states/review/form/fields/0/from", "reason": "joined bindings are root-only"}},
+    {"id": "isolation-input-write", "check": "immutable input", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/states/review/form/actions/0/save/note", "value": "input.proposal"}]}, "children": [], "expected": {"valid": false, "layer": "schema", "path": "/states/parallel_review/branches/legal/states/review/form/actions/0/save/note", "reason": "immutable input"}},
+    {"id": "isolation-result-write", "check": "immutable result", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/states/review/form/actions/0/save/note", "value": "joined.parallel_review.finance.note"}]}, "children": [], "expected": {"valid": false, "layer": "schema", "path": "/states/parallel_review/branches/legal/states/review/form/actions/0/save/note", "reason": "immutable result"}},
+    {"id": "isolation-missing-export", "check": "undeclared local output source", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/branches/legal/outputs/note/from", "value": "data.missing"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/parallel_review/branches/legal/outputs/note/from", "reason": "undeclared local output source"}},
+    {"id": "isolation-partial-export", "check": "note not guaranteed at every terminal", "template": {"base": "parallel-review.template.json", "patch": [{"op": "remove", "path": "/states/parallel_review/branches/legal/states/review/form/actions/0/require"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/parallel_review/branches/legal/outputs/note/from", "reason": "note not guaranteed at every terminal"}},
+    {"id": "isolation-unknown-result", "check": "unknown output", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/evaluate/routes/0/when/field", "value": "joined.parallel_review.legal.missing"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/evaluate/routes/0/when/field", "reason": "unknown output"}},
+    {"id": "isolation-early-result", "check": "group not joined on every path", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/start_state", "value": "evaluate"}]}, "children": [], "expected": {"valid": false, "layer": "semantic", "path": "/states/evaluate/routes/0/when/field", "reason": "group not joined on every path"}},
+    {"id": "isolation-inline-join", "check": "join needs a single parent destination", "template": {"base": "parallel-review.template.json", "patch": [{"op": "replace", "path": "/states/parallel_review/on/completed", "value": {"next": "evaluate"}}]}, "children": [], "expected": {"valid": false, "layer": "schema", "path": "/states/parallel_review/on/completed", "reason": "join needs a single parent destination"}}
   ]
 }

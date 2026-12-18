@@ -33,6 +33,19 @@
       "operator": "parallel",
       "branches": {
         "legal": {
+          "inputs": {
+            "proposal": {
+              "from": "data.proposed_name"
+            }
+          },
+          "outputs": {
+            "decision": {
+              "from": "terminal"
+            },
+            "note": {
+              "from": "data.note"
+            }
+          },
           "start_state": "review",
           "states": {
             "review": {
@@ -45,66 +58,65 @@
                     "id": "proposed_name",
                     "label": "Proposed legal name",
                     "type": "text",
-                    "from": "data.proposed_name",
-                    "read_only": true
+                    "read_only": true,
+                    "from": "input.proposal"
                   },
                   {
-                    "id": "reason",
-                    "label": "Reason for rework",
+                    "id": "note",
+                    "label": "Review note",
                     "type": "text"
                   }
                 ],
                 "actions": [
                   {
                     "label": "Approve",
-                    "emit": "approved"
+                    "emit": "approved",
+                    "require": [
+                      "note"
+                    ],
+                    "save": {
+                      "note": "data.note"
+                    }
                   },
                   {
                     "label": "Request changes",
                     "emit": "rejected",
                     "require": [
-                      "reason"
+                      "note"
                     ],
                     "save": {
-                      "reason": "data.legal_feedback"
+                      "note": "data.note"
                     }
                   }
                 ]
               },
               "on": {
-                "approved": "succeeded",
-                "rejected": "rework"
+                "approved": "approved",
+                "rejected": "rejected"
               }
             },
-            "rework": {
-              "operator": "agent",
-              "task": "Correct the legal name using Legal's feedback",
-              "skill": "gather_client_name_skill",
-              "skill_version": "1.6.2-1.6.4",
-              "inputs": {
-                "client_ref": {
-                  "from": "input.client_ref"
-                },
-                "reviewer_feedback": {
-                  "from": "data.legal_feedback"
-                }
-              },
-              "outputs": {
-                "legal_name": {
-                  "type": "string",
-                  "save_to": "data.proposed_name"
-                }
-              },
-              "on": {
-                "completed": "review"
-              }
+            "approved": {
+              "terminal": true
             },
-            "succeeded": {
+            "rejected": {
               "terminal": true
             }
           }
         },
         "finance": {
+          "inputs": {
+            "proposal": {
+              "from": "data.proposed_name"
+            }
+          },
+          "outputs": {
+            "decision": {
+              "from": "terminal"
+            },
+            "note": {
+              "from": "data.note"
+            }
+          },
           "start_state": "review",
           "states": {
             "review": {
@@ -117,29 +129,127 @@
                     "id": "proposed_name",
                     "label": "Proposed legal name",
                     "type": "text",
-                    "from": "data.proposed_name",
-                    "read_only": true
+                    "read_only": true,
+                    "from": "input.proposal"
+                  },
+                  {
+                    "id": "note",
+                    "label": "Review note",
+                    "type": "text"
                   }
                 ],
                 "actions": [
                   {
                     "label": "Approve",
-                    "emit": "approved"
+                    "emit": "approved",
+                    "require": [
+                      "note"
+                    ],
+                    "save": {
+                      "note": "data.note"
+                    }
+                  },
+                  {
+                    "label": "Request changes",
+                    "emit": "rejected",
+                    "require": [
+                      "note"
+                    ],
+                    "save": {
+                      "note": "data.note"
+                    }
                   }
                 ]
               },
               "on": {
-                "approved": "succeeded"
+                "approved": "approved",
+                "rejected": "rejected"
               }
             },
-            "succeeded": {
+            "approved": {
+              "terminal": true
+            },
+            "rejected": {
               "terminal": true
             }
           }
         }
       },
       "on": {
-        "completed": "reviews_complete"
+        "completed": "evaluate"
+      }
+    },
+    "evaluate": {
+      "operator": "decision",
+      "routes": [
+        {
+          "when": {
+            "field": "joined.parallel_review.legal.decision",
+            "eq": "rejected"
+          },
+          "next": "revise"
+        },
+        {
+          "when": {
+            "field": "joined.parallel_review.finance.decision",
+            "eq": "rejected"
+          },
+          "next": "revise"
+        },
+        {
+          "otherwise": true,
+          "next": "reviews_complete"
+        }
+      ]
+    },
+    "revise": {
+      "operator": "person",
+      "task": "Revise the proposal and request two fresh reviews",
+      "required_entitlement": "investigator",
+      "form": {
+        "fields": [
+          {
+            "id": "proposal",
+            "label": "Proposed name",
+            "type": "text",
+            "read_only": true,
+            "from": "data.proposed_name"
+          },
+          {
+            "id": "legal",
+            "label": "Legal note",
+            "type": "text",
+            "read_only": true,
+            "from": "joined.parallel_review.legal.note"
+          },
+          {
+            "id": "finance",
+            "label": "Finance note",
+            "type": "text",
+            "read_only": true,
+            "from": "joined.parallel_review.finance.note"
+          },
+          {
+            "id": "replacement",
+            "label": "Revised name",
+            "type": "text"
+          }
+        ],
+        "actions": [
+          {
+            "label": "Request fresh reviews",
+            "emit": "resubmit",
+            "require": [
+              "replacement"
+            ],
+            "save": {
+              "replacement": "data.proposed_name"
+            }
+          }
+        ]
+      },
+      "on": {
+        "resubmit": "parallel_review"
       }
     },
     "reviews_complete": {

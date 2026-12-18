@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Workflow",
-  "$comment": "Semantic validation checks state and field references, unique action emit values, version range ordering, branch-local transitions and all-success joins. Bindings are flat references, never expressions.",
+  "$comment": "Semantic validation checks state and field references, unique action emit values, version range ordering, isolated branch scopes and all-complete joins. Bindings are literal references, never expressions.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -106,7 +106,7 @@
     },
     "binding": {
       "type": "string",
-      "pattern": "^(input|data)\\.[A-Za-z_][A-Za-z0-9_-]*$"
+      "pattern": "^(?:(?:input|data)\\.[A-Za-z_][A-Za-z0-9_-]*|joined(?:\\.[A-Za-z_][A-Za-z0-9_-]*){3})$"
     },
     "dataBinding": {
       "type": "string",
@@ -140,8 +140,10 @@
       ],
       "properties": {
         "from": {
-          "type": "string",
-          "pattern": "^(?:(?:input|data)\\.[A-Za-z_][A-Za-z0-9_-]*|loop\\.[A-Za-z_][A-Za-z0-9_-]*\\.retries_used)$"
+          "oneOf": [
+            { "$ref": "#/$defs/binding" },
+            { "type": "string", "pattern": "^loop\\.[A-Za-z_][A-Za-z0-9_-]*\\.retries_used$" }
+          ]
         },
         "optional": {
           "type": "boolean"
@@ -445,14 +447,32 @@
         }
       }
     },
+    "branchOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "properties": {
+        "from": { "type": "string", "pattern": "^(?:terminal|(?:input|data)\\.[A-Za-z_][A-Za-z0-9_-]*)$" },
+        "optional": { "type": "boolean" }
+      }
+    },
     "branchGraph": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "start_state",
-        "states"
-      ],
+      "required": ["inputs", "outputs", "start_state", "states"],
       "properties": {
+        "inputs": {
+          "description": "Frozen parent projections at group entry. No implicit parent bindings.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/input" }
+        },
+        "outputs": {
+          "description": "Only these local values are exported, under joined.GROUP.BRANCH.KEY.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/branchOutput" }
+        },
         "start_state": {
           "$ref": "#/$defs/identifier"
         },
@@ -511,7 +531,9 @@
           }
         },
         "on": {
-          "$ref": "#/$defs/completedTransition"
+          "type": "object", "additionalProperties": false,
+          "required": ["completed"],
+          "properties": { "completed": { "$ref": "#/$defs/identifier" } }
         }
       }
     },

@@ -93,7 +93,7 @@
     }
   },
   "E4.1": {
-    "scenario": "Run both lane completion orders. Retry one lane while its sibling is complete.",
+    "scenario": "Run both approval orders. Separately retry private work while its sibling is complete.",
     "assertions": {
       "01": "In both orders the first success alone does not join.",
       "02": "Retry changes only that lane's attempt; sibling retains its result, actor and completion.",
@@ -101,7 +101,7 @@
     }
   },
   "E4.2": {
-    "scenario": "Chain a second group reusing local names. Test automatic decision and immediate all-success join, then a variant with a different human action under the reused names.",
+    "scenario": "Chain a second group reusing local names. Test automatic decision and immediate all-complete join, then a variant with a different human action under the reused names.",
     "assertions": {
       "01": "Last confirmation in group one succeeds; repeating it produces no second effect.",
       "02": "Automatic second group finishes without another human action; exactly one join per group.",
@@ -110,12 +110,12 @@
     }
   },
   "E4.3": {
-    "scenario": "Write A through a step. One lane overwrites A with a child result, retries and retires it. Compare active sibling and post-join required reads.",
+    "scenario": "Legal rejects A and Finance approves A with distinct notes in both orders. Restart after the first answer. Revise to B and approve twice.",
     "assertions": {
-      "01": "Active sibling read rejected before publication because the value may disappear.",
-      "02": "Post-join read alone with no replacement also rejected; A cannot reappear.",
-      "03": "Guaranteed later replacement makes the join-only definition valid and returns the replacement.",
-      "04": "Keep the same replacement and restore the active sibling read: publication still refused for that read."
+      "01": "Both see frozen A. Reload preserves the completed contribution and outstanding offer, with unchanged parent data and no early join.",
+      "02": "Both orders collect identical decisions and notes under their own names once. Parent rules select revision, not approval.",
+      "03": "Both receive fresh offers for B. Neither old answer counts; replay cannot change the new round. Two fresh approvals join once and finish, retaining both histories.",
+      "04": "Before publication reject undeclared parent access, sibling reads and writes to inputs or joined results. Accept equivalent local field names in independent branches."
     }
   },
   "E4.4": {
@@ -181,15 +181,15 @@
     }
   },
   "E6.2": {
-    "scenario": "Display A. Sibling writes B before selection and separately between preparation and confirmation. Race reviewers, then revoke access on another open offer.",
+    "scenario": "Display A. A sibling saves B privately under the same local key before selection and separately between preparation and confirmation. Race reviewers, then revoke access on another open offer.",
     "assertions": {
       "01": "Keep action, consequence, authority and attempt valid. For each timing the submission succeeds with A in persisted evidence, never B or a refusal solely for sibling progress.",
       "02": "Delay start and review preparation on each enabled surface. Edits are blocked or invalidate preparation; the stored effect equals the visible confirmation.",
       "03": "Two eligible reviewers race valid offers: one commit and one unchanged refusal.",
       "04": "After revocation an otherwise current offer cannot commit or renew evidence, with no new decision.",
       "05": "Change the reviewed branch attempt and keep the reviewer eligible. The old offer fails for freshness without mutation; the new offer succeeds.",
-      "06": "At both sibling-write timings switch the matched guard only. With identical authorized work, writes, pin and budget, commit once with offered A and record the actual route, not a stale refusal.",
-      "07": "Change the destination or, separately, the downstream release or retry cost under an identical label. Reject old consent without effect; only fresh confirmation of the new consequence succeeds."
+      "06": "Keep the offer identical but vary the sibling decision. The offer authorizes only its own contribution. Both commit; after collection parent rules select the correct different routes and record the tested results.",
+      "07": "Outside the group change the destination or, separately, the release or retry cost under an identical label. Reject old consent without effect; only fresh confirmation of the new consequence succeeds."
     }
   },
   "E6.3": {

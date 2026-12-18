@@ -10,10 +10,7 @@
   "input": {
     "client_ref": "TEST-42"
   },
-  "data": {
-    "proposed_name": "ABL Partners LLC",
-    "source": "official_registry"
-  },
+  "data": {},
   "history": [
     {
       "at": "2026-03-01T09:00:00Z",
@@ -210,16 +207,7 @@
   "loops": {},
   "child_calls": {},
   "current_results": {},
-  "data_provenance": {
-    "proposed_name": {
-      "step": "checks.research.research_name",
-      "visit": "V3"
-    },
-    "source": {
-      "step": "checks.research.research_name",
-      "visit": "V3"
-    }
-  },
+  "data_provenance": {},
   "parallel_visit": "PG1",
   "branches": {
     "research": {
@@ -332,6 +320,23 @@
             "source_type": "official_registry"
           }
         }
+      },
+      "input": {
+        "client_ref": "TEST-42"
+      },
+      "data": {
+        "proposed_name": "ABL Partners LLC",
+        "source": "official_registry"
+      },
+      "data_provenance": {
+        "proposed_name": {
+          "step": "checks.research.research_name",
+          "visit": "V3"
+        },
+        "source": {
+          "step": "checks.research.research_name",
+          "visit": "V3"
+        }
       }
     },
     "finance": {
@@ -340,7 +345,10 @@
       "visit": "Fdone",
       "loops": {},
       "child_calls": {},
-      "current_results": {}
+      "current_results": {},
+      "input": {},
+      "data": {},
+      "data_provenance": {}
     }
   }
 }

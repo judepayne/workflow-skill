@@ -10,9 +10,7 @@
   "input": {
     "client_ref": "TEST-42"
   },
-  "data": {
-    "feedback": "Check the company identifier"
-  },
+  "data": {},
   "history": [
     {
       "at": "2026-03-01T09:00:00Z",
@@ -218,12 +216,7 @@
   "loops": {},
   "child_calls": {},
   "current_results": {},
-  "data_provenance": {
-    "feedback": {
-      "step": "checks.research.review",
-      "visit": "R3"
-    }
-  },
+  "data_provenance": {},
   "parallel_visit": "PG1",
   "branches": {
     "research": {
@@ -337,7 +330,19 @@
           "status": "intended"
         }
       },
-      "current_results": {}
+      "current_results": {},
+      "input": {
+        "client_ref": "TEST-42"
+      },
+      "data": {
+        "feedback": "Check the company identifier"
+      },
+      "data_provenance": {
+        "feedback": {
+          "step": "checks.research.review",
+          "visit": "R3"
+        }
+      }
     },
     "finance": {
       "current_state": "review",
@@ -345,7 +350,10 @@
       "visit": "F1",
       "loops": {},
       "child_calls": {},
-      "current_results": {}
+      "current_results": {},
+      "input": {},
+      "data": {},
+      "data_provenance": {}
     }
   }
 }

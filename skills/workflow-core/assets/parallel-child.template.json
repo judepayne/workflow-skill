@@ -17,6 +17,24 @@
       "operator": "parallel",
       "branches": {
         "research": {
+          "inputs": {
+            "client_ref": {
+              "from": "input.client_ref"
+            },
+            "source_hint": {
+              "optional": true,
+              "from": "input.source_hint"
+            }
+          },
+          "outputs": {
+            "decision": {
+              "from": "terminal"
+            },
+            "proposal": {
+              "optional": true,
+              "from": "data.proposed_name"
+            }
+          },
           "start_state": "research_name",
           "loops": {
             "research": {
@@ -147,6 +165,12 @@
           }
         },
         "finance": {
+          "inputs": {},
+          "outputs": {
+            "decision": {
+              "from": "terminal"
+            }
+          },
           "start_state": "review",
           "states": {
             "review": {

@@ -3,7 +3,7 @@ name: workflow
 description: Use when a user asks what can be automated, wants to create, revise, preview or publish a workflow, or needs to start a case, find pending reviews or monitor progress. Also use for external operations, event-triggered cases, waiting for results, correction agent capabilities, repeated feedback, returning reviews and investigation forms.
 metadata:
   author: Jude Payne
-  version: "1.6.0"
+  version: "1.9.0"
   tags: "workflow, authoring, case-status"
 ---
 

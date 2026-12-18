@@ -8,7 +8,7 @@ Use with the [model](model.md) and [inspection workflow](../assets/inspection.te
 
 Before publication check the actual operation kind, effect, argument names, types, optionality, result fields, event subject semantics and input projections against that contract. Recheck availability, authority and scope at execution. A changed contract needs new validation, never substitution. Local graph checks alone cannot establish these facts.
 
-Use the existing flat input bindings and output declarations. The host validates the source record and projects only approved fields. Each declared output is required, typed and saved once; no extra projected outputs, duplicate targets, missing or coerced values. An empty output map permits a confirmed effect with no returned fields. Apply the whole candidate before evaluating `on.completed`, with existing guard, retry, history, provenance and join rules. Both operators are automatic, including in branches. On re-entry retire that step’s prior writes still owned by its earlier visit, as for child results. Never use a stale ticket to satisfy a new request.
+Use the [current graph’s bindings](model.md#independent-parallel-work) and output declarations. Branch results write only local data. Where effects could conflict on a shared resource, require sequencing rather than relying on case isolation. The host validates the source record and projects only approved fields. Each declared output is required, typed and saved once; no extra projected outputs, duplicate targets, missing or coerced values. An empty output map permits a confirmed effect with no returned fields. Apply the whole candidate before evaluating `on.completed`, with existing guard, retry, history, provenance and join rules. Both operators are automatic, including in branches. On re-entry retire that step’s prior writes still owned by its earlier visit, as for child results. Never use a stale ticket to satisfy a new request.
 
 ## Invoke
 
@@ -18,7 +18,7 @@ For a synchronous operation accept its declared result. For asynchronous submiss
 
 ## Await
 
-`operator: await` binds `match`, `subject`, `window`, `outputs` and `on.completed`. Freeze the required nonblank string subject from a declared `input` or definitely available `data` binding at entry. Do not recompute from mutable case data. Persist an interest bound to this visit, branch and authorized resource scope. Neither a listener nor an agent needs to run per case.
+`operator: await` binds `match`, `subject`, `window`, `outputs` and `on.completed`. Freeze the required nonblank string subject from a definitely available string binding in scope at entry. Do not recompute from mutable case data. Persist an interest bound to this visit, branch and authorized resource scope. Neither a listener nor an agent needs to run per case.
 
 - `from_entry`: accept only facts from the durable entry boundary onward, including arrivals during registration. A previous event about the same object does not count. Use a trusted ordering boundary or equivalent host guarantee, not a sender’s clock.
 - `correlated`: include earlier completion for this unique request identity, even before entry. Require evidence tying the subject to that occurrence, never just a reusable customer or document ID. Refuse ambiguous or reused correlation. If catch-up or authoritative lookup cannot cover the gap, this wait is unsupported.

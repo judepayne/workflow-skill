@@ -33,6 +33,6 @@ The agent will explore the codebase, outline its approach and ask you key questi
 
 ## Testing combinations
 
-Alongside [prescribed checks](skills/workflow-support/references/conformance-inventory.md), the builder designs tests for risky interactions, such as a parallel review changing the value that another person approved. An independent reviewer designs fresh challenges before seeing the builder’s tests. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records what was tested, what was not and why.
+Alongside [prescribed checks](skills/workflow-support/references/conformance-inventory.md), the builder designs tests for risky interactions, such as a restart between independent reviews or an old approval arriving after a proposal changes. An independent reviewer designs fresh challenges before seeing the builder’s tests. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records what was tested, what was not and why.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)
