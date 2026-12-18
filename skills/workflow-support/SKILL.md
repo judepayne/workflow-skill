@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.11.1"
+  version: "1.11.2"
   tags: "workflow, host-integration, developer-setup"
 ---
 

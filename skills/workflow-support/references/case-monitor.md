@@ -34,7 +34,7 @@ Dispatch clearance · PK-809 · v1
 │
 ├── ○ Clear dispatch → Cleared · Not taken
 │
-◉  HERE · Enter a corrected label
+●  Enter a corrected label
 │  Team · Investigation
 │  Waiting for correction
 │
@@ -47,11 +47,11 @@ Dispatch clearance · PK-809 · v1
 
 - **Counts:** a case revision, branch token or run ID is not a review number. Derive any ordinal from recorded visits with an explicit scope (e.g. Legal, this branch and cycle). Distinguish operation visits from metered retries. One direct correction plus one retry allows two corrections; “0 of 1 retries” alone obscures that. Show business counts where proven, otherwise describe the stage and known next route. Omit unsupported totals. Use the same facts in chat, forms and progress views.
 - **Done:** show each completed visit with its recorded result, time and permitted human or agent attribution. A rejection completes a visit, not the case. Distinguish a role from the actual reviewer, and an automatic decision from a human one. If identity is restricted, omit it or say “Reviewer hidden”. Never infer an actor from the current role, initiator or last editor.
-- **Here:** mark every current branch, not just the most recent event. Show the step, wait reason and next permitted action. Distinguish running, blocked, failed, overdue and outcome unknown. Link to the authenticated review only where allowed. Opening the overview must not claim work, issue a review decision, launch jobs or change the case.
+- **Current:** mark every current branch, not just the most recent event. Show the step, wait reason and next permitted action. Distinguish running, blocked, failed, overdue and outcome unknown. Link to the authenticated review only where allowed. Opening the overview must not claim work, issue a review decision, launch jobs or change the case.
 - **To do:** show remaining required steps in normal host text. Label conditional alternatives with “If …”, mark bypassed paths as not taken for that visit, and show loops as return links rather than infinitely expanding the graph. Use recorded selections, not a fresh evaluation of historical guards. Keep previous visits distinct on retries and resets. Show a parallel join as waiting for the unfinished branches. When the case ends, show the outcome with no pending marker or remaining steps.
 - **Child work:** show the parent’s wait or accepted public result. Only offer a separate child view when authorized. Do not disclose hidden steps or notes. Where the host cannot safely supply the full view, label it partial.
 
-Use the host’s subdued, legible text colour for completed visits (for example, a lighter grey). Retain normal foreground colour for future work and an accent plus a text marker for the current position. Maintain accessible contrast in supported themes. Convey status without colour, expose current positions and branch headings to assistive technology, and support keyboard navigation.
+Use [current-step markers](visual-reference.md#current-step-markers), subdued but legible completed visits and normal foreground for future work. Preserve contrast across themes, accessible branch headings and keyboard navigation.
 
 ## Browser acceptance
 

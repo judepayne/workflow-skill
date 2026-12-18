@@ -3,7 +3,7 @@ name: workflow
 description: Use to discover automation, author, revise, preview or publish workflows, start or monitor cases, find reviews and investigate corrections. Includes external operations, event starts and waits.
 metadata:
   author: Jude Payne
-  version: "1.11.1"
+  version: "1.11.2"
   tags: "workflow, authoring, case-status"
 ---
 
