@@ -1,4 +1,4 @@
-# Direct operations, waits and event starts
+# External steps and event starts
 
 Use with the [model](model.md) and [inspection workflow](../assets/inspection.template.json). These declarations are optional. A host that cannot implement one must identify the unsupported path, never ignore it. No application registry, notification channel, connector protocol, broker or listener implementation is part of the format.
 
@@ -12,13 +12,9 @@ Use the existing flat input bindings and output declarations. The host validates
 
 ## Invoke
 
-One operator covers both **native** tools (provided by the host) and **connector** tools (provided through an integration). The host catalogue resolves the exact `(source, operation, contract)` to one approved binding and source kind. These are not tool names to search for at runtime. Use distinct source keys for distinct providers, even for identical operations. Pin the resolved kind and binding identity in host publication evidence; reject ambiguity, disappearance or substitution, never fall back across sources. No new workflow field, reserved prefix or transport is required.
-
-A native call uses the host's approved deterministic interface with no model turn. Chat visibility, agent authorization and human approval do not grant service authority. Enforce scope, resource, operation and current execution grants at the point of use. Where the operation requires approval, the host must independently verify trusted evidence for the exact subject revision and effect, not an input claiming approval. Bind it to the original intent; reconciliation is not fresh consent. Neither validation nor preview dispatches a read or write step.
-
 `operator: invoke` binds `source`, `operation`, `contract`, `effect` (`read` or `write`), `inputs`, `outputs` and `on.completed`. Effect is a claim to check, not a grant. Persist the resolved intent, inputs, authority and stable operation identity for the exact case, step, visit and branch before calling. Only a trusted matching receipt can complete it. No skill pin, model, submitted completion or arbitrary script.
 
-For a synchronous operation accept its declared result. In the [native publication example](../assets/native-publication.template.json) the host reads one immutable notice revision, a skill advises, a person decides and only a verified write receipt establishes publication. A rejected review never dispatches the write. For asynchronous submission accept only its defined acknowledgement, typically a unique ticket. If a final result is needed, follow with an explicit wait. A receipt for submission cannot stand for a favourable decision. Model expected negative business results as typed data and guards. Denial, invalid output, technical failure or uncertainty never selects a business route. Reconcile the original operation; only the integration may safely retry it. A deliberate new business attempt uses a new visit and identity.
+For a synchronous operation accept its declared result. For asynchronous submission accept only its defined acknowledgement, typically a unique ticket. If a final result is needed, follow with an explicit wait. A receipt for submission cannot stand for a favourable decision. Model expected negative business results as typed data and guards. Denial, invalid output, technical failure or uncertainty never selects a business route. Reconcile the original operation; only the integration may safely retry it. A deliberate new business attempt uses a new visit and identity.
 
 ## Await
 

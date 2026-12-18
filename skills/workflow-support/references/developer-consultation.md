@@ -14,7 +14,7 @@ After the short recommendation, offer: “Would you prefer to walk through decis
 
 | Decision | Explain with this contrast |
 | --- | --- |
-| Functional scope and native facilities | Complete reusable installation vs named deferrals; native app, alerts, jobs and each connector path vs replacements. For native tools agree individual read/write bindings, service identities, approval rules and recovery rights separately from chat access. |
+| Functional scope and native facilities | Complete reusable installation vs named deferrals; native app, alerts, jobs and each connector path vs replacements. |
 | Authors and publishers | Preparing a draft does not grant publication or permission to start cases. |
 | Visibility | Following progress vs seeing protected evidence after a handoff; who may search which reference? |
 | Conversation | Ask the mandatory ON/OFF question separately from what may reach a model, be retained or be processed again after revocation. |

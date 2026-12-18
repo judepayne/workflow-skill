@@ -216,7 +216,6 @@
       }
     },
     "invoke": {
-      "description": "Deterministic native or connector operation. The authorized catalogue resolves source, operation and exact contract to one binding; not a model call.",
       "type": "object",
       "additionalProperties": false,
       "required": ["operator", "source", "operation", "contract", "effect", "inputs", "outputs", "on"],

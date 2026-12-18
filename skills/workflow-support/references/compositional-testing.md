@@ -8,7 +8,7 @@ In II inventory supported features and transitions between them. List plausible 
 
 ## Three layers
 
-1. **Prescribed (E).** Run the supplied manifest and core fixtures unchanged. Map IDs to risks; repeating one with different labels is not generated coverage.
+1. **Prescribed (E).** Run the [manifest](../assets/acceptance.json) and [conformance suites](conformance-inventory.md), including the four supplied composition cases, unchanged. Map IDs to risks; repeating one with different labels is not generated coverage.
 2. **Builder-generated (C).** In V design an additional scenario for each selected risk not fully challenged by E. Include at least one genuinely new combination where features can interact. Vary the graph, dependency or interleaving, not just the data. Retain definitions, controls and any reproducible generation inputs in the host test suite. Review A checks whether the tests would detect a wrong result. Run them with the ordinary VI entry point on fresh data.
 3. **Independent (I).** Give Review B the supported capabilities, contract, agreed risks and safety limits first. Before consulting C scenarios or their results, record independent hypotheses, expected outcomes and fresh combinations. Then compare with E and C, replace overlaps and exercise the retained challenges on the final candidate in isolation. Include a materially different challenge for each mandatory risk where possible. If prior exposure, limits or lack of independence prevent this, record the limitation, never relabel a rerun or self-review as fresh proof.
 

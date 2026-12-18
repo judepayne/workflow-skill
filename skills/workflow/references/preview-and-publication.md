@@ -2,7 +2,7 @@
 
 ## Check the exact draft
 
-Use the installed validator, not schema inspection alone. Identify the affected step, property, reason and suggested correction. Preserve invalid drafts for editing without changing the business requirement. A digest belongs to **one** document. Success is not proof of execution, permission or business correctness. Verify the required skills, releases, roles, operations and intended worker mode through authorized discovery. Unresolved requirements keep the workflow in draft.
+Use the installed validator, not schema inspection alone. Explain specific errors without changing the business requirement. A digest belongs to **one** document. Success is not proof of execution, permission or business correctness. Verify the required skills, releases, roles, operations and intended worker mode through authorized discovery. Unresolved requirements keep the workflow in draft.
 
 For cooperating workflows validate each child and check the parent against its exact published contract: required and optional inputs, types, every outcome, returned fields, mappings and destinations. A draft pair is provisional. Publish a missing child only after its own confirmation, retrieve the published contract, then revalidate and re-preview the affected parent before seeking separate approval. A changed child version requires a changed reference, not an implicit upgrade.
 
@@ -17,8 +17,6 @@ Do this before presenting a new or revised candidate as ready, and repeat affect
 
 ## Preview without effects
 
-Use contrasting synthetic business values, not field names as examples. Show what the reviewer sees and the exact result of approval and rejection. If outstanding work can change the outcome, show the dependency and alternatives, not a promise. Keep chat summaries readable on narrow screens; prefer short lines to wide tables.
-
 Use only a documented effect-free operation in the authorized channel. No publication, case or child creation, dispatch, notification or business write. If preview is browser-only, guide the user there. If blocked, check the exact candidate and its dependencies. Validation, presentation and preview may share one failing lookup; repeated errors on one draft do not establish a host outage. Name the affected step and the smallest verified remedy, distinguishing absence from lack of visibility. Offer an illustrative plain-language outline if needed, not unrendered diagram code or publication. Distinguish static sample forms, rendered process views, simulated traces and observed execution.
 
 Show the agreed step → skill choices with release selectors and material limits in the preview or alongside it. Flag unresolved choices and differences from the recommendation; do not ask again about unchanged accepted choices. A selector is not an observed execution pin.
@@ -32,8 +30,6 @@ Use distinct synthetic values. Check the paths that apply:
 - **Parallel:** preserve sibling progress during rework. Join once after all branches succeed. Show only permitted child information.
 
 ## Confirm and verify
-
-After a save, resolve the matching authorized receipt and exact draft revision even after unrelated turns or reload. Use the host’s reference, not a title match, historical card text or a request for the user to transcribe technical identifiers. If uncertain, reconcile the original save before offering publication.
 
 1. **Show the decision.** Identify the permitted channel and who confirms. Summarize the ID, proposed version, changes, inputs, roles, decisions, agent selectors, effects, deadlines, destinations and limitations. Include any child pins, returned values, retry limits, reset and exhaustion rules. Distinguish verified facts from simulation. Provide the reviewed content and exact identity.
 2. **Bind the approval.** Ask whether to publish this exact version or leave it in draft. Use the host’s confirmation bound to caller, action, version, base and exact draft. After any edit or conflict show the diff, repeat checks and obtain fresh confirmation. Never silently rebase or overwrite.

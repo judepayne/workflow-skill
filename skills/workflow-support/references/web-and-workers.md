@@ -2,7 +2,7 @@
 
 Use after developer approval, with the shared operations and confirmed authorization map in [storage-and-operations.md](storage-and-operations.md). Bind each route, job and invocation to its mapped actor, delegation, resource scope and host decision; revisit gaps with the developer and pause only affected operations. Implement only missing host-native routes and jobs; reuse authentication, scheduler, supervision, approved operation interfaces and any required delivery adapters. Do not build a host, permissions system or messaging service. No particular registry, connector protocol or storage technology is required. Register shared facilities idempotently: a new workflow needs no new endpoint or job.
 
-The [core model](../../workflow-core/references/model.md) and [case format](../../workflow-core/references/case-format.md) own state, attempt, evidence and dispatch rules. Keep host operational records outside the portable model.
+The [core model](../../workflow-core/references/model.md) and [case semantics](../../workflow-core/references/instance.md) own state, attempt, evidence and dispatch rules. Keep host operational records outside the portable model.
 
 ## Renderer and submission handler
 
@@ -22,7 +22,7 @@ Separate typed output validation from the approved operation’s business contra
 
 ## Durable dispatch protocol
 
-Use this protocol for agent launch, [native and connector invocations](optional-facilities.md#shared-execution) and required notification delivery; a database claim alone cannot guarantee a single effect.
+Use this protocol for agent launch and, when required by the approved workflow, notification delivery; a database claim alone cannot make an external effect exactly once.
 
 1. Before dispatch, persist an intent with a stable identifier unique to case, root visit or parallel-group visit, branch, attempt and operation. Include scheduled time/type for notifications. Store target, exact skill where relevant, trusted delegation and recovery context. Repeated scans and restarts find the same intent, not a fresh identifier.
 2. Claim with an atomic conditional write and bounded lease; fence stale claim holders from saving receipts or advancing work. Recheck the case is still pending for the same visit and that dispatch remains authorized. Expired leases permit inspection/recovery, not automatic repetition of an uncertain call.

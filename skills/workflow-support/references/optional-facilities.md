@@ -22,15 +22,7 @@ No service? Identify approved alternatives or block only the required alert. Do 
 
 ## Operations and events
 
-Assess each row independently. Report read, write, asynchronous submission, monitoring and automatic start support separately. An agent tool list, a deterministic validator and a connector client do not establish general native invocation support.
-
-### Native tools
-
-Trace how the host defines, registers, resolves, authorizes and runs its own tools outside an agent turn. Identify any caller context tied to interactive sessions. Show the developer eligible operations, recommended exclusions, execution identities, resource boundaries, required human decisions and evidence for recovery. Agree explicit per-operation bindings; default to none. Never inherit the whole chat tool list or impersonate the initiator.
-
-After approval, reuse the host call path through one adapter for [direct operations](../../workflow-core/references/external.md#invoke). A reviewed binding table is sufficient without a registry. Resolve by exact catalogue identity, not dynamic function lookup. Pass trusted service and approval context separately from mapped business arguments. The tool or its host policy must enforce required decisions even if a different workflow omits the review. No model turn, connector wrapper or separate server is required. If the host cannot enforce these conditions, report the gap instead of bypassing it.
-
-### Capability checks
+Assess each row independently. Report read, write, asynchronous submission, monitoring and automatic start support separately, even on one connector.
 
 | Evidence to trace | Required distinction |
 |---|---|
@@ -56,7 +48,6 @@ Apply the matching core external rules through the same domain operations as oth
 Exercise each approved path **from Workflows**, not just the host’s sample consumer. Use the ordinary development composition so the developer can repeat the demonstration after restart. Keep fixture registrations and identities out of normal deployments.
 
 - Enter a human review. Check one native alert per approved destination, authorized opening, duplicate suppression, revocation and a stale link after completion. Reading must not advance the case. Prove reminders separately with controlled time.
-- Exercise native reads and writes separately using the E7.4–5 contrasts. Observe the actual handler, model boundary, effect and case independently; a connector-only pass is not native evidence.
-- Invoke an approved synchronous connector test operation where available. Then submit two synthetic requests and complete them in reverse order, one before wait registration. Restart the consumer and redeliver. Verify the correct cases advance once with exact evidence, no duplicate submission and no model deciding correlation.
+- Invoke an approved synchronous test operation. Then submit two synthetic requests and complete them in reverse order, one before wait registration. Restart the consumer and redeliver. Verify the correct cases advance once with exact evidence, no duplicate submission and no model deciding correlation.
 - Deliver an independent occurrence before and after wait entry. Separately show publication alone creates no case, authorized activation starts one case per eligible occurrence, and disablement stops new starts without breaking existing waits. Test unauthorized and repeated delivery. An operation completion is not proof of independent arrival support.
 - Where supported, connect these paths in one demonstration ending in a human review. Inspect durable case history and host receipts as well as the user surface. Record any unsupported leg separately; do not replace a missing service with bespoke workflow infrastructure.

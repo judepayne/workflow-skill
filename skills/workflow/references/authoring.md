@@ -10,7 +10,7 @@ Use the trusted guide and scoped follow-up operations. A combined response can a
 |---|---|
 | What can I do here? | Installed operation, channel, effects, current permission for the resource, inputs, errors and safe retry/lookup rules |
 | Who can review? | Eligible role identifiers separately from personal grants, identity and case access |
-| Can the host or a connector do this directly? | Source kind, exact authorized operation and contract, read/write effect, typed inputs and results, approval requirements, execution context and limits |
+| Can a service do this directly? | Exact authorized operation, read/write effect, typed receipt vs final result, execution context and limits |
 | What can start or resume a case? | Authorized event source, typed fields, correlation, timing, recovery guarantees and activation controls |
 | Which skills can run? | Approved releases, purpose, typed inputs/outputs, supported behaviour, execution context and authority for this operation |
 | What can I revise? | Authorized publication search and exact versions, then complete authoring source with identity |
@@ -31,7 +31,7 @@ Use a representative case and an exception. Prefer synthetic examples. Reuse ans
 
 - **Start and finish:** what triggers work, identifies the subject and counts as completion? Which inputs are mandatory? Is escalation a notification, terminal result or an assigned investigation?
 - **Human decisions:** what existing entitlement is required? What information, choices and consequences must the person see? Which fields are required and saved for each choice? Ask what rejection means here.
-- **Direct work:** follow [direct calls and waits](external-work.md) before recommending an agent for deterministic work. Separate a human alert from an event that starts or advances a case.
+- **External work:** follow [direct calls and waits](external-work.md) before recommending an agent for deterministic work. Separate a human alert from an event that starts or advances a case.
 - **Agent results:** what business result must the skill produce? Who checks it? Trace every material flag, negative outcome and technical failure. For any rework, comparison or resubmission follow [corrections](corrections.md) before claiming feasibility.
 - **Parallel work:** identify independent branches and each success condition. All start together. Successful siblings remain successful during rework. Join once, only after every branch succeeds. No nested parallel groups.
 - **Time and delivery:** use elapsed days/hours/minutes, not business calendars. Use approved host notifications where available. Check reminder offset, supported audience, destination and optional escalation recipient. If required delivery is unavailable, flag it rather than promising a channel. Overdue work stays actionable. Expiry never approves, transfers or advances a step.
@@ -50,7 +50,7 @@ Treat recommendations as provisional until accepted. Respect choices already mad
 
 ## Verify dependencies without effects
 
-Check the **specific operation**, not just the tool name or connector. Lookup does not imply creation. Verify caller and worker permissions separately, typed results, approved destinations, deduplication and receipt lookup. Do not test with a live write. Never embed scripts, integration credentials, execution identities or direct external calls in a workflow.
+Check the **specific operation**, not just the connector. Lookup does not imply creation. Verify caller and worker permissions separately, typed results, approved destinations, deduplication and receipt lookup. Do not test with a live write. Never embed scripts, integration credentials, execution identities or direct external calls in a workflow.
 
 Selectors are exact (`1.6.2`), minimum (`1.6.2+`) or inclusive (`1.6.2-1.6.4`). At first visit to each agent step the case pins the numerically latest matching approved release. It reuses that pin, including after restart. An unavailable or withdrawn pin blocks dispatch; do not substitute a newer release, script or model call.
 

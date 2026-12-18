@@ -135,7 +135,7 @@
     "outcomeReference": {
       "type": "string",
       "minLength": 1,
-      "description": "Reference to the durable operation record whose outcome requires reconciliation, including native and connector writes. This is not a confirmed failure or permission to retry."
+      "description": "Reference to the durable operation record whose external outcome requires reconciliation. This is not a confirmed failure or permission to retry."
     },
     "branch": {
       "type": "object",
