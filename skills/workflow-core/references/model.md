@@ -8,6 +8,12 @@ The schemas describe logical JSON documents, not a database driver’s envelopes
 
 `(id, version)` identifies a published business process. A case pins this pair at creation; a newer publication does not replace it. `revision` counts case transitions, starting at 1. Neither a branch attempt nor a skill release is the business version. The input map is immutable. Preview and validation have no effects, and publication does not start a case.
 
+## Simulation
+
+Run the same transitions on a detached candidate with synthetic start inputs, clock, release facts and an ordered sequence of human choices, worker results, child outcomes or arrivals. Consume each only at its matching step and visit. Derive offers, mappings, routes, counters, returns and intended effects from the definition, never from expectations. No real records, grants, confirmations, dispatch, subscriptions or deliveries. Stop on missing facts, mismatched stimuli or a simulation limit; report the incomplete trace. Unconsumed inputs cannot silently pass.
+
+**Example.** In the [review parent](../assets/review-client-name.template.json), start with `client_ref: TEST-42`. Supply `name_found` with `legal_name: Cedar Ltd` and `source_type: official_registry`, then approve. Expect one research visit, zero retries, a review showing Cedar Ltd and `approved` returning `legal_name: Cedar Ltd`. Change only the return binding to `data.source`. Both definitions are valid; the second returns `official_registry`, not the approved name. The business expectation belongs outside the workflow and case.
+
 ## Terminology
 
 - **Workflow**: the reusable process. A **case** is one run of a particular workflow version. A **step** is a unit of work within that process.

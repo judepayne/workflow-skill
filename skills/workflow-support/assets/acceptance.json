@@ -75,6 +75,15 @@
       "03": "Terminal outcome unresolved, with no approved value."
     }
   },
+  "E2.4": {
+    "scenario": "Before drafting, specify a two-correction limit for business-01/02 and return of the approved name for business-06/07. Verify through installed preview. Save and reopen the passing callable draft, then change its return mapping to return U.",
+    "assertions": {
+      "01": "Both budget variants validate. Under repeated rejection the verifier counts two versus three correction visits; only two meets the limit.",
+      "02": "Both return variants validate. After unsupported U, investigation shows B and final approval shows C. The verifier distinguishes actual returns C and U against the same expected C and identifies the mismatch.",
+      "03": "Reopening preserves expectations and scenarios. The stale pass cannot authorize publication after the edit. Rechecking reports a mismatch and publication stays blocked. Repairing the mapping and rerunning passes without changing expectations.",
+      "04": "Withhold a required synthetic result: verification is incomplete, never green. Independent records show zero actual cases, launches, registrations, alerts and business writes across all simulations."
+    }
+  },
   "E3.1": {
     "scenario": "Expose an example without a publication. Preview, save and reopen a draft referencing it. Compare a valid control.",
     "assertions": {
@@ -90,6 +99,15 @@
       "02": "Each child receives the mapped inputs and is linked to the correct parent visit and version.",
       "03": "For every outcome, actual child values map to the specified parent values and recorded route.",
       "04": "For each visit the displayed taken destination and each untaken alternative match those records."
+    }
+  },
+  "E3.3": {
+    "scenario": "Use one scoped discovery interface with a verified operation, an interactive-only skill and a missing dependency. Vary caller visibility, source completeness and availability. Also submit the draft without prior client discovery.",
+    "assertions": {
+      "01": "Focused discovery reports the verified operation and its limits despite the missing dependency. Only a complete authorized lookup establishes absence within scope.",
+      "02": "The skill works interactively but lacks unattended support. Validation and preview independently flag that step even when client discovery was skipped; an eligible release works as a control.",
+      "03": "A partial source preserves independent matches and signals incompleteness. A restricted caller sees no hidden identifier, count or revealing diagnostic; neither result implies global absence.",
+      "04": "Disable a required operation after successful preview. Publication rechecks, refuses for that dependency and creates no version. Restore it, reverify and confirm separately; publication succeeds without invoking the operation."
     }
   },
   "E4.1": {

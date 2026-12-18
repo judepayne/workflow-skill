@@ -3,7 +3,7 @@ name: workflow-core
 description: Use when reading, writing or checking workflow definitions, case records and transitions, including child calls, trusted review snapshots, external calls, event starts and waits, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.10.0"
+  version: "1.11.0"
   tags: "workflow, model, validation"
 ---
 
@@ -15,7 +15,7 @@ This is a language contract, not a runtime or grant. JSON is inert. The same rul
 
 ## Choose the rules for the question
 
-- **Definition:** use the [workflow schema](assets/template.schema.json), [model rules](references/model.md) and [semantic constraints](references/semantic-validation.md). A structurally valid document can still read a missing value, exceed the requested business budget or return the wrong result. Check each route against the intended outcome. Request missing exact child contracts rather than changing pins.
+- **Definition:** use the [workflow schema](assets/template.schema.json), [model rules](references/model.md) and [semantic constraints](references/semantic-validation.md). Check [simulated outcomes](references/model.md#simulation) separately from document validity. Request missing exact child contracts rather than changing pins.
 - **Case or transition:** use the [case schema](assets/instance.schema.json) and [case semantics](references/instance.md) with the pinned workflow and trusted evidence. Keep workflow versions, skill releases, case revisions and visit identities distinct. A rejected operation leaves the case and effects unchanged.
 - **Data and decisions:** apply [candidate mappings](references/mappings.md) and [trusted review snapshots](references/model.md#trusted-review-snapshots) before routing. For connector calls, waits and event starts consult [external work](references/external.md). Document validity does not establish availability or authority.
 

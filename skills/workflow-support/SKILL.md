@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.10.0"
+  version: "1.11.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -15,7 +15,7 @@ Keep one plan. At each gate report **Proved / Still missing / Next**. Resume aft
 
 ## I. Discover — read only
 
-Confirm the checkout, project instructions and whether this is the target or a stand-in. Locate [workflow-core](../workflow-core/SKILL.md) 1.10.0; request it if missing. Follow the [host assessment](references/host-assessment.md), including [optional facilities](references/optional-facilities.md), [channel policy](references/channels.md) and skill authoring. Compare the [screens](references/screens.md) and [illustrations](references/visual-reference.md) with a maintained host form.
+Confirm the checkout, project instructions and whether this is the target or a stand-in. Locate [workflow-core](../workflow-core/SKILL.md) 1.11.0; request it if missing. Follow the [host assessment](references/host-assessment.md), including [optional facilities](references/optional-facilities.md), [channel policy](references/channels.md) and skill authoring. Compare the [screens](references/screens.md) and [illustrations](references/visual-reference.md) with a maintained host form.
 
 Separately inventory development tools for [regression checks](references/host-regression.md) and [independent test writing and review](references/independent-review.md). No edits, tests or delegation yet. Cite paths, symbols or supplied contracts. Distinguish verified reuse, proposed additions, blockers and unknowns.
 
@@ -37,7 +37,7 @@ Record the approved [unchanged-host baseline](references/host-regression.md) bef
 
 Give the approved [test writer](references/independent-review.md) the unchanged host and agreed contracts. The writer records expected outcomes before seeing the candidate, then implements E and C. Product development may proceed in parallel under isolation.
 
-1. Build [one deterministic engine](references/storage-and-operations.md#one-engine-many-consumers) with [native validation](references/validation-procedure.md). Prove it offline, then connect the host service. Demonstrate one review early. No runtime dependency on developer skills or fixtures.
+1. Build [one deterministic engine](references/storage-and-operations.md#one-engine-many-consumers) with [native validation](references/validation-procedure.md). Prove it offline. Connect [scoped discovery](references/storage-and-operations.md#capability-discovery) and [business verification](references/storage-and-operations.md#business-verification) to the same service. Demonstrate one review early. No runtime dependency on developer skills or fixtures.
 2. Use one [channel policy](references/channels.md), [review renderer](references/review-renderer.md) and [case monitor](references/case-monitor.md) across the workspace and trusted chat cards. Verify effective mode before business tests.
 3. Connect [workers](references/web-and-workers.md), alerts and [external execution](references/optional-facilities.md#shared-execution) through the agreed host interfaces.
 4. Publish a safe host-owned `docs/workflow-interface.md` or advertised equivalent from the [template](assets/workflow-interface.template.md), even for partial support. Verify claims. Tailor only the installed `workflow` copy with verified terminology, navigation and guide discovery. Document the delta; no embedded grants, secrets or example answers.

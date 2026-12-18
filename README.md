@@ -18,7 +18,7 @@ A workflow is modelled as a state machine (stored as JSON). Steps in the flow ca
 
 ## Getting Started
 
-The three directories under [`skills/`](skills/) contain Markdown instructions, JSON schemas and examples, test data and static PNG illustrations. No executable scripts, package dependencies or runtime are bundled. The coding agent builds one [workflow engine](skills/workflow-support/references/storage-and-operations.md#one-engine-many-consumers) using your platform’s approved tools. Preview and execution apply the same rules.
+The three directories under [`skills/`](skills/) contain Markdown instructions, JSON schemas and examples, test data and static PNG illustrations. No executable scripts, package dependencies or runtime are bundled. The coding agent builds one [workflow engine](skills/workflow-support/references/storage-and-operations.md#one-engine-many-consumers) using your platform’s approved tools. Preview and execution apply the same rules. Authors can check [available capabilities](skills/workflow-support/references/storage-and-operations.md#capability-discovery) and [test a draft against their business expectations](skills/workflow-support/references/storage-and-operations.md#business-verification) without running a real case.
 
 Open your coding agent in the repo of your agentic platform. Tell the agent, using the workflow-support, workflow-core and workflow skills, please add workflows to my app!
 

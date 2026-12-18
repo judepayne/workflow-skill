@@ -1,6 +1,6 @@
 # Check agent results and rework
 
-Use for **new and revised** workflows, simulated or real. Before offering publication, trace an ordinary case, an exception and each return visit. Do this quietly; show the author only the consequential choice or gap.
+Use these examples to set [expectations](authoring.md#business-expectations) and check the [simulated trace](preview-and-publication.md#business-walkthrough) for new or revised workflows. Show only consequential choices or gaps.
 
 ## What counts as success?
 
@@ -30,4 +30,4 @@ For **two corrections total**, prefer routing every rejection that can request c
 
 Only a committed retry route spends budget. Example: after a free initial review, a retry into correction spends 1 of 2 **before** its result; unsupported exits at 1, not 0. A second retry spends 2. If the agreed route permits a fresh review, a third rejection hits exhaustion without another correction. Restarting the worker adds nothing. Distinguish counts inferred from the graph from recorded counter evidence.
 
-Validate the exact candidate. Preview first and returning forms, required reasons, invalid outputs, supported changed and unchanged proposals, unsupported feedback on either attempt, exhaustion and stale review handling. For a synthetic “Append LLC once” contract, include an already-suffixed name; never double the suffix. If the flag on no change is unspecified, show conditional branches rather than claiming a simulator result. Distinguish schema, semantic validator, effect-free preview and observed execution.
+Test changed, unchanged, invalid and unsupported results on each applicable visit. For “Append LLC once”, include an already-suffixed name; never double the suffix. If the no-change flag is unspecified, simulate both possibilities without claiming which the worker produces.

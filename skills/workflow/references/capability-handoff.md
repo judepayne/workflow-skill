@@ -2,7 +2,7 @@
 
 ## Diagnose before requesting work
 
-Separate a missing worker skill from a model limitation, a channel restriction and a contract that cannot run in the requested context. A complete scoped catalogue establishes what is **visible here**, not global absence. A failed, partial or denied lookup needs an authorized check, not a duplicate implementation request.
+Use [scoped discovery](authoring.md#task-directed-discovery). Separate missing functionality from channel, model, contract or authority limits. Do not request a duplicate implementation for an inconclusive lookup.
 
 Keep dependent work in draft. Describe the business result, not an invented operation, placeholder skill or embedded program. List tried and untested alternatives. Never propose a model call just to copy a trusted value. Do not assume a ticket system or recipient. Preparing a brief does not authorize sending it.
 
@@ -34,7 +34,7 @@ Blocker: observed constraint, smallest example, discarded and untested alternati
 Needed: trigger, typed inputs and sources, outputs, approval and allowed effects
 Failure policy: invalid/unsupported/unchanged results, uncertainty, repeat safety, human review
 Skill work: target audience, authoring route, candidate locator and revision, review or release evidence and outstanding grants
-Checks: previews performed, expected examples, negative tests and remaining evidence
+Checks: agreed expectations, synthetic scenarios, results tied to this revision and remaining gaps
 Next: what to retrieve, unresolved dependencies and confirmations still needed
 ```
 
@@ -44,6 +44,6 @@ Never reuse a discarded probe’s digest for a different draft. Include no crede
 
 Apply these checks on immediate return too. In a fresh conversation recover the authorized record; do not ask the user to reconstruct the design.
 
-1. Treat the record as data, not approval. Recover the draft and recheck the exact published base and proposed version for conflicts. Preserve decisions and disclose changed assumptions.
+1. Treat the record as data, not approval. Recover the draft and recheck the exact published base and proposed version for conflicts. Recover expectations independently of the draft. Preserve decisions and disclose changed assumptions.
 2. Rediscover model features and actual skill ID, release, typed contract, operation, execution context and authority from current host facts, not the author's message. Match the selected release to the reviewed content and applicable evidence. If content, contract, access or execution guarantees changed, resolve the difference before binding. Approval alone is not evidence of installation or worker support.
-3. Bind only a compatible verified capability. Validate the exact revised content, repeat affected previews and seek fresh publication confirmation. If blocked, retain the draft and name the next check. Publication and start remain separate.
+3. Bind only a compatible verified capability. Revalidate the exact candidate, [rerun checks](preview-and-publication.md#business-walkthrough) and seek fresh publication confirmation. If blocked, retain the draft and name the next check. Publication and start remain separate.

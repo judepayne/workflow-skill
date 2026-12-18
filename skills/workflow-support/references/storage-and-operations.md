@@ -12,6 +12,22 @@ Implement [workflow semantics](../../workflow-core/references/model.md) once, in
 
 Prove the engine in isolation. With fixed facts, compare preview, confirmation and committed business values, route, budget and intents. Check zero preview effects and independently verify actual delivery. Agreement between consumers does not prove the business result.
 
+## Capability discovery
+
+Give chat, pages and dependency checks one read-only, structured view over existing catalogues, permissions and operation contracts. No duplicate registry or entitlement system. Support focused queries by category, purpose or exact identifier, with details and pagination on demand. Derive identity and scope server-side. Never probe by invocation.
+
+Return environment, revision or as-of time, scope and completeness per source. For each visible match distinguish installation, enablement, typed contract and limits, channel, execution mode, exact release support and current resource authority. Separate review eligibility from personal grants and interactive from unattended use. Give safe reasons and next checks. Preserve independent results on partial failure. Incomplete, denied, stale or failed discovery cannot establish absence. Never leak hidden entries through counts, errors or suggestions.
+
+During validation and preview, resolve **every declared dependency** through this view even if the assistant skipped discovery. Report per step: verified fit, incompatible, unavailable, restricted or unverified. Do not infer technical suitability from a name. Check child versions, skill selectors, destinations, triggers and operations in their intended contexts. Refresh at publication and reauthorize at use; a discovery result neither pins a release nor grants access.
+
+## Business verification
+
+Keep requirements, scenarios and reports with the private draft or authorized handoff, not the executable definition. Preserve expectations across revisions. Bind reports to exact candidate content and revision, expectation and scenario versions, and relevant dependency facts. Changes make old proof historical. Recheck on resume and before publication; protect evidence like the draft.
+
+Use the host’s preview interface, not a new programming language. A scenario has a business label, synthetic stimuli and separate expected observations. Bind observations to unambiguous steps, branches and visits; flag broken references after edits. Run [core simulation](../../workflow-core/references/model.md#simulation) without giving expectations to the engine. Compare the trace deterministically. Support only outcome, exact returned fields or absence, values presented at a named visit, visit counts or limits and intended effects with their arguments and counts. Distinguish omitted, empty and false. No expressions or scripts. A promised return cannot be inferred from stored data.
+
+Return expected versus observed with the relevant visit and **pass, mismatch or unverified** per check. An observed third correction breaches a limit of two even if its result is missing. Never count empty, partial, stale or blocked evidence as a pass. Keep definition errors, dependency blockers and business mismatches separate. Allow draft repair; withhold publication of the affected draft until required checks pass and dependencies are verified for the intended mode. Recompute or verify host-held evidence; never trust imported pass flags or silently drop checks on transfer. Only the author can change a requirement. Passing examples prove neither all paths nor provider behavior.
+
 ## Store
 
 Use [core case semantics](../../workflow-core/references/instance.md) and [native validation](validation-procedure.md). Keep host receipts, delegation, protected offers and recovery metadata separate. Use repeatable migrations, unique case and operation IDs, and immutable unique `(id, version)` publications. Preserve referenced releases and test existing case resumption. Check query plans for authorized lists, outstanding work, expiring claims and scheduled visits including branches.
@@ -22,10 +38,10 @@ Use the host’s registry or approved equivalent. Document real inputs, outputs,
 
 | Operation | Server obligation |
 |---|---|
-| Discover | Search visible publications by ID and supported descriptions. Disambiguate names and versions. Document ordering, pagination and incomplete results. Filter counts and errors too. |
+| Find workflows | Search visible publications by ID and supported descriptions. Disambiguate names and versions. Document ordering, pagination and incomplete results. Filter counts and errors too. |
 | Read source | Return the exact authorized publication with content identity. A child contract, example or case cannot substitute. Distinguish missing access, unavailable read and technical failure without disclosing hidden resources. |
-| Draft and validate | Keep revisions private. Recover or transfer the exact draft through an approved surface. Report changed bases, precise errors, unavailable capabilities and denied dependency discovery separately. |
-| Preview | Draw readable blocked drafts with safe remedies. Simulate only known paths using authorized samples; no case, dispatch or alert. |
+| Draft and validate | Recover or transfer the exact private revision and its checks. Report changed bases and precise errors. |
+| Preview and verify | Draw readable blocked drafts with safe remedies. Show scoped dependency and scenario results without effects. |
 | Publish | Require [confirmation](channels.md) of exact base, content and version. Revalidate dependencies, entitlements, selectors, deployed operation contracts and resource scope. Reject duplicate versions and silent rebases. Return immutable readback; do not start. |
 | Start | Check selected publication, typed inputs, resources and pins. Create one revision-1 case with entry schedules and work intents per confirmed request. |
 | Activate, invoke, consume | Use [shared execution](optional-facilities.md#shared-execution). Discovery and publication grant neither activation nor runtime permission. |
