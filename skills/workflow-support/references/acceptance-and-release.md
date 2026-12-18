@@ -4,11 +4,11 @@ Use isolated identities, controlled clocks, synthetic records and approved test 
 
 ## Review and repair pass
 
-Retain one repeatable host command. Copy the [E1–E8 manifest](../assets/acceptance.json) unchanged. Run the [native suites](conformance-inventory.md), each prescribed assertion and [builder-generated scenarios](compositional-testing.md) on fresh data. Use normal startup, authenticated routes, distinct users, real persistence and browser interaction. Substitute only approved external boundaries and label them. Never seed the state under test or implement product behavior in a test adapter.
+Retain one repeatable host command. Copy the [E1–E8 manifest](../assets/acceptance.json) unchanged. Run the [native suites](conformance-inventory.md), each prescribed assertion and [writer-designed interactions](compositional-testing.md) on fresh data. Use normal startup, authenticated routes, distinct users, real persistence and browser interaction. Substitute only approved external boundaries and label them. Never seed the state under test or implement product behavior in a test adapter.
 
 - For **each assertion and variant** (order, channel, identity, adapter) capture full ID such as `E1.3.06`, build, run, test locator, expected value, independently observed actual, verdict and evidence. Several assertions may share a journey, not a result. Observe returns, stored evidence and receiver effects directly. A declaration, screenshot, success marker or unrelated refusal proves none of these. Compare the entire case on refusal. Use authorized readers without extending production access.
 - Fail on missing, skipped, stale, duplicate, failed or unevidenced required results. Demonstrate rejection with disposable negative controls. Distinguish pass, fail, partial, blocked, not run and pre-agreed exclusion with reason. Verify safe refusal for blocked features. No empty scenario passes; no passing variant masks another.
-- Preserve failures, reproduce, add regressions and repair. Rerun reproductions and the full command on the final build. Keep [host regression](host-regression.md) and [independent reviews](independent-review.md) separate. No full sign-off with incomplete required evidence, missing independent checks or unresolved correctness or authorization defects.
+- Preserve failures, reproduce, add regressions and repair. Rerun reproductions and the full command on the final build. Keep [host regression](host-regression.md) and [final review verdicts](independent-review.md) separate. No full sign-off with incomplete required evidence, missing independent checks or unresolved correctness or authorization defects.
 
 ## Installed journeys
 
@@ -30,7 +30,7 @@ Where authorized, exercise the installed producer and corrector with supported, 
 
 ## Developer walkthrough with the production skill
 
-In VI use the actual installed client and an approved participant or isolated harness. In VII offer a guided version. If absent record unavailable; continue native tests. Record environment, releases, calls, coaching and results. Installation approval is not authority for any business effect.
+In VI use the actual installed client and an approved participant or isolated harness. In VII offer a guided version. If absent record unavailable; continue native tests. Record environment, releases, calls, coaching and results. Compare what the user sees with engine decisions and independently observed business outcomes. Installation approval is not authority for any business effect.
 
 1. Start cold with a capability question without naming workflows. Verify approved guide and operation discovery, not guessed roles or transformations. Check required citations and routing. If the skill never loads, inspect host discovery.
 2. Draft a different workflow from a representative case and exception. Score the first uncoached answer, saved candidate and preview separately. Check discovered rights, limitations, actual retry counts and returns. Never publish an incorrect candidate to test it.

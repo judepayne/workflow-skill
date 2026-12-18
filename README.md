@@ -18,7 +18,7 @@ A workflow is modelled as a state machine (stored as JSON). Steps in the flow ca
 
 ## Getting Started
 
-The three directories under [`skills/`](skills/) contain Markdown instructions, JSON schemas and examples, test data and static PNG illustrations. No executable scripts, package dependencies or runtime are bundled. The coding agent builds the validators, tests and workflow engine using your platform’s approved tools.
+The three directories under [`skills/`](skills/) contain Markdown instructions, JSON schemas and examples, test data and static PNG illustrations. No executable scripts, package dependencies or runtime are bundled. The coding agent builds one [workflow engine](skills/workflow-support/references/storage-and-operations.md#one-engine-many-consumers) using your platform’s approved tools. Preview and execution apply the same rules.
 
 Open your coding agent in the repo of your agentic platform. Tell the agent, using the workflow-support, workflow-core and workflow skills, please add workflows to my app!
 
@@ -29,10 +29,10 @@ The agent will explore the codebase, outline its approach and ask you key questi
 - **Host prerequisites:** Authentication, authorization, skill discovery, tool calling, web forms, durable storage.
 - **For automation:** Background jobs, service identities, versioned skills.
 - **Reused when available:** App registration, human notifications, connector operations, event delivery, skill authoring.
-- **For your coding harness:** The ability to fire off subagents (to independently review code added by the main implementing agent).
+- **For full verification:** Separate acceptance-test writing and final review, using approved fresh sessions or qualified people.
 
 ## Testing combinations
 
-Alongside [prescribed checks](skills/workflow-support/references/conformance-inventory.md), the builder designs tests for risky interactions, such as a restart between independent reviews or an old approval arriving after a proposal changes. An independent reviewer designs fresh challenges before seeing the builder’s tests. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records what was tested, what was not and why.
+The implementer writes unit, [conformance](skills/workflow-support/references/conformance-inventory.md) and regression tests. A [separate test writer](skills/workflow-support/references/independent-review.md) defines expected business results before seeing the implementation, then builds acceptance tests. A fresh reviewer challenges both. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records tested combinations and gaps.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)

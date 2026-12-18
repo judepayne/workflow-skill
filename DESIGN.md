@@ -216,7 +216,9 @@ If a required operation is missing, retain the draft and offer to prepare a requ
 
 ## 6. Host integration
 
-The host supplies storage, identity, permission checks and execution facilities for the work it supports. Shared code interprets workflows and records the results. A second workflow should use the same operations, pages and workers as the first.
+Use [one deterministic engine](skills/workflow-support/references/storage-and-operations.md#one-engine-many-consumers) for workflow rules. Given the same definition, case, proposed event and facts, preview and execution compute the same decision, candidate case and intended effects. The engine neither reads host systems nor performs effects.
+
+The host verifies identity, supplies facts, checks permission, commits and dispatches. Pages and chat present authorized results, not separate interpretations of routes or counters. Historical views use recorded evidence. A second workflow reuses the same engine, operations, pages and workers.
 
 Prefer existing facilities where available. Verify each independently; absence limits only the features that depend on it.
 
@@ -270,7 +272,7 @@ Publishing never enables an automatic start. Separately authorize the exact vers
 
 The host saves the decision, evidence, state and revision together, and only if the expected visit is still current. An external action, such as creating a client record or sending a reminder, can succeed even if the host stops before saving its receipt. Before making the call, the workflow therefore records the intended action under a stable identifier for that visit. It restricts which skills, operations and resources a workflow may use and checks authorization again at execution.
 
-The integration responsible for the external service also handles retries. After a timeout it may look up the original request, or repeat it if the service guarantees that the same identifier cannot create a second effect. If neither is possible, the workflow records the outcome as unknown and pauses the affected work for authorized investigation. Neither chat nor a background job may initiate another attempt merely because the receipt is missing. Independent branches can continue, but cannot join until all have confirmed success.
+The integration responsible for the external service also handles retries. After a timeout it may look up the original request, or repeat it if the service guarantees that the same identifier cannot create a second effect. If neither is possible, the workflow records the outcome as unknown and pauses the affected work for authorized investigation. Neither chat nor a background job may initiate another attempt merely because the receipt is missing. Independent branches can continue. The join needs every contribution; rejection counts, uncertainty does not.
 
 ### Published interface
 
@@ -280,7 +282,9 @@ The guide identifies where to obtain current facts. When the answer requires a s
 
 ## 7. Implementation and acceptance
 
-During setup distinguish host features from development tools. Agree proof and execution boundaries before editing. The [scenario manifest](skills/workflow-support/assets/acceptance.json) prescribes individually addressed assertions, not executable host tests. Add [compositional tests](skills/workflow-support/references/compositional-testing.md) chosen for interaction risk. Track prescribed controls, builder-generated scenarios and fresh independent challenges separately, including untested combinations and reasons. Verify intermediate evidence as well as final outcomes. Compare [host regressions](skills/workflow-support/references/host-regression.md) before and after integration. Require separate [test-quality and implementation reviews](skills/workflow-support/references/independent-review.md) for full sign-off. The [core rules](skills/workflow-core/references/model.md) define the model; the [test cases](skills/workflow-support/assets/conformance-cases.json) and [host acceptance guide](skills/workflow-support/references/acceptance-and-release.md) describe how to test an implementation. Exercise rejection, correction, stale submissions, concurrent approvals and denied access. Interrupt an external operation after acceptance but before its receipt is stored, and verify that recovery does not repeat the effect. Use a second workflow to check that the host code is shared.
+Agree scope, authority and test limits before editing. The implementer builds the engine and integration, tests [conformance](skills/workflow-support/assets/conformance-cases.json) and compares [host regressions](skills/workflow-support/references/host-regression.md) before and after.
+
+A [separate test writer](skills/workflow-support/references/independent-review.md) derives expected outcomes from business requirements, the [manifest](skills/workflow-support/assets/acceptance.json) and [interaction risks](skills/workflow-support/references/compositional-testing.md) before seeing the implementation. They then write [installed acceptance tests](skills/workflow-support/references/acceptance-and-release.md). A fresh reviewer independently designs challenges before inspecting either author’s work and reports separately on proof quality and product behavior. Both roles are required for full sign-off.
 
 For workflows that call another workflow, acceptance tests should also cover these cases:
 

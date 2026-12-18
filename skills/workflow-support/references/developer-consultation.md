@@ -2,14 +2,14 @@
 
 ## Discover two environments
 
-Inspect the **host** using [host assessment](host-assessment.md). Separately inspect **development** capabilities: repository instructions, test and CI entry points, available review tools and documented isolation controls. A runtime business agent is not a development reviewer. Do not start another session, inspect other conversations, install tools or incur charges during discovery. A binary on the path proves neither permission nor isolation.
+Inspect the **host** using [host assessment](host-assessment.md). Separately inspect **development** capabilities: repository instructions, test and CI entry points, test-writing and review tools and documented isolation controls. A runtime business agent is not a development reviewer. Do not start another session, inspect other conversations, install tools or incur charges during discovery. A binary on the path proves neither permission nor isolation.
 
 ## Ask early, then adapt
 
 After the short recommendation, offer: “Would you prefer to walk through decisions individually, or review my recommended configuration and change individual items?” Allow a preference supplied up front. In guided mode pause after each choice, carrying its implications into the next. In recommended mode show one proposed configuration with individual exceptions, then resolve only exceptions and outstanding explicit permissions. Do not require an extra turn just to choose a format. In either mode:
 
 - Explain established host conventions without asking the developer to rediscover them. Group reversible implementation recommendations for exceptions. For consequential choices give a plain-language example, options, effect and recommendation. Ask one unresolved decision at a time. Record explicit answers; a generic yes to the project is not consent for separate effects.
-- Raise [independent verification](independent-review.md) early. First compare available human, coordinator and fresh-agent options with limited handover if declined. Identify the proposed mechanism, model and reasoning level, what each may see or run, isolation, retention, costs, limits and fallback. Then ask for authorization, e.g. “May I use two separate fresh sessions, one to review the tests and one to challenge the completed build?” Ask separately about metered application tests. Neither approval implies the other.
+- Propose [independent roles](independent-review.md) early: “May a separate agent write the acceptance tests and a fresh reviewer challenge both tests and product?” Before authorization explain available mechanisms, models, reasoning, access, isolation, retention, cost limits and limited handover if declined. Ask separately about metered application tests.
 - Use the following decision prompts only where inspection or an existing explicit decision leaves a choice. Never bundle unresolved authority into a single approval.
 
 | Decision | Explain with this contrast |

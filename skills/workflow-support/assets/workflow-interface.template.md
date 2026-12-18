@@ -40,7 +40,7 @@ Use synthetic examples without personal data or business secrets. Identify which
 - Trusted confirmation: <actual controls and stages, exact binding, expiry, conflicts, deduplication, receipt/readback>. Distinguish displayed digest prefixes from full identity. Explain version selection and first-visit release pinning.
 - Draft storage, resume and export: <approved access-checked locator or portable text fallback>. Show how to resume without previous conversation access.
 - Evidence: <monitor vs offer vs restricted history; model-visible vs human-only fields; redactions, attribution and source of recorded release/authority>. State whether a result is unknown, restricted or absent. Do not include privileged procedures.
-- Presentation: <real page names, navigation and controls; preview forms, diagram, sample scenarios and limitations>. Document only observed interactions, not inferred prompts.
+- Presentation: <actual navigation, forms and maps; where to obtain authorized current actions, proposed consequences, remaining counts and recorded decisions; simulation limits>.
 - Model: <trusted action snapshot support, validation and execution separately; approved examples and semantics, not just JSON Schema>. For each release identify normative behaviour vs illustrations and examples.
 
 ## Optional host facilities

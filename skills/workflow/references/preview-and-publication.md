@@ -8,7 +8,7 @@ For cooperating workflows validate each child and check the parent against its e
 
 ## Business walkthrough
 
-Do this before presenting a new or revised candidate as ready, and repeat affected checks against the exact version offered for publication. If only a portable draft exists, check that document and label what remains unverified. A static review needs no authority to save, simulate or execute.
+Compare the user’s requested outcomes with the exact candidate and the host’s effect-free trace. Repeat affected checks after edits. If only a document is available, label the review static and flag unverified behavior. Never present an inferred path as an observed run.
 
 1. **Count the longest permitted path.** From the workflow’s starting point, follow each applicable guard in order. For every bounded operation, tally calls separately from committed retry edges. Include a direct first entry, returns, zero budget, exhaustion and any reset. Compare to the user’s limit per case or cycle. State where the last rejection goes.
 2. **Inspect every handoff.** Could a reviewer distinguish two cases with identical proposals? Check an authorized stable subject reference, actual field sources, required edits, snapshot and next destination on each visit. Do not add restricted data to fix an ambiguous form.

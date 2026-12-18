@@ -20,7 +20,7 @@ Trace one example per boundary:
 
 - **Authoring:** find publications by description, resolve versions, read complete source, retain and recover a draft, validate, preview, separately confirm publication and start, then verify receipts across sessions. A child contract is not editable source. Check exact child discovery and independent execution rights.
 - **Workspace:** locate authenticated dynamic routes, maintained forms, trusted evidence, eligible inbox, wider case visibility and [channel controls](channels.md). Map the [screen contract](screens.md) to native components, including narrow layouts. Identify deviations now.
-- **Persistence:** compare existing validators, migrations, ownership, indexes, conditional updates and durable intents. Can the host resume active cases with their original releases, child identities, join evidence, counters and schedules? Identify rollback and isolated test storage.
+- **Engine and storage:** locate existing rule evaluators and duplicated decisions across surfaces. Plan [one engine](storage-and-operations.md#one-engine-many-consumers). Check migrations, ownership, indexes, conditional updates and durable intents. Can the host resume active cases with their original releases, child identities, join evidence, counters and schedules? Identify rollback and isolated test storage.
 - **Execution:** trace exact approved historical release selection, launch, run identity, validated output retrieval and recovery. Distinguish interactive tools from workers. Check scheduler registration, overlapping ticks, supervision, reminder destinations, escalation, uncertain outcomes and authorized reconciliation.
 
 ### Optional platform facilities

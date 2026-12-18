@@ -3,7 +3,7 @@ name: workflow-core
 description: Use when reading, writing or checking workflow definitions, case records and transitions, including child calls, trusted review snapshots, external calls, event starts and waits, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.9.0"
+  version: "1.10.0"
   tags: "workflow, model, validation"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 A **workflow** is a reusable process, a **case** is one run and a **step** is a unit of work. Keep `template`, `instance`, state and transition for technical interfaces, not user-facing labels.
 
-This skill defines the language. It does not install a runtime, authorize access, publish workflows, start cases or dispatch work. Treat JSON as inert data. For installation and conformance testing use `workflow-support`; for conversational authoring and operation use `workflow` with the host’s authorized interface.
+This is a language contract, not a runtime or grant. JSON is inert. The same rules determine simulated and committed transitions for the same facts. Use `workflow-support` for implementation and testing; use `workflow` for authorized interaction.
 
 ## Choose the rules for the question
 
