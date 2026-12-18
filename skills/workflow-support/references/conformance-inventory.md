@@ -7,7 +7,7 @@ Use the [case format and fixture locators](case-format.md#documents-and-patches)
 | Primary | 77 | 39 | 10 | 8 | 8 |
 | Revision supplement | 6 | 5 | 5 | 0 | 2 |
 
-These counts cover the two original suites only. Also run all [125 validation variants](../assets/validation-cases.json) using the [validation procedure](validation-procedure.md#portable-validation-cases), [30 mapping cases](../assets/mapping-cases.json) using the [mapping checks](validation-procedure.md#mapping-cases), the [evidence supplement](../assets/evidence-cases.json) and the [snapshot](#snapshot-supplement) and [composition](#composed-histories) supplements below. Count distinct IDs per suite, not duplicated executions or expected snapshots as independent host tests. Native adapters may map operation and diagnostic labels, never omit differing snapshot fields or exempt the two freshness vectors.
+These counts cover the two original suites only. Also run all [127 validation variants](../assets/validation-cases.json) using the [validation procedure](validation-procedure.md#portable-validation-cases), [30 mapping cases](../assets/mapping-cases.json) using the [mapping checks](validation-procedure.md#mapping-cases), the [evidence supplement](../assets/evidence-cases.json) and the [snapshot](#snapshot-supplement) and [composition](#composed-histories) supplements below. Count distinct IDs per suite, not duplicated executions or expected snapshots as independent host tests. Native adapters may map operation and diagnostic labels, never omit differing snapshot fields or exempt the two freshness vectors.
 
 | Area / discoverable checks | Pure local check | Native host obligation | Real external execution |
 |---|---|---|---|

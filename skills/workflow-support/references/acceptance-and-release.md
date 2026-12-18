@@ -14,7 +14,9 @@ Retain one repeatable host command. Copy the [E1–E8 manifest](../assets/accept
 
 Use the manifest for expected observations. These instructions identify where to obtain proof, not another set of scores.
 
-**E1–2 · Case and correction.** Start the unchanged [client-name workflow](../../workflow-core/assets/client-name.template.json) through the service, not from a waiting fixture. Verify effect-free preview, separate publication and start, pinned execution, rejection with feedback, fresh review and one finish. Compare two tabs across re-entry. Refuse forged fields, events, identities and stale results. Use separate bounded definitions for E2. Compare original, corrected and investigated values through actual terminal returns, including unresolved exits. Use independent numeric tokens for E1.4, including guards, start inputs and working controls. For E2.4 reuse the [business contrasts](conformance-inventory.md#business-boundaries). Compare installed reports with the writer’s own predictions and observed visits, not engine-generated expectations.
+**Separate integration control.** Start the unchanged [client-name workflow](../../workflow-core/assets/client-name.template.json) through the service, not from a waiting fixture. Verify effect-free preview, separate publication and start, pinned execution, rejection with feedback, fresh review and one finish. Compare two tabs across re-entry. Refuse forged fields, events, identities and stale results. This control does not satisfy E1 or E2.
+
+**E1–2 · Case and correction.** For E1 author a human review → investigation → returning review workflow with a declared approval outcome and caller return. Use separate bounded definitions for E2. Compare original, corrected and investigated values through actual terminal returns, including unresolved exits. Use independent numeric tokens for E1.4, including guards, start inputs and working controls. For E2.4 reuse the [business contrasts](conformance-inventory.md#business-boundaries). Compare installed reports with the writer’s own predictions and observed visits, not engine-generated expectations.
 
 ### Check the real operation contract
 

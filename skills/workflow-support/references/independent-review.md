@@ -14,7 +14,9 @@ Agree roles, tools, allowed effects, time and cost limits, dependencies, isolate
 
 ## VI · Final reviewer
 
-First supply only the same pre-solution materials. Record fresh [I challenges](compositional-testing.md#three-layers) **before** seeing the candidate, tests or results. Then provide the frozen source including new files, build identity, baseline, commands and evidence. Inspect without editing the candidate.
+1. With only the pre-solution materials, freeze initial [I challenges](compositional-testing.md#three-layers) and expected results against the known E suite.
+2. Reveal only C scenario descriptions, not tests, results or implementation. Record overlaps and freeze replacements before candidate access. Unreplaced overlaps count as reruns, not fresh coverage.
+3. Now provide frozen source including new files, tests, build identity, baseline, commands and evidence. Inspect without editing the candidate.
 
 - **Test quality:** for every E, C and regression check, trace stimulus → installed path → independent observation. Would the comparison fail for the wrong value, actor, timing, refusal cause or effect count? Try safe counterexamples. Check omissions and isolation.
 - **Implementation:** trace a decision through preview, confirmation, commit and history. Look for competing rule implementations. Run fresh challenges and agreed reruns, compare regressions to baseline and reconcile confirmations with durable records and receiver effects. For agreed evidence-only checks inspect original build-linked records; do not claim reruns.

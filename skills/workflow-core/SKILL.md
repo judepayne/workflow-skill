@@ -3,7 +3,7 @@ name: workflow-core
 description: Use when reading, writing or checking workflow definitions, case records and transitions, including child calls, trusted review snapshots, external calls, event starts and waits, guards, bounded retries and parallel joins.
 metadata:
   author: Jude Payne
-  version: "1.11.0"
+  version: "1.11.1"
   tags: "workflow, model, validation"
 ---
 

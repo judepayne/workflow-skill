@@ -26,7 +26,17 @@ Keep requirements, scenarios and reports with the private draft or authorized ha
 
 Use the host’s preview interface, not a new programming language. A scenario has a business label, synthetic stimuli and separate expected observations. Bind observations to unambiguous steps, branches and visits; flag broken references after edits. Run [core simulation](../../workflow-core/references/model.md#simulation) without giving expectations to the engine. Compare the trace deterministically. Support only outcome, exact returned fields or absence, values presented at a named visit, visit counts or limits and intended effects with their arguments and counts. Distinguish omitted, empty and false. No expressions or scripts. A promised return cannot be inferred from stored data.
 
-Return expected versus observed with the relevant visit and **pass, mismatch or unverified** per check. An observed third correction breaches a limit of two even if its result is missing. Never count empty, partial, stale or blocked evidence as a pass. Keep definition errors, dependency blockers and business mismatches separate. Allow draft repair; withhold publication of the affected draft until required checks pass and dependencies are verified for the intended mode. Recompute or verify host-held evidence; never trust imported pass flags or silently drop checks on transfer. Only the author can change a requirement. Passing examples prove neither all paths nor provider behavior.
+Report **pass, mismatch or unverified** with expected, observed and visit. A third correction breaches a limit of two even if its result is missing. Never count missing, partial, stale or blocked evidence as a pass. Passing samples prove neither all paths nor provider behavior.
+
+### Publication gate
+
+Beyond validity and host authorization, require all three for the exact candidate:
+
+1. Every declared dependency verified for its intended mode.
+2. Every agreed executable expectation passed by the verifier. Recompute or check host-held proof, never imported pass flags.
+3. Every other agreed requirement explicitly reviewed and accepted by the author against the actual proposal (e.g. intended team versus assigned team). This can be part of bound publication confirmation, not another ceremony. Human review cannot override 1 or 2.
+
+Only explicitly advisory observations are nonblocking. Preserve the agreed checklist on transfer and revision. Missing coverage, disagreement or uncertainty keeps the draft editable but unpublished. Only the author may change requirements; changes invalidate prior proof and consent.
 
 ## Store
 
@@ -47,13 +57,13 @@ Use the host’s registry or approved equivalent. Document real inputs, outputs,
 | Activate, invoke, consume | Use [shared execution](optional-facilities.md#shared-execution). Discovery and publication grant neither activation nor runtime permission. |
 | List, inspect, open | Filter queries, history and evidence per caller. Compute current eligibility using the [monitor](case-monitor.md); reading neither reserves nor decides work. |
 | Apply event | Require eligible reviewer and trusted offer, matched run or trusted delivery. Commit as below. |
-| Child contract and execution | Expose only the exact authorized public contract. Separately check parent and child permissions. Persist start intent; only the verified child, version, visit and typed outcome can complete it. |
+| Child contract and execution | The host validates the exact private definition, including calls inside branches. Return only the permitted public signature and callability verdict. Contract readers need no source permission. Block unresolved eligibility. Separately authorize parent and child execution; persist start intent and verify child, version, visit and typed outcome. |
 | Reconcile | Require explicit recovery authority, agreed evidence and an audited decision for the affected operation. Unknown outcome remains unknown. |
 
 ## Conditional event commit
 
 1. Read the pinned workflow and prior case. Check current authority and trusted evidence. Match root revision or group visit, branch, local visit and attempt. Sibling progress alone cannot invalidate a valid offer.
 2. Ask the engine for the complete candidate using the original verified offer and actual entry time. Commit last completion and join together.
-3. Validate before and after. Commit by stored revision with append-only evidence, schedules, counters, pins and durable intents or equivalent recoverable derivation. On conflict reread and recheck the original request before recomputing. Never repeat an external effect. Refusal leaves the entire case unchanged.
+3. Validate before and after. Commit atomically with append-only evidence, schedules, counters, pins and recoverable intents. Protect every mutable record contributing to the candidate, including child-ledger updates that leave business revision unchanged. Use transactional locks, storage versions or equivalent conflict detection across all writers. On conflict reread, reauthorize and recompute against the original request; never repeat external effects. Refusal leaves the case unchanged.
 
 Race same-attempt and independent submissions at the storage boundary. Inject commit failure: no partial case, lost sibling, orphan intent or duplicate join. Check repeated starts, duplicate publication, filtered lists and unavailable authorization. See [worker recovery](web-and-workers.md).

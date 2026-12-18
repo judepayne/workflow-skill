@@ -6,7 +6,7 @@ Choose consequential combinations, not every permutation. In II agree the risks,
 
 - **E — prescribed.** The writer implements the [manifest](../assets/acceptance.json). The implementer runs the complementary [native suites](conformance-inventory.md), including supplied traces.
 - **C — acceptance-test writer.** Add a test for each selected risk E leaves open, including at least one new combination where features interact. Change the graph, dependency or timing, not just labels. Retain reproducible tests for VI.
-- **I — final reviewer.** Design fresh combinations and expected results under the [independence rules](independent-review.md). Replace overlaps with E or C. Challenge each mandatory risk where feasible; disclose prior exposure and gaps.
+- **I — final reviewer.** Follow the [staged challenge freeze](independent-review.md) before candidate access. Challenge each mandatory risk where feasible; disclose prior exposure and gaps.
 
 Use a working control and a contrast. Predict outcomes first. Compare intermediate and final values, actors, permitted views and actual effects with independent readback. Count calls, receiver effects and accepted transitions separately.
 

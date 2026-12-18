@@ -81,7 +81,8 @@
       "01": "Both budget variants validate. Under repeated rejection the verifier counts two versus three correction visits; only two meets the limit.",
       "02": "Both return variants validate. After unsupported U, investigation shows B and final approval shows C. The verifier distinguishes actual returns C and U against the same expected C and identifies the mismatch.",
       "03": "Reopening preserves expectations and scenarios. The stale pass cannot authorize publication after the edit. Rechecking reports a mismatch and publication stays blocked. Repairing the mapping and rerunning passes without changing expectations.",
-      "04": "Withhold a required synthetic result: verification is incomplete, never green. Independent records show zero actual cases, launches, registrations, alerts and business writes across all simulations."
+      "04": "Withhold a required synthetic result: verification is incomplete, never green. Independent records show zero actual cases, launches, registrations, alerts and business writes across all simulations.",
+      "05": "With all executable checks passing, assign investigation to a different eligible team than agreed. Show both teams for author review; missing or declined acceptance blocks publication. Correct the assignment and obtain fresh acceptance with publication confirmation."
     }
   },
   "E3.1": {
@@ -98,7 +99,8 @@
       "01": "Retrieved contract matches the exact published version, input types and outcome-specific return fields.",
       "02": "Each child receives the mapped inputs and is linked to the correct parent visit and version.",
       "03": "For every outcome, actual child values map to the specified parent values and recorded route.",
-      "04": "For each visit the displayed taken destination and each untaken alternative match those records."
+      "04": "For each visit the displayed taken destination and each untaken alternative match those records.",
+      "05": "A contract-only reader can validate a parent against an eligible child. With the same public signature but a nested call in a branch, the host refuses that child without exposing either private source."
     }
   },
   "E3.3": {
@@ -115,7 +117,8 @@
     "assertions": {
       "01": "In both orders the first success alone does not join.",
       "02": "Retry changes only that lane's attempt; sibling retains its result, actor and completion.",
-      "03": "Both successful results survive with exactly one final join in each order."
+      "03": "Both successful results survive with exactly one final join in each order.",
+      "04": "Race a sibling approval with recording an uncertain child start at unchanged business revision. Both updates survive reload, only the approval advances revision, and the group remains open without another start."
     }
   },
   "E4.2": {

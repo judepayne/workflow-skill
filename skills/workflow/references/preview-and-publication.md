@@ -2,7 +2,7 @@
 
 ## Check the exact draft
 
-Use the installed validator and [scoped discovery](authoring.md#task-directed-discovery). Distinguish invalid definitions, missing or unsuitable dependencies and unmet business expectations. Check each required role, release, operation and execution mode. A draft child is provisional: confirm its publication separately, retrieve the exact contract, then revalidate the parent. Never substitute a different version.
+Use the installed validator and [scoped discovery](authoring.md#task-directed-discovery). Distinguish invalid definitions, missing or unsuitable dependencies and unmet business expectations. Check each required role, release, operation and execution mode. A draft child is provisional: confirm its publication separately, retrieve the exact public contract and host callability verdict, then revalidate the parent. Source access is not required. Never substitute a different version.
 
 ## Business walkthrough
 
@@ -29,7 +29,7 @@ Show the exact proposal, agreed skill choices, limitations, human approvals and 
 ## Confirm and verify
 
 1. Summarize exact version, base, changes, inputs, roles, selectors, child pins, deadlines, destinations, effects, returns, retry policy and limits. Offer detail on request. Distinguish verified, simulated and unresolved facts.
-2. Offer publication only with current required checks and dependencies for the agreed mode. Bind the user’s confirmation to actor, action, base, version and exact content. After edits or conflict show the difference and repeat checks. A digest prefix is insufficient.
+2. Require verified dependencies and passing executable expectations. Show remaining agreed requirements against the proposal (e.g. requested and assigned teams). Obtain explicit author acceptance of these with publication confirmation. Unresolved requirements block publication; only explicitly advisory notes do not. Bind confirmation to actor, action, base, version, checklist and exact content. After edits or conflict show the difference and repeat checks. A digest prefix is insufficient.
 3. Use one approved channel or transfer the exact draft for confirmation there. Respect concurrency and request tokens. Never invent an extra gesture. Verify committed identity by receipt or exact authorized readback. Publication leaves existing pins alone and never activates, dispatches or [starts a case](case-operations.md).
 
 On denial stop that operation. On timeout reconcile the original request. If unresolved, report **outcome unknown**; do not republish, allocate a replacement version or start work.

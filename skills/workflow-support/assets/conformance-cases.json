@@ -3682,7 +3682,7 @@
           "operation": "submit_review",
           "request": {
             "branch": "finance",
-            "expected_attempt": 2,
+            "expected_attempt": 1,
             "event": "approved",
             "fields": {}
           },
@@ -3697,7 +3697,7 @@
               "branch": "finance",
               "state": "review",
               "visit": "F1",
-              "token": 2,
+              "token": 1,
               "values": {
                 "note": ""
               }
@@ -3706,7 +3706,7 @@
           "expected": {
             "instance": {
               "_id": "PP-42",
-              "revision": 10,
+              "revision": 9,
               "template": {
                 "id": "parallel_child_review",
                 "version": 1
@@ -3720,12 +3720,7 @@
               "history": [
                 {
                   "at": "2026-03-01T09:00:00Z",
-                  "event": "started"
-                },
-                {
-                  "at": "2026-03-04T09:00:00Z",
-                  "event": "parallel_entered",
-                  "from": "checks",
+                  "event": "started",
                   "visit": "PG1"
                 },
                 {
@@ -3915,14 +3910,14 @@
                   "new_retries_used": 0,
                   "branch": "research",
                   "parallel_visit": "PG1",
-                  "attempt": 8
+                  "attempt": 7
                 },
                 {
                   "at": "2026-03-04T09:00:00Z",
                   "event": "approved",
                   "from": "review",
                   "branch": "finance",
-                  "attempt": 2,
+                  "attempt": 1,
                   "actor": "finance-2",
                   "reviewed": {
                     "note": ""
@@ -3941,7 +3936,7 @@
               "branches": {
                 "research": {
                   "current_state": "research_name",
-                  "attempt": 9,
+                  "attempt": 8,
                   "visit": "V4",
                   "loops": {
                     "research": {
@@ -4066,7 +4061,7 @@
                 },
                 "finance": {
                   "current_state": "done",
-                  "attempt": 10,
+                  "attempt": 9,
                   "visit": "Fdone",
                   "loops": {},
                   "child_calls": {},
@@ -10325,7 +10320,7 @@
           "operation": "submit_review",
           "request": {
             "branch": "finance",
-            "expected_attempt": 2,
+            "expected_attempt": 1,
             "event": "approved",
             "fields": {}
           },
@@ -10340,7 +10335,7 @@
               "branch": "finance",
               "state": "review",
               "visit": "F1",
-              "token": 2,
+              "token": 1,
               "values": {
                 "note": ""
               }
@@ -10349,7 +10344,7 @@
           "expected": {
             "instance": {
               "_id": "PP-42",
-              "revision": 10,
+              "revision": 9,
               "template": {
                 "id": "parallel_child_review",
                 "version": 1
@@ -10363,12 +10358,7 @@
               "history": [
                 {
                   "at": "2026-03-01T09:00:00Z",
-                  "event": "started"
-                },
-                {
-                  "at": "2026-03-04T09:00:00Z",
-                  "event": "parallel_entered",
-                  "from": "checks",
+                  "event": "started",
                   "visit": "PG1"
                 },
                 {
@@ -10558,14 +10548,14 @@
                   "new_retries_used": 0,
                   "branch": "research",
                   "parallel_visit": "PG1",
-                  "attempt": 8
+                  "attempt": 7
                 },
                 {
                   "at": "2026-03-04T09:00:00Z",
                   "event": "approved",
                   "from": "review",
                   "branch": "finance",
-                  "attempt": 2,
+                  "attempt": 1,
                   "actor": "finance-2",
                   "reviewed": {
                     "note": ""
@@ -10584,7 +10574,7 @@
               "branches": {
                 "research": {
                   "current_state": "research_name",
-                  "attempt": 9,
+                  "attempt": 8,
                   "visit": "V4",
                   "loops": {
                     "research": {
@@ -10709,7 +10699,7 @@
                 },
                 "finance": {
                   "current_state": "done",
-                  "attempt": 10,
+                  "attempt": 9,
                   "visit": "Fdone",
                   "loops": {},
                   "child_calls": {},
@@ -14202,7 +14192,7 @@
           "operation": "submit_review",
           "request": {
             "branch": "research",
-            "expected_attempt": 8,
+            "expected_attempt": 7,
             "event": "approved",
             "fields": {}
           },
@@ -14217,7 +14207,7 @@
               "branch": "research",
               "state": "review",
               "visit": "R3",
-              "token": 8,
+              "token": 7,
               "values": {
                 "name": "ABL Partners LLC",
                 "source": "official_registry",
@@ -14228,7 +14218,7 @@
           "expected": {
             "instance": {
               "_id": "PP-42",
-              "revision": 10,
+              "revision": 9,
               "template": {
                 "id": "parallel_child_review",
                 "version": 1
@@ -14242,12 +14232,7 @@
               "history": [
                 {
                   "at": "2026-03-01T09:00:00Z",
-                  "event": "started"
-                },
-                {
-                  "at": "2026-03-04T09:00:00Z",
-                  "event": "parallel_entered",
-                  "from": "checks",
+                  "event": "started",
                   "visit": "PG1"
                 },
                 {
@@ -14421,7 +14406,7 @@
                   "event": "approved",
                   "from": "review",
                   "branch": "finance",
-                  "attempt": 2,
+                  "attempt": 1,
                   "actor": "finance-2",
                   "reviewed": {
                     "note": ""
@@ -14435,7 +14420,7 @@
                   "event": "approved",
                   "from": "review",
                   "branch": "research",
-                  "attempt": 8,
+                  "attempt": 7,
                   "actor": "reviewer-7",
                   "reviewed": {
                     "name": "ABL Partners LLC",
@@ -14477,7 +14462,7 @@
           "operation": "submit_review",
           "request": {
             "branch": "research",
-            "expected_attempt": 8,
+            "expected_attempt": 7,
             "event": "approved",
             "fields": {}
           },

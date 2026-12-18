@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.11.0"
+  version: "1.11.1"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -15,7 +15,7 @@ Keep one plan. At each gate report **Proved / Still missing / Next**. Resume aft
 
 ## I. Discover — read only
 
-Confirm the checkout, project instructions and whether this is the target or a stand-in. Locate [workflow-core](../workflow-core/SKILL.md) 1.11.0; request it if missing. Follow the [host assessment](references/host-assessment.md), including [optional facilities](references/optional-facilities.md), [channel policy](references/channels.md) and skill authoring. Compare the [screens](references/screens.md) and [illustrations](references/visual-reference.md) with a maintained host form.
+Confirm the checkout, project instructions and whether this is the target or a stand-in. Locate [workflow-core](../workflow-core/SKILL.md) 1.11.1; request it if missing. Follow the [host assessment](references/host-assessment.md), including [optional facilities](references/optional-facilities.md), [channel policy](references/channels.md) and skill authoring. Compare the [screens](references/screens.md) and [illustrations](references/visual-reference.md) with a maintained host form.
 
 Separately inventory development tools for [regression checks](references/host-regression.md) and [independent test writing and review](references/independent-review.md). No edits, tests or delegation yet. Cite paths, symbols or supplied contracts. Distinguish verified reuse, proposed additions, blockers and unknowns.
 

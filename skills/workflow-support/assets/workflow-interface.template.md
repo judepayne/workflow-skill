@@ -25,7 +25,7 @@ For each reference state required access and availability. If unreachable, use t
 | Review | <eligible role identifiers vs caller grants, case scope and evidence access; avoid personal directories> |
 | Skills | <approved releases, supported behavior and limits, interactive vs unattended, simulated vs real, exact historical launch and worker authority> |
 | Publications | <search by description or ID, similar names, lifecycle, version selection, ordering and pagination> |
-| Source and child contracts | <separate rights and locators for complete immutable source with content identity and exact public input/outcome contracts; neither implies child case access> |
+| Source and child contracts | <separate rights and locators for complete immutable source with content identity and exact public input/outcome contracts plus host-verified callability; neither implies child case access> |
 
 <Show how to distinguish verified fit, incompatible, unavailable, restricted and unverified. A masked result means not visible, not globally absent. Give a safe partial-response example. Discovery never authorizes execution.>
 
@@ -47,7 +47,7 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 2. Keep business expectations, synthetic examples and results alongside the draft. Describe save, resume and authorized transfer without conversation memory. Identify exact draft, base, expectations and evidence freshness.
 3. Validate structure and semantics. Show per-step dependency checks for roles, skills, child versions, operations, events and destinations. Report partial discovery separately from invalid syntax.
 4. Run effect-free verification. Show how to provide synthetic inputs, actions and results separately from expected observations. Include a valid definition with a wrong return, the expected and observed values, affected visit and repair. Explain incomplete traces, stale results, required checks and sample-only limits. Distinguish rendered preview from static outline. No publication, case, child, dispatch, alert or activation.
-5. Recheck after changes. Confirm the exact publication, manual start and activation changes separately. Explain receipt readback, first-visit release pinning, stale decisions, unknown outcomes and safe resumption.
+5. Identify mandatory dependency checks, executable expectations and author-reviewed requirements separately from advisory notes. Recheck after changes. Confirm the exact publication, manual start and activation changes separately. Explain receipt readback, first-visit release pinning, stale decisions, unknown outcomes and safe resumption.
 
 ## Optional host facilities
 

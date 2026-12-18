@@ -59,8 +59,8 @@ Use the current host contract; there is no document-generation selector. Bind li
 ## Design cooperating workflows together
 
 - Agree the public inputs, outcomes and parent response together. Use exact published versions on one host. No self/circular calls, children calling children, attachment to an existing case or cross-case cancellation. A draft child needs its own confirmation and publication before the parent can be verified.
-- A callable child declares nonempty `outcomes`. For each outcome declare primitive fields (`string`, `boolean`, `integer`, `number`) or none. Every outcome needs a reachable root terminal returning exactly its fields. Branch terminals complete local contributions, not public results.
-- Supply compatible inputs. No unknown keys or optional-only source for a required input. Route each outcome exactly once. Save only fields it returns; saving every field is optional. Verify required values on each path. Never read a name on a reason-only result.
+- A callable child needs host-confirmed eligibility, not just nonempty `outcomes`. For each outcome declare primitive fields (`string`, `boolean`, `integer`, `number`) or none. Every outcome needs a reachable root terminal returning exactly its fields. Branch terminals complete local contributions, not public results.
+- Supply compatible inputs. No unknown keys or optional-only source for a required input. Route each outcome exactly once. Save only needed returned fields. Each event must write each destination at most once. Verify required values on each path. Never read a name on a reason-only result.
 - A child’s business failure can have its own parent route. A timeout, denied access or malformed result is not such an outcome. Only a valid accepted completion advances the parent. A new visit needs a fresh child; invalidate that step’s old result mappings without erasing independent writes, history or explicitly carried feedback. Reuse the existing start when recovering the same visit.
 
 ## Decisions, bounded retries and fresh evidence
