@@ -28,7 +28,7 @@ Lead with the answer. Use the advertised application entry and host-issued link 
 
 ### Parent and child progress
 
-Use authorized relationships and public results. A parent does not grant access to a child’s private notes. Distinguish a pending start, known blocker, failure, uncertainty, child completion and parent acceptance. Report a child link only if authorized. A deliberate new visit starts a new child; recovery reuses the existing one. Only the matching visit, child, pinned version, declared outcome and typed values can advance the parent once. Old mappings cannot supply later results. A sibling can progress independently; the join waits for every branch to succeed.
+Use authorized relationships and public results. A parent does not grant access to a child’s private notes. Distinguish a pending start, known blocker, failure, uncertainty, child completion and parent acceptance. Report a child link only if authorized. A deliberate new visit starts a new child; recovery reuses the existing one. Only the matching visit, child, pinned version, declared outcome and typed values can advance the parent once. Old mappings cannot supply later results. Collect once every branch has finished. Rejection counts as a contribution; uncertainty does not. The parent decides what follows.
 
 ## Human decisions
 

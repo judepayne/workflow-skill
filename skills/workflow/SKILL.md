@@ -3,7 +3,7 @@ name: workflow
 description: Use to discover automation, author, revise, preview or publish workflows, start or monitor cases, find reviews and investigate corrections. Includes external operations, event starts and waits.
 metadata:
   author: Jude Payne
-  version: "1.12.0"
+  version: "1.12.1"
   tags: "workflow, authoring, case-status"
 ---
 
@@ -39,4 +39,4 @@ Understand the request → check capabilities → set [business expectations](re
 
 Use documented controls. If chat cannot act, explain before requesting confirmation and transfer exact content through an approved handoff. Check matching receipts or current records before repeating an offer: the user may have acted since your last reply. Never bypass denial.
 
-Require confirmation bound to this action and payload. Recheck changed offers, versions, permissions or settings. Revalidate edits and obtain fresh consent. Renew expired unsubmitted forms only on request for the resolved subject, without carrying over decisions. After timeout reconcile the original request or report **outcome unknown**. Never blindly retry, create a replacement, send a notification or promise reversal.
+Use the host’s confirmation bound to this action and payload, including private saves. Never infer consent from a transcript. Recheck changed offers, versions, permissions or settings. Revalidate edits and obtain fresh consent. Renew expired unsubmitted forms only on request for the resolved subject, without carrying over decisions. After timeout reconcile the original request or report **outcome unknown**. Never blindly retry, create a replacement, send a notification or promise reversal.

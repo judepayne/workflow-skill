@@ -1,40 +1,44 @@
-# Authenticated pages and recoverable workers
+# Dispatch and recovery
 
-Register shared routes and jobs once. Reuse host authentication, scheduling, supervision and delivery. All consumers use the [same engine and service](storage-and-operations.md#one-engine-many-consumers) under the agreed authorization map. Block unresolved operations.
-
-## Renderer and submission handler
-
-- Authorize case read before rendering and decision rights before offering actions. Use [native controls](review-renderer.md), escape displayed text and apply host request protections. An overdue review remains actionable; the first valid decision closes it for everyone eligible.
-- Store the exact offered values, including editable defaults, bound to viewer, case, state, visit, branch and freshness token. Distinguish multiple presentations of one attempt. Never substitute the latest render or client assertions.
-- Accept only the event, editable fields, root revision or branch and attempt, and host request/offer tokens. Recheck [channel policy](channels.md), identity, entitlement and resource permission. Use the [conditional commit](storage-and-operations.md#conditional-event-commit). On conflict require a fresh authorized view; never transfer consent to a later attempt.
-
-## Operation guarantees
-
-The approved operation or versioned adapter owns promised business transformations. The engine checks declared types and mappings. Preserve provider and accepted-result provenance and [test the actual release](acceptance-and-release.md#check-the-real-operation-contract). Never infer a transformation from a field name or silently repair a receipt.
+Register shared jobs once. Use [approved host facilities](optional-facilities.md), existing supervision, authenticated service operations and the [conditional commit](storage-and-operations.md#conditional-event-commit). Workers perform engine intents; they never choose business routes or inherit scheduler or reviewer privileges.
 
 ## Durable dispatch
 
-1. Persist each intent with its target, exact release where applicable, trusted delegation, recovery context and stable identity scoped to case, visit, group, branch, attempt and operation. Include scheduled time and kind for alerts. Index pending work; waiting in one branch must not lock the case.
-2. Claim conditionally with a bounded lease. Fence expired claimants from recording results or advancing work. Immediately before dispatch verify the visit is still pending and the approved execution identity retains operation and resource rights. Never inherit scheduler or reviewer privileges.
-3. Use the approved interface and original identifier. Persist the receipt or run ID before collecting completion. Submit verified results through the service, not direct case writes. Late or duplicate results cannot complete another visit.
-4. After interruption recover by lookup or guaranteed deduplication under the same identifier. A timeout, expired lease or apparent launch failure does not establish non-launch. Only proven non-acceptance permits a fresh dispatch under approved retry policy. The adapter alone retries external writes within provider guarantees.
+1. Commit an intent with the case change. Bind stable identity to case, visit, group, branch, attempt and operation. Save target, arguments, exact release where applicable, delegation and recovery context. Index pending work. Do not lock independent branches while waiting.
+2. Claim conditionally with a bounded lease. Protect ownership from reservation, including general host controls. At dispatch recheck current ownership, pending visit, approved identity, operation and resource rights. Fence expired holders from initiating effects, saving receipts or advancing work. A lease check before a pause is insufficient: serialize handoff with dispatch or enforce fencing at the receiving boundary. Where an earlier send could still arrive, require receiver deduplication or equivalent protection before reissuing; otherwise preserve uncertainty.
+3. Use the approved interface and original identifier. Persist the receipt or run identity before collecting completion. Match the outstanding visit, attempt and authorized producer; late or duplicate results cannot satisfy another visit. Apply verified results through the service, not direct case writes.
+4. On interruption recover the original intent under explicit recovery authority. Prefer atomic local changes where possible; never assume a local transaction covers a provider. Distinguish the last durable fact from an inference:
 
-If uncertain, retain the original intent, record `outcome_unknown` where defined and pause affected work for authorized reconciliation. Require agreed evidence. Uncertainty is not a business outcome, fallback or spent business retry. Independent work may continue; the engine joins only completed contributions.
+| Evidence | Permitted next action |
+|---|---|
+| Proven non-launch or non-acceptance | Show the reason and original reference. Only authorized continuation under the original scope, identity and pin after fresh checks; restoration alone grants no recovery rights. |
+| Authoritative receipt or result | Reconcile the original operation once. Verify its result separately from submission. |
+| Outcome uncertain | Use authoritative lookup or guaranteed deduplication under the same identity within its guarantees. Otherwise retain the intent, record `outcome_unknown` where defined and visibly pause affected work for investigation. |
 
-## Execution boundaries
+Timeout, lease expiry, a transport error or missing receipt cannot prove non-launch. Only the integration adapter retries external writes. No speculative replay, new identity, business fallback or spent business retry for uncertainty.
 
-- **Agent.** Launch only the engine-selected, persisted pin. Check current approval, launchability and access; never substitute a newer release, helper or direct model call. Match the outstanding run, visit, attempt and release. Retain the run and release in history and distinguish initiator, triggering decision, represented user and executor. Link authorized usage, timing and costs where available.
-- **Child.** Check separate child authority. Recover the same child start and completion by calling visit; deliberate re-entry needs a new child. Verify exact recorded child, version, outcome and fields against trusted evidence. Deliver only permitted public results once. Starting alone does not advance the parent.
-- **External work.** Follow [shared execution](optional-facilities.md#shared-execution) for calls, waits and automatic starts. Prove recovery before and after commit. Acknowledgement is not a decision.
-- **Reminders.** Query engine-produced schedules for active root and branch visits. Recheck time, attempt and destination before sending. Retire obsolete work; account for irrevocable in-flight delivery. Use [human notifications](optional-facilities.md#human-notifications), one delivery per scheduled reminder to the approved shared destination by default. Use safe links for restricted content. Escalate only as configured. Record receipt, failure or uncertainty; delivery never advances a case.
+## Shared execution
 
-## Recovery and checks
+- **Agent:** launch only the persisted [engine pin](../../workflow-core/references/model.md#case-invariants). Recheck approval, availability and access. Record initiator, triggering decision, represented user, executor, run, release, usage and cost links where authorized. Preserve raw and accepted results. Enforce promised transformations in the approved operation or versioned adapter, never infer them from field names or silently fix output. [Test the actual release](acceptance-and-release.md#check-the-real-operation-contract).
+- **Child:** authorize start and result delivery independently. Recover by calling visit and check the recorded child, version, outcome and permitted typed fields. Follow [child freshness and recovery](../../workflow-core/references/model.md#child-contracts-routes-and-retry-cycles), including after reset.
+- **Invoke:** resolve the approved binding and effect. Dispatch directly without an agent. Bind the verified receipt to its intent; a ticket is not the eventual result.
+- **Await:** persist the interest, frozen subject and entry boundary together. Arrange registration and catch-up without a gap under the [external window rules](../../workflow-core/references/external.md#await). Retire on transition and reject stale delivery even if unregistration lags.
+- **Event start:** persist a [separate activation](../../workflow-core/references/external.md#start-on-an-event). Recheck the version, producer, start grant, mapping and resource scope at delivery. Disabling or replacing it leaves existing waits intact.
+- **Consume:** use shared handlers, not a process per wait. Resolve start or resume by trusted registration, never payload-supplied case, actor or destination. Verify authority, contract, occurrence, freshness and scope. Commit the consumer key, evidence and effect atomically or through recoverable idempotency before acknowledgement. Recover prior receipts after crashes. Give invalid deliveries a safe disposition rather than looping. Keep eligible consumers independent.
 
-Monitor heartbeat, oldest pending work, expired claims, blocked pins, uncertain outcomes and delivery failures. Distinguish normal waiting from intervention. Restrict diagnostics to authorized operators and use existing alerting.
+## Human notifications
 
-For each operation identify the last durable fact before each possible interruption and the next permitted action. Prefer a single atomic commit for local changes where possible. Never assume that commit covers a separate provider. Demonstrate these distinctions through installed controls:
+Use durable dispatch for assignments, reminders and escalations. Key each delivery by visit, purpose, scheduled time and destination. Query engine schedules across root and branches. Recheck pending attempt, time, dispatch authority and current eligible audience separately. Default to one delivery per approved shared destination, or per explicitly approved recipient. Respect preferences. Minimize content; reauthorize when links open.
 
-- **Reserved vs launched:** protect ownership before the first worker action, including general host controls. Contrast proven non-launch with an accepted request whose reply was lost. Race authorized recovery on the original intent; fence late results from the expired owner. A missing target is not evidence of permission denial.
-- **Dispatch vs receipt:** keep the audience eligible while withdrawing alert dispatch authority, then restore it. Check unrelated work, retirement of obsolete alerts and one delivery per eligible pending destination or a visible blocker. Test recipient loss separately. Optional failure must not undo a decision; required failure stays visible until every required delivery is reconciled.
+Retire obsolete deliveries and account for irrevocable in-flight sends. Record receipt, failure or uncertainty per destination. Optional failure cannot undo a decision; mandatory failure stays visible until every required delivery is reconciled. Escalate only as configured. Delivery, dismissal and expiry neither reassign nor advance a case, grant access or constitute business evidence.
 
-With isolated providers, race claims, revoke dispatch rights, test distinct identities and inject crashes after acceptance but before receipt for launches and deliveries. Exercise malformed and late results, obsolete reminders and branch-local uncertainty. Interrupt child work after start and again after completion. Compare with uninterrupted execution: one child, one acceptance, one resulting review and unchanged counters. Repeat after human reset; refuse old reviews and results.
+## Prove the integration
+
+Monitor heartbeat, oldest pending work, subscription lag, failed deliveries, stale claims, withdrawn pins and uncertainty. Separate waiting from intervention. Restrict diagnostics to operators and use existing alerting.
+
+Exercise each approved path from Workflows through normal development startup and restart. Keep synthetic registrations and identities out of normal deployments. Compare independent invocation, receiver and accepted transition counts.
+
+- Race claims and revoke dispatch rights. Contrast non-launch with acceptance followed by lost acknowledgement. Check denial before startup and during execution, late and malformed results, one authorized recovery and unresolved uncertainty. A missing target is not permission denial. Interrupt child start and completion separately; compare with uninterrupted execution, then reset and reject old reviews and results.
+- Keep recipients eligible while withdrawing alert dispatch authority. Test recipient loss separately. Check unrelated work, one native alert per destination, opening without effect, duplicate suppression, restoration, obsolete links and controlled reminders.
+- Invoke a synchronous operation, then submit two requests. Complete in reverse order, one before registration. Restart and redeliver. Verify correct correlation, no repeat submission and no model matching events.
+- Deliver independent occurrences before and after entry. Prove publication alone starts nothing, activation starts once per qualifying occurrence, and disablement stops new starts without breaking waits. Include unauthorized and repeated delivery. Where supported, connect these paths through human review; record unsupported legs separately.

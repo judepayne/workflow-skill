@@ -2,11 +2,21 @@
 
 Use three distinct people or agent sessions. Separate **driving the installed application** from **deciding whether its behaviour is correct**. Neither author signs off their work.
 
+## Three layers
+
 | Role | Owns |
 |---|---|
-| Implementer | Product, native checks, [host regressions](host-regression.md), repeatable installed E journeys, raw observations and common command. |
-| Independent test writer | E predictions, executable comparisons, independent readbacks and controls; complete [C interactions](compositional-testing.md#three-layers). |
+| Implementer | Product, native checks, [host regressions](host-regression.md), reusable drivers for prescribed E journeys, raw observations and common command. |
+| Independent test writer | E predictions, executable comparisons, independent readbacks and controls; design and execution of additional C interactions. |
 | Fresh reviewer | Independent I challenges, test qualification, implementation review and final verdicts. |
+
+Choose consequential combinations rather than every permutation. In II agree risks, omissions and safe effects. For C add a case per selected gap in E, including a novel interaction. The reviewer challenges each mandatory risk where feasible; disclose prior exposure and gaps. Change the graph, timing or dependency, not just labels. Prioritize lost acknowledgements, scope reuse, authority changes and repairs.
+
+Compare working controls and contrasts at intermediate and final steps. Separate calls, receiver effects and accepted transitions. For parallel work reverse order and restart between contributions. Check frozen projections, unchanged parent and sibling, duplicates, identical results, a single join and fresh rework.
+
+## Coverage matrix
+
+Seed the host matrix from [manifest](../assets/acceptance.json) assertion IDs, not copied prose. Expand each required combination of channel, actor, order and failure point. One row per variant or omitted risk: requirement reference and layer, stimulus, applicability and authority, planned demonstration, independent observation and owner. Distinguish unconditional requirements, conditional facilities and agreed architectural alternatives. Record unavailable experiments separately from substitute evidence. Include mandatory checks outside E by source section, not extra E passes. Keep blind material separate until its gate, then link predictions, actual evidence, qualification, product verdict or gap and build and suite identities. Report new coverage separately from test corrections and product repairs.
 
 ## Arrange before work
 
@@ -26,7 +36,7 @@ Freeze the first product including new files. Identify the accompanying journey 
 
 For example, drive rejection of A and B then approval of C once. Independently read what the consumer received and compare with the predicted C. A terminal label, the stored proposal and the engine’s predicted return are not that observation.
 
-Integrate the writer's tests unchanged. Run the agreed checks for diagnosis, without scoring repairs. Keep deferred live checks open, not simulated. Give the reviewer frozen source, test sources, predictions, [coverage matrix](compositional-testing.md#coverage-matrix), baseline, commands and build-linked evidence. The reviewer may run isolated probes, never edit the candidate.
+Integrate the writer's tests unchanged. Run the agreed checks for diagnosis, without scoring repairs. Keep deferred live checks open, not simulated. Give the reviewer frozen source, test sources, predictions, [coverage matrix](#coverage-matrix), baseline, commands and build-linked evidence. The reviewer may run isolated probes, never edit the candidate.
 
 ## Qualify the tests
 

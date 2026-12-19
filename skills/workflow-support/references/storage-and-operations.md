@@ -22,7 +22,7 @@ During validation and preview, resolve **every declared dependency** through thi
 
 ## Business verification
 
-Keep requirements, scenarios and reports with the private draft or authorized handoff, not the executable definition. Preserve expectations across revisions. Bind reports to exact candidate content and revision, expectation and scenario versions, and relevant dependency facts. Changes make old proof historical. Recheck on resume and before publication; protect evidence like the draft.
+Keep one host-owned publication proposal alongside the executable definition: exact base and candidate revision, requirements, scenarios, reports, disclosure choice and author acceptance. Default to opaque case IDs. A searchable reference needs an approved start-input key and audience, never a guessed label. Preserve the proposal through private save, recovery, authorized transfer, preview and confirmation. Pin disclosure to the immutable publication, subject to current access. Carry expectations into revisions, not consent; recheck the key and audience. Bind reports to exact candidate content and revision, expectation and scenario versions, and relevant dependency facts. Changes make old proof historical. Recheck on resume and before publication; protect evidence like the draft.
 
 Use the host’s preview interface, not a new programming language. A scenario has a business label, synthetic stimuli and separate expected observations. Bind observations to unambiguous steps, branches and visits; flag broken references after edits. Run [core simulation](../../workflow-core/references/model.md#simulation) without giving expectations to the engine. Compare the trace deterministically. Support only outcome, exact returned fields or absence, values presented at a named visit, visit counts or limits and intended effects with their arguments and counts. Distinguish omitted, empty and false. No expressions or scripts. A promised return cannot be inferred from stored data.
 
@@ -44,21 +44,21 @@ Use [core case semantics](../../workflow-core/references/instance.md) and [nativ
 
 ## Expose one service
 
-Use the host’s registry or approved equivalent. Document real inputs, outputs, authority, errors and retry guarantees. Chat, pages and jobs use these operations, never raw storage. Each row requires its own permission, not necessarily a separate endpoint.
+Use the host’s registry or approved equivalent. Document real inputs, outputs, authority, errors and retry guarantees. Chat, pages and jobs use these operations, never raw storage. Each operation requires its own permission, not necessarily a separate endpoint. Apply [channel and confirmation rules](channels.md#one-service-two-surfaces) to interactive requests.
 
 | Operation | Server obligation |
 |---|---|
 | Find workflows | Search visible publications by ID and supported descriptions. Disambiguate names and versions. Document ordering, pagination and incomplete results. Filter counts and errors too. |
 | Read source | Return the exact authorized publication with content identity. A child contract, example or case cannot substitute. Distinguish missing access, unavailable read and technical failure without disclosing hidden resources. |
-| Draft and validate | Recover or transfer the exact private revision and its checks. Report changed bases and precise errors. |
+| Draft and validate | Validate before saving when requested. Bind the exact revision, content and checks to the original save receipt. Recover or transfer only under explicit authority. Report changed bases and precise errors. |
 | Preview and verify | Draw readable blocked drafts with safe remedies. Show scoped dependency and scenario results without effects. |
 | Publish | Require [confirmation](channels.md) of exact base, content and version. Revalidate dependencies, entitlements, selectors, deployed operation contracts and resource scope. Reject duplicate versions and silent rebases. Return immutable readback; do not start. |
 | Start | Check selected publication, typed inputs, resources and pins. Create one revision-1 case with entry schedules and work intents per confirmed request. |
-| Activate, invoke, consume | Use [shared execution](optional-facilities.md#shared-execution). Discovery and publication grant neither activation nor runtime permission. |
-| List, inspect, open | Filter queries, history and evidence per caller. Compute current eligibility using the [monitor](case-monitor.md); reading neither reserves nor decides work. |
-| Apply event | Require eligible reviewer and trusted offer, matched run or trusted delivery. Commit as below. |
+| Activate, invoke, consume | Use [shared execution](web-and-workers.md#shared-execution). Discovery and publication grant neither activation nor runtime permission. |
+| List, inspect, open | Filter queries, history and evidence per caller. Compute current eligibility using the [monitor](screens.md#cases-and-monitoring); reading neither reserves nor decides work. |
+| Apply event | Require an eligible reviewer and trusted offer, matched run or trusted delivery. Enforce host request protections. Accept only declared editable fields, event and freshness identifiers from the reviewer, never actor, destination or evidence. Commit as below. |
 | Child contract and execution | The host validates the exact private definition, including calls inside branches. Return only the permitted public signature and callability verdict. Contract readers need no source permission. Block unresolved eligibility. Separately authorize parent and child execution; persist start intent and verify child, version, visit and typed outcome. |
-| Reconcile | Require explicit recovery authority, agreed evidence and an audited decision for the affected operation. Unknown outcome remains unknown. |
+| Reconcile | Audit the authorized decision and evidence for the affected operation under [recovery rules](web-and-workers.md#durable-dispatch). |
 
 ## Conditional event commit
 

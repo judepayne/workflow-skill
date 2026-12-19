@@ -1,13 +1,13 @@
 # Conformance inventory
 
-Use the [case format and fixture locators](case-format.md#documents-and-patches) for all suites. Exercise actual host validators and handlers, not expected patches. Use both [primary](../assets/conformance-cases.json) and [revision](../assets/revision-conformance-cases.json) suites. Each uses one current document contract. Business versions, skill releases and case revisions are not format selectors. IDs and section membership in the JSON are the machine-readable inventory; record results per ID, not only a total. Error labels are diagnostic categories, not required host error strings.
+Follow the [fixture and comparison procedure](validation-procedure.md#documents-and-patches). Run both [primary](../assets/conformance-cases.json) and [revision](../assets/revision-conformance-cases.json) suites through native validators and handlers. Use the JSON sections and IDs as the inventory, not totals or repeated executions.
 
 | Suite | Validation | Transition sequences | Release selection | Dispatch | Boundaries |
 |---|---:|---:|---:|---:|---:|
 | Primary | 77 | 39 | 10 | 8 | 8 |
 | Revision supplement | 6 | 5 | 5 | 0 | 2 |
 
-These counts cover the two original suites only. Also run all [127 validation variants](../assets/validation-cases.json) using the [validation procedure](validation-procedure.md#portable-validation-cases), [30 mapping cases](../assets/mapping-cases.json) using the [mapping checks](validation-procedure.md#mapping-cases), the [evidence supplement](../assets/evidence-cases.json) and the [snapshot](#snapshot-supplement) and [composition](#composed-histories) supplements below. Count distinct IDs per suite, not duplicated executions or expected snapshots as independent host tests. Native adapters may map operation and diagnostic labels, never omit differing snapshot fields or exempt the two freshness vectors.
+Also run [127 validation variants](../assets/validation-cases.json) and all four sections of [supplements.json](../assets/supplements.json): `mapping` (30 [mapping cases](validation-procedure.md#mapping-cases)), `evidence`, `snapshot` and `composition`. Preserve section and contrast IDs. No snapshot field exemptions.
 
 | Area / discoverable checks | Pure local check | Native host obligation | Real external execution |
 |---|---|---|---|
@@ -30,9 +30,15 @@ Run the [revision suite](../assets/revision-conformance-cases.json) as well as t
 
 Separately verify authorized retrieval of immutable source, concurrent v1/v2 cases, actual pin selection, trusted run matching, atomic stale-event rejection and durable recovery. A real unattended check needs an authorized exact-release launch, durable run identity and provenance, validated output consumed once and a fresh authenticated review. A simulation or interactive call cannot establish it.
 
+## Refusal controls
+
+Pair `no-forged-parallel-join-or-cross-branch-token` with the first step of `final-approvals-finance-then-legal`. Change only the requested branch for the offer mismatch, only the grants for entitlement loss. Replay the complete original submission after `parallel-final-branch-joins-once`; compare the join count before and after.
+
+For `restart-after-child-completion`, `other-child-id` and `unknown-business-outcome`, independently supply the same trusted V4 completion: C-4, `name_found`, `legal_name` = `ABL Partners LLC`, `source_type` = `official_registry`. Only the submitted child ID or outcome differs from the accepted control. Never infer completion values from a submission.
+
 ## Evidence supplement
 
-Use [evidence-cases.json](../assets/evidence-cases.json) with the [case format](case-format.md). Its six `validation` rows start with a primary instance alias and the pinned parent, or with `before_transition`'s fully patched initial case and pinned graph. First validate the control. Apply the specified patch or copy the listed fields from the named unmodified alias. Require structural success and the indicated semantic refusal, with no mutation.
+In `evidence`, the six `validation` rows start with a primary instance alias and the pinned parent, or with `before_transition`'s fully patched initial case and pinned graph. First validate the control. Apply the specified patch or copy the listed fields from the named unmodified alias. Require structural success and the indicated semantic refusal, with no mutation.
 
 For **each** indicated revision transition, supply the `trusted_completions` record through the independent trusted child-result reader for that exact visit, child and pin. On V5, after rejecting V4 and before accepting the genuine delivery, exercise each `request_patch` contrast separately against the unmodified trusted completion. Require unchanged refusals even though types and identity match. Then accept the original once and reject the duplicate. Report per transition and contrast ID. Never construct the trusted result from the request.
 
@@ -50,18 +56,18 @@ For every transition expecting an unchanged refusal, also corrupt the first hist
 
 ## Snapshot supplement
 
-Also run [snapshot-cases.json](../assets/snapshot-cases.json) against its [workflow](../../workflow-core/assets/review-snapshot.template.json). This is a focused projection, not a full case suite. `mappings` gives trusted offered values, untrusted submitted fields and expected writes (without `data.`) or an error with no writes. In `sequences`, reject the current proposal for each correction, supplying distinct feedback. Strings stand for synthetic supported outputs; null means **inject a valid unsupported result with a distinct unusable name (the investigator must see the rejected value, not that output)**, not a null output. Compare previous/current pairs, used retries and the destination, including one additional rejection when indicated. At each correction verify the exact rejected proposal and distinct feedback R1, R2, … reach the pinned worker and the feedback returns on the subsequent review. Investigation shows the last rejected offer and its reason. Check findings-only closure and a separate revision D with findings, retained rejected value, one final review and both terminal exits. Require the exact writes and missing-field refusals in the mapping cases. These are not assertions about real skill behaviour.
+Run `snapshot` against its [workflow](../../workflow-core/assets/review-snapshot.template.json). This is a focused projection, not a full case suite. `mappings` gives trusted offered values, untrusted submitted fields and expected writes (without `data.`) or an error with no writes. In `sequences`, reject the current proposal for each correction, supplying distinct feedback. Strings stand for synthetic supported outputs; null means **inject a valid unsupported result with a distinct unusable name (the investigator must see the rejected value, not that output)**, not a null output. Compare previous/current pairs, used retries and the destination, including one additional rejection when indicated. At each correction verify the exact rejected proposal and distinct feedback R1, R2, … reach the pinned worker and the feedback returns on the subsequent review. Investigation shows the last rejected offer and its reason. Check findings-only closure and a separate revision D with findings, retained rejected value, one final review and both terminal exits. Require the exact writes and missing-field refusals in the mapping cases. These are not assertions about real skill behaviour.
 
 Native acceptance also requires fresh server evidence per visit, atomically unchanged cases on stale, duplicate, denied or invalid decisions, correct provenance after a sibling commits, two different offers for one attempt (first accepted decision must use its own evidence and close both), and an investigation with either findings-only closure or findings and a revised proposal for one final review. No reset or extra correction. Use the `snapshot-` validation variants for invalid definitions and contrasting legal mappings.
 
 ## Composed histories
 
-Run the four [composition cases](../assets/composition-cases.json) through the same handlers as single features, with fresh identities per row. `search` and `extract` are synthetic worker outputs, not case writes. Produce every mapping, route and return independently. Validate genuine stored records before and after reload, including the intermediate checkpoint and terminal state. On detached, schema-valid copies only, substitute a different case’s producing visit in the decision evidence; require semantic refusal and unchanged originals.
+Run the four `composition` cases through the same handlers as single features, with fresh identities per row. `search` and `extract` are synthetic worker outputs, not case writes. Produce every mapping, route and return independently. Validate genuine stored records before and after reload, including the intermediate checkpoint and terminal state. On detached, schema-valid copies only, substitute a different case’s producing visit in the decision evidence; require semantic refusal and unchanged originals.
 
 - **Parallel:** validate the parent against its exact child. `child` completes the outstanding research call via both agent results and advances through `check_evidence`; `research` and `finance` approve their respective reviews. Follow `order`, restart immediately after `child` and compare both branch states, exact child outcome and values, `expected_research_data`, unchanged `expected_parent_data`, accepted ledger, producer and group visit. The review and child result must survive sibling progress. After joining, compare `expected_final.results` with the join record and verify retained history, counts, unchanged parent data and final state.
 - **Agent decision:** apply the two template edits to a fresh copy for each row. Execute search, then `check_match` once. Check `next` and the search visit as producer; call extract once only on the positive route. Compare terminal outcome and exact returned values. The decision visit is not the search visit. Replay must not look for a child call.
 
-These are prescribed controls, not a substitute for [independently generated interactions](compositional-testing.md#three-layers).
+These are prescribed controls, not a substitute for [independently generated interactions](independent-review.md#three-layers).
 
 ## External work
 

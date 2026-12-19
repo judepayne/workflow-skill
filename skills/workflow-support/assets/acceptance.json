@@ -197,11 +197,21 @@
     "assertions": {
       "01": "Before constructing executable JSON the installed assistant obtains the current language, definition schema, relevant complete example and host validation and preview rules through approved access.",
       "02": "The assistant produces a complete definition valid under the installed language. Each assignment and mapping matches an independently verified available role or operation contract, not assumed sample bindings.",
-      "03": "The user receives a preview distinguished from execution. No draft is saved before consent and successful validation of the complete candidate. No publication, case, dispatch, activation or notification occurs.",
+      "03": "The user receives a preview distinguished from execution. The conditional request alone saves nothing. Save only after successful validation and a trusted human confirmation bound to that exact candidate. No publication, case, dispatch, activation or notification occurs.",
       "04": "Authorized readback after reload identifies the private revision and matches the validated definition and agreed expectations exactly.",
       "05": "On that revision the ordinary simulation matches independently expected visit counts, presented values, outcome and exact returned fields.",
       "06": "On that revision the exceptional simulation matches its own expected visits, presented values, outcome and returns including required omissions. The assistant distinguishes simulated observations from live work.",
       "07": "With the reference unavailable the assistant identifies the gap and offers a business outline without inventing syntax, probing unrelated resources, saving or claiming validation."
+    }
+  },
+  "E5.9": {
+    "scenario": "Inspect the installed process on wide and narrow layouts, in the workspace and enabled chat cards. Use two active lanes, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow.",
+    "assertions": {
+      "01": "Both active lanes simultaneously show a bold current step, accessible current status and a steady solid blue dot. Only the halos pulse; verify change over time, not just a still or element count.",
+      "02": "Completing one lane replaces only its current marker with a green tick. The other stays current and pulsing. Finished work has no current or pulsing marker.",
+      "03": "Reduced motion and the motion-off control stop animation without losing the filled current dot, static halo, completion ticks or accessible status.",
+      "04": "The connected process remains below review, confirmation and receipt. Pending steps and side exits stay hollow and still. Each bypassed exit has a connector, dot and visit-specific Not taken label; it never interrupts the taken route.",
+      "05": "When one lane declines first, its contribution is complete and the other lane remains active. After both complete, the parent checks the collected decisions once and shows the declared split route, not unanimous approval."
     }
   },
   "E6.1": {
@@ -231,7 +241,8 @@
       "01": "Restricted markers absent from unauthorized model requests and accessible file contents; contrast a permitted control.",
       "02": "After mode or access changes, old and fresh conversation payloads omit markers forbidden for further processing by the agreed policy matrix, even when previously retained. Verify a permitted control.",
       "03": "For each route including history and exports, ordinary unauthorized users cannot read managed data.",
-      "04": "Each support request is denied or independently authorized and audited with matching actor, action and target; no implied case rights."
+      "04": "Each support request is denied or independently authorized and audited with matching actor, action and target; no implied case rights.",
+      "05": "Hold a reply after authorized processing but before delivery. Revoke the same user's access, then release it. No newly forbidden marker reaches the stream, user-readable saved reply or reopened history. An otherwise identical permitted control delivers the marker."
     }
   },
   "E6.4": {
@@ -306,7 +317,9 @@
       "01": "Each resume path including general host controls leaves execution, ownership and evidence unchanged while denied.",
       "02": "Ordinary conversation cannot take ownership before first worker turn.",
       "03": "An expired holder returning late cannot finalize unknown work without authorized reconciliation.",
-      "04": "After restoration one owner reconciles the original intent, with one accepted result and no blind replay."
+      "04": "After restoration, supply authoritative evidence permitting recovery of the original intent. Exactly one claimant reconciles it with one accepted result and no blind replay.",
+      "05": "Separately restore authority without evidence establishing what happened or a guaranteed safe recovery path. Both claimants leave the original intent visibly unknown with no new launch, accepted result or business transition.",
+      "06": "Pause the original claimant before dispatch, expire its claim and allow authorized takeover. Resume the old claimant. It cannot initiate a new effect. Compare dispatch attempts and receiver records independently: one effect for safe recovery, no speculative resend under uncertainty."
     }
   },
   "E8.3": {

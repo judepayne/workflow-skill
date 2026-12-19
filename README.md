@@ -33,6 +33,6 @@ The agent will explore the codebase, outline its approach and ask you key questi
 
 ## Testing combinations
 
-The implementer demonstrates each prescribed journey as it is built, alongside unit, [conformance](skills/workflow-support/references/conformance-inventory.md) and regression tests. A [separate writer](skills/workflow-support/references/independent-review.md) predicts outcomes before seeing the product and builds independent comparisons and additional journeys. A fresh reviewer qualifies the tests before repairs are scored against a frozen suite, then challenges the final installation. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records what was proved and what remains open.
+The implementer demonstrates each prescribed journey as it is built, alongside unit, [conformance](skills/workflow-support/references/conformance-inventory.md) and regression tests. A [separate writer](skills/workflow-support/references/independent-review.md) predicts outcomes before seeing the product and builds independent comparisons and additional journeys. A fresh reviewer qualifies the tests before repairs are scored against a frozen suite, then challenges the final installation. The [coverage matrix](skills/workflow-support/references/independent-review.md#coverage-matrix) records what was proved and what remains open.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)

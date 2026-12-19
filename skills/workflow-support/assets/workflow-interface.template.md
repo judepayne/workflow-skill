@@ -34,7 +34,7 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 ## Channels and evidence
 
 - Conversation: <effective ON/OFF, scope, revision, allowed channels per operation, refresh and approved page handoff>
-- Reference lookup: <searchable fields, multiple matches, eligibility filters, server-only matching, visible branch and actor details, pagination and refresh>
+- Case reference: <opaque default, how to select or revise the published input key and audience outside executable JSON, searchable fields, multiple matches, eligibility filters, server-only matching, visible branch and actor details, pagination and refresh>
 - Evidence: <list vs detail vs offer vs restricted history, model-visible vs human-only, redactions and release attribution; distinguish absent, restricted and unknown>
 - Confirmation: <actual trusted controls, offer renewal, exact payload and identity, expiry, conflicts, deduplication and receipt lookup; a digest prefix is not full identity>
 - Navigation: <actual app, monitor, preview, forms, maps and links; where to obtain authorized actions, consequences, counts and recorded decisions>
@@ -44,7 +44,7 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 <Give exact operation names, request and response examples for validation, private save, readback and simulation. Distinguish permissions from callable operations. Show where the complete definition goes, when a revision is required, what can be checked before saving, how to encode scenarios and retrieve observed results rather than a preview handle. Identify unavailable stages.>
 
 1. Find and read the exact base under source permission. Preserve unrelated behavior, compare changes and detect conflicts. Existing cases retain their pins.
-2. Keep business expectations, synthetic examples and results alongside the draft. Describe save, resume and authorized transfer without conversation memory. Identify exact draft, base, expectations and evidence freshness.
+2. Show how the host binds private save confirmation to the exact draft, base and expectations, verifies requested conditions and recovers the original receipt. Describe resumption and authorized transfer of that revision, examples and results without conversation memory. Identify stale evidence.
 3. Validate structure and semantics. Show per-step dependency checks for roles, skills, child versions, operations, events and destinations. Report partial discovery separately from invalid syntax.
 4. Run effect-free verification. Show how to provide synthetic inputs, actions and results separately from expected observations. Include a valid definition with a wrong return, the expected and observed values, affected visit and repair. Explain incomplete traces, stale results, required checks and sample-only limits. Distinguish rendered preview from static outline. No publication, case, child, dispatch, alert or activation.
 5. Identify mandatory dependency checks, executable expectations and author-reviewed requirements separately from advisory notes. Recheck after changes. Confirm the exact publication, manual start and activation changes separately. Explain receipt readback, first-visit release pinning, stale decisions, unknown outcomes and safe resumption.
