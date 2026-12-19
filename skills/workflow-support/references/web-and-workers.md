@@ -17,6 +17,18 @@ Register shared jobs once. Use [approved host facilities](optional-facilities.md
 
 Timeout, lease expiry, a transport error or missing receipt cannot prove non-launch. Only the integration adapter retries external writes. No speculative replay, new identity, business fallback or spent business retry for uncertainty.
 
+## Operational evidence
+
+At dispatch checks, queue/run changes, registration, monitoring, result validation, delivery and recovery, retain authorized operational evidence outside the business document. Bind it to the [status scope](storage-and-operations.md#operational-status), source, observation time and ordering, including through restart and refusals without a case revision. Define source-specific freshness and refresh limits. Record resolution or supersession. Where live activity cannot be substantiated, report that limitation rather than invent telemetry.
+
+Classify exceptions at the source; persist a safe reason category and protected evidence reference, not raw exception text for display:
+
+- **Blocked:** a verified prerequisite prevents progress, e.g. required release withdrawn, dispatch permission denied or event monitoring stopped. Distinguish unavailable from denied. Recheck on restoration.
+- **Failed:** authoritative failure of the matched attempt, e.g. the confirmed run ended with unusable output. A rejected stray message proves nothing about the outstanding run.
+- **Outcome unknown:** an effect may have happened but cannot be established. Preserve the original intent under [durable dispatch](#durable-dispatch). Monitoring loss alone is not an uncertain effect.
+
+Map categories to short approved plain-language reasons under viewer policy. If only the condition is visible use “Details restricted.” If the cause is genuinely unknown say “Cause not established.” Never guess a cause from a timeout. Restrict diagnostics and recovery controls to authorized details.
+
 ## Shared execution
 
 - **Agent:** launch only the persisted [engine pin](../../workflow-core/references/model.md#case-invariants). Recheck approval, availability and access. Record initiator, triggering decision, represented user, executor, run, release, usage and cost links where authorized. Preserve raw and accepted results. Enforce promised transformations in the approved operation or versioned adapter, never infer them from field names or silently fix output. [Test the actual release](acceptance-and-release.md#check-the-real-operation-contract).

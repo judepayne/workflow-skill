@@ -9,7 +9,7 @@ During assessment open each desktop and phone illustration at full size. These s
 | View | Desktop | Phone | Compare |
 |---|---|---|---|
 | Cases | [1100](../assets/case-1100.png) | [390](../assets/case-390.png) | Returning review above process and activity |
-| Decision branches | [1100](../assets/dispatch-1100.png) | [390](../assets/dispatch-390.png) | Same case before and after approval |
+| Decision branches | [1100](../assets/dispatch-1100.png) | [390](../assets/dispatch-390.png) | Before and after approval; separate marker examples below |
 | Both active | [1100](../assets/parallel-active-1100.png) | [390](../assets/parallel-active-390.png) | One current step per active lane |
 | One complete | [1100](../assets/parallel-1100.png) | [390](../assets/parallel-390.png) | Private appendix rework, unchanged payment details |
 | Workflows | [1100](../assets/definitions-1100.png) | [390](../assets/definitions-390.png) | Draft preview, publication and separate start |
@@ -41,11 +41,25 @@ Draw the pinned workflow with recorded visits and service-supplied choices. Neve
 1. **Vertical route.** Connect actual visits in order, current steps and still-required work. Stop at unresolved decisions; resume below a merge only for common work. A terminal ends its path. Never insert bypassed outcomes into the main line or list nodes in depth-first order.
 2. **Side exits.** From each decision line draw a short horizontal connector and hollow dot before each alternative: `├── ○ If approved → Cleared`. Use normal text for pending choices. After commitment show the chosen action on the route and mute each unused exit with “Not taken” for that visit only. Distinguish actions even when destinations coincide. Do not repeat a shared outcome on the main line.
 3. **Who and why.** Label each transition with its action or condition. Give each step a visible actor: person/team and role, AI and skill, workflow engine, service and operation, child workflow, or expected event and source. Attached exits share the displayed actor unless labelled otherwise. Show actual permitted attribution for completed visits and responsibility, not guessed people, for future work. Use business labels, not raw keys or generic “Automatic”. Label simulations and restricted actors. An outcome is not an actor.
-4. **Parallel and returning work.** Fork into labelled lanes; stack on narrow screens, keeping the fork and join. Keep completed siblings visible. Rejoin once, naming outstanding work and verified counts. Draw private retries inside their lane with a labelled ↩ to the exact step and actor. A changed common proposal requires a fresh round after collection. Expand recorded visits, not infinite future loops. Distinguish review ordinals, operation visits, retries spent and remaining, exhaustion and resets by cycle. Never use revisions or tokens as business counts. Show a child’s wait or permitted result; link only if authorized.
+4. **Parallel and returning work.** Fork into labelled lanes; stack on narrow screens, keeping the fork and join. Keep completed siblings visible. Rejoin once, naming outstanding work and verified counts. Draw private retries inside their lane. Connect a future return with a hollow node and plain text naming the step and actor. Never use a panel, button or link styling for a route. A changed common proposal requires a fresh round after collection. Expand recorded visits, not infinite future loops. Distinguish review ordinals, operation visits, retries spent and remaining, exhaustion and resets by cycle. Never use revisions or tokens as business counts. Show a child’s wait or permitted result; link only if authorized.
 
 ### Current step markers
 
-Each current step has a bold title and steady solid blue dot with a soft halo that slowly expands and fades. Pulse all active lanes together. No visible “Here” prefix. A current wait does not imply execution. Respect reduced motion and provide a host or local motion control; keep a static halo and filled dot when disabled. Completed visits use green ticks and quieter legible text; pending steps and alternatives stay hollow. Maintain contrast across themes. Give each lane an accessible heading and step list with `aria-current="step"` or equivalent per current item. Expose status as text; hide decoration from assistive technology.
+Use the service’s [operational status](storage-and-operations.md#operational-status) independently in every lane. Bold the current title. Keep ordinary steps to their marker and existing step information: no status message, badge or “Here” prefix. **Only blocked, failed and outcome unknown** replace the activity marker with a static exception icon and add one short inline explanation beside the step, wrapping on phones. Example: “Blocked — The required skill was withdrawn.” Never hide the reason in a tooltip.
+
+| Current activity or exception | Steady marker | Halo period |
+|---|---|---|
+| Human review | Solid blue dot | 2.5 s |
+| Agent running | Violet disc with waveform | 1.2 s |
+| Agent queued | Violet disc with three queued squares | None |
+| External wait | Amber hourglass | 4 s |
+| Waiting for a child | Teal nested squares | None |
+| Neutral current | Solid slate square | None |
+| Blocked | Amber barred circle | None |
+| Failed | Red disc with cross | None |
+| Outcome unknown | Amber disc with question mark | None |
+
+Markers are noninteractive. Provide an accessible symbol key outside the route. Case filters and join counts are not step messages. Only the soft halo expands and fades. Keep it static for reduced motion or the motion-off control. Stop live animation when evidence expires; refresh or fall back to neutral. Completed visits use green ticks and quieter legible text; pending steps and alternatives stay hollow. Maintain contrast across themes. Give each lane an accessible heading and list, `aria-current="step"` or equivalent and a nonvisual status name including the reason once. Hide decorative icons from assistive technology. Preserve shape distinctions without colour or animation.
 
 **Activity** is a separate chronological log with time and zone, actor, result and visit. Distinguish initiator, reviewer and role, simulated or live skill and recorded release, executor, represented identity where permitted, engine decision and counter change. Expand authorized before/after evidence and feedback. Distinguish restricted, unrecorded and unavailable information.
 
@@ -68,7 +82,7 @@ Use verb labels and [bound confirmation](channels.md#open-is-not-confirm). Show 
 
 ## Browser evidence
 
-Run [E5.9](../assets/acceptance.json) and the following checks. Record each deviation, capture locator and untested view. Compare the actual reference form and two unrelated workflows at wide and 390 px, reflow at 320 px, supported themes, 200% zoom and keyboard only. Inspect captures, focus return, required errors and associations, labels, contrast, long translations and wrapping. Check loading, no matches, restricted, stale, overdue, blocked, unknown and retryable read errors.
+Run [E5.9 and E5.10](../assets/acceptance.json) and the following checks. Measure at least two full cycles under normal motion (mean period within 10% of target); inspect the live shape and accessible name with motion disabled. Record each deviation, capture locator and untested view. Compare the actual reference form and two unrelated workflows at wide and 390 px, reflow at 320 px, supported themes, 200% zoom and keyboard only. Inspect captures, focus return, required errors and associations, labels, contrast, long translations and wrapping. Check loading, no matches, restricted, stale, overdue, blocked, unknown and retryable read errors.
 
 Compare eligible reviewer and observer lists, actions and permitted history. Test identical proposals, short supported searches, multiple eligible steps, restricted children, hidden later-page cases, direct links and revocation. Inspect responses and accessibility tree for leakage. Check each filter, selection and scroll through refresh, back and a colleague’s decision, including departure from the filter.
 

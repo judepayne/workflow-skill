@@ -205,13 +205,27 @@
     }
   },
   "E5.9": {
-    "scenario": "Inspect the installed process on wide and narrow layouts, in the workspace and enabled chat cards. Use two active lanes, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow.",
+    "scenario": "Inspect the installed process on wide and narrow layouts, in the workspace and enabled chat cards. Use two simultaneous human reviews, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow.",
     "assertions": {
       "01": "Both active lanes simultaneously show a bold current step, accessible current status and a steady solid blue dot. Only the halos pulse; verify change over time, not just a still or element count.",
       "02": "Completing one lane replaces only its current marker with a green tick. The other stays current and pulsing. Finished work has no current or pulsing marker.",
-      "03": "Reduced motion and the motion-off control stop animation without losing the filled current dot, static halo, completion ticks or accessible status.",
+      "03": "Reduced motion and the motion-off control independently stop animation without losing the filled current dot, static halo, completion ticks or accessible status.",
       "04": "The connected process remains below review, confirmation and receipt. Pending steps and side exits stay hollow and still. Each bypassed exit has a connector, dot and visit-specific Not taken label; it never interrupts the taken route.",
-      "05": "When one lane declines first, its contribution is complete and the other lane remains active. After both complete, the parent checks the collected decisions once and shows the declared split route, not unanimous approval."
+      "05": "When one lane declines first, its contribution is complete and the other lane remains active. After both complete, the parent checks the collected decisions once and shows the declared split route, not unanimous approval.",
+      "06": "A future return stays connected by a hollow node and plain step and actor text, with no button styling, interactive role or focus stop."
+    }
+  },
+  "E5.10": {
+    "scenario": "Drive installed operations with controlled evidence and compare independent source records to authorized list, detail, process map and enabled chat. Use wide and narrow views. Cover each supported activity, missing telemetry and exceptional conditions on individual branches. Record unsupported sources explicitly.",
+    "assertions": {
+      "01": "Current markers match the screen contract in shape, colour, accessible name and measured halo period. Without motion or colour they remain distinguishable. Ordinary steps add no status message. Verify human, queued and running agent, external wait, child wait and neutral presentations where applicable.",
+      "02": "Compare independent queue, executor and commit records. Claim, heartbeat or launch receipt alone never shows running. Queue → executing → result awaiting acceptance → committed shows queued → running → neutral → tick when evidenced. Expire queue and executing signals separately: each becomes neutral, never revived by delayed responses. A status read failure alone never asserts an unknown effect.",
+      "03": "Independently cause a dispatch denial, confirmed run failure and lost acknowledgement without conclusive lookup. Each shows the correct static exception icon and one short, accurate inline reason after reload and restart. No guessed cause, raw error or diagnostic details.",
+      "04": "Withdraw reason access, then status access. Contrast an authorized viewer. No protected reason or condition leaks through payloads, history, accessible names or delayed refreshes.",
+      "05": "Record a sibling transition and its revision while preserving the affected visit, attempt and exception. Discard stale responses across re-entry. Under authorized supported recovery clear only resolved conditions, preserving evidence, operation identity rules and business retry budget. Failure alone never permits relaunch.",
+      "06": "Contrast an overdue review, business rejection, invalid unrelated delivery and a failed alert with step failure. Contrast missing telemetry with verified monitoring interruption: only the latter establishes a blocker, neither a negative result nor an uncertain dispatch.",
+      "07": "Compare the child ledger with the map across intended start, confirmed outstanding child, completion awaiting acceptance and parent acceptance: neutral, child wait, neutral, completed visit. Inspect intermediate stages only where observable.",
+      "08": "Where conditions overlap, unresolved effect uncertainty masks a failed attempt, and a confirmed unresolved failure masks a blocker. Resolve each independently and verify the next applicable condition; never clear uncertainty by expiry."
     }
   },
   "E6.1": {

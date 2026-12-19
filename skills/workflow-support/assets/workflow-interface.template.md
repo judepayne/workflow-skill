@@ -37,6 +37,7 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 - Case reference: <opaque default, how to select or revise the published input key and audience outside executable JSON, searchable fields, multiple matches, eligibility filters, server-only matching, visible branch and actor details, pagination and refresh>
 - Evidence: <list vs detail vs offer vs restricted history, model-visible vs human-only, redactions and release attribution; distinguish absent, restricted and unknown>
 - Confirmation: <actual trusted controls, offer renewal, exact payload and identity, expiry, conflicts, deduplication and receipt lookup; a digest prefix is not full identity>
+- Step status: <authorized per-visit activity and exceptions, safe reasons, observation time and freshness, unsupported telemetry, refresh and recovery readback>
 - Navigation: <actual app, monitor, preview, forms, maps and links; where to obtain authorized actions, consequences, counts and recorded decisions>
 
 ## Authoring and verification

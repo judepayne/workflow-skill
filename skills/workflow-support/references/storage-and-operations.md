@@ -60,6 +60,25 @@ Use the host’s registry or approved equivalent. Document real inputs, outputs,
 | Child contract and execution | The host validates the exact private definition, including calls inside branches. Return only the permitted public signature and callability verdict. Contract readers need no source permission. Block unresolved eligibility. Separately authorize parent and child execution; persist start intent and verify child, version, visit and typed outcome. |
 | Reconcile | Audit the authorized decision and evidence for the affected operation under [recovery rules](web-and-workers.md#durable-dispatch). |
 
+## Operational status
+
+Return one authorized status per visible current visit through list, detail, map and chat. This is a projection, not a new workflow state or transition. Resolve the pinned step, case, group visit, branch, visit and attempt against [execution evidence](web-and-workers.md#operational-evidence) for the exact operation or run. Include activity, exceptional condition if any, safe reason and observation time with freshness limit. Never send raw diagnostics. Apply disclosure to the status itself as well as its reason.
+
+Use the latest authoritative evidence for this visit, not the furthest stage ever seen. Never infer trouble from elapsed time.
+
+| Activity | Required evidence |
+|---|---|
+| Human review | Current person step, even if overdue. This does not imply viewer eligibility. |
+| Agent queued | Fresh queue membership for this agent operation, not just an intent or claim. |
+| Agent running | Fresh executing status from the executor for the matched run and release. Neither a launch receipt nor a worker heartbeat suffices. |
+| External wait | Active `await` with verified monitoring coverage, or an invocation confirmed awaiting its response. Registration intent or an earlier submission ticket alone is insufficient. |
+| Child wait | Confirmed dispatched child still outstanding, not an intended start or completed child awaiting parent acceptance. |
+| Neutral current | Other current steps, stale or insufficient activity evidence and results awaiting acceptance. Never revive a superseded queue signal. |
+
+- Persist exceptions independently of display rights. If only the reason is restricted, keep the authorized exception with “Details restricted.” If status is restricted, use neutral. If visit access is lost, remove it. Recheck before display, including delayed responses.
+- For the same affected work, unresolved effect uncertainty takes precedence over a confirmed failed attempt, then a known current blocker, then ordinary activity. Use only applicable, unresolved evidence. A stopped attempt does not mean the case ended. Never label business rejection, deadline expiry, viewer ineligibility or an unrelated delivery failure as step failure. Keep notification issues on their deliveries, even after case completion.
+- Reauthorize on refresh. Replace superseded observations; discard out-of-order responses. Reconcile before clearing uncertainty. Never transfer status to a new attempt or sibling. An unavailable status read is not evidence of an unknown effect. Keep confirmed outstanding exceptions until resolved, not merely until a live signal expires. Show committed visits from history.
+
 ## Conditional event commit
 
 1. Read the pinned workflow and prior case. Check current authority and trusted evidence. Match root revision or group visit, branch, local visit and attempt. Sibling progress alone cannot invalidate a valid offer.
