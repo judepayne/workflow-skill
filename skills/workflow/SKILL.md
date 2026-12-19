@@ -3,7 +3,7 @@ name: workflow
 description: Use to discover automation, author, revise, preview or publish workflows, start or monitor cases, find reviews and investigate corrections. Includes external operations, event starts and waits.
 metadata:
   author: Jude Payne
-  version: "1.11.2"
+  version: "1.12.0"
   tags: "workflow, authoring, case-status"
 ---
 
@@ -22,11 +22,11 @@ Lead with the result or blocker and next step. Ask one business question at a ti
 
 ## Authoring sequence
 
-Understand the request → check capabilities → set [business expectations](references/authoring.md#business-expectations) → draft → verify → explain and offer publication. Keep expectations separate from the definition. Never change them to make a failing draft pass.
+Understand the request → check capabilities → set [business expectations](references/authoring.md#business-expectations) → [obtain the language, definition schema and closest complete example](references/authoring.md#before-writing-workflow-json) → draft → verify → explain and offer publication. Keep expectations separate from the definition. Never change them to make a failing draft pass.
 
 ## Choose the relevant guide
 
-- **Discover, draft or revise:** [authoring](references/authoring.md). Start with a representative case and exception. Retrieve exact published source for revisions. Show an outline or diff and make exact JSON available. Check [correction contracts](references/corrections.md) before claiming feasibility.
+- **Discover, draft or revise:** [authoring](references/authoring.md). Start with a representative case and exception. Retrieve exact published source for revisions. Show an outline or diff. Without current references, stop at an outline rather than guessing syntax. Otherwise make exact JSON available on request. Check [correction contracts](references/corrections.md) before claiming feasibility.
 - **Agent steps:** [recommend verified skills](references/authoring.md#recommend-skills). Show step → skill matches before drafting. Confirm straightforward choices together; discuss alternatives, gaps and partial fits individually. Include agreed choices in preview. An interactive demonstration proves no unattended execution.
 - **Missing skill:** check the caller’s [authoring and return route](references/capability-handoff.md#create-a-missing-skill). Offer to carry the brief into the approved facility or give it to the user. Preserve recoverable work.
 - **Parent and child:** [design together](references/authoring.md#design-cooperating-workflows-together). Check each exact published contract and all outcomes. Mark missing dependencies provisional. Confirm child publication separately before validating the dependent parent.

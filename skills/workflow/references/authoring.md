@@ -6,7 +6,13 @@ Work through the signed-in user’s approved host interface. Defining, publishin
 
 Use the guide’s current capability lookup. Search by purpose or category, then resolve exact matches. Request only relevant detail. Check scope, revision, completeness and pagination. Assess each dependency independently: what is enabled, what the contract promises, where it runs and who can use it. Distinguish eligible reviewer roles from personal grants and case access. Interactive use does not prove unattended support.
 
-Report partial results separately. “I verified inspection. Publication is not visible to me. Worker support is still unknown.” Denied, masked, incomplete, stale or failed discovery never proves absence. Refresh or name the gap; never probe hidden resources. Before executable JSON obtain the current model contract, example and validation rules. Otherwise offer a process outline.
+Report partial results separately. “I verified inspection. Publication is not visible to me. Worker support is still unknown.” Denied, masked, incomplete, stale or failed discovery never proves absence. Refresh or name the gap; never probe hidden resources.
+
+## Before writing workflow JSON
+
+Use the installed guide’s approved locators. Read the current language specification, definition schema (not the case schema), closest complete example and host validation and preview instructions. Reuse verified material already in context for this release. If missing, incomplete or inconsistent, offer a business outline and identify the gap. Never infer syntax from error messages, search unrelated resources or try guessed operations.
+
+Choose by behaviour: agent handoff, returning review with a snapshot, bounded correction, child and parent returns, independent contributions or external work. Consult the relevant mapping and semantic rules. Examples illustrate structure only. Bind the requested work to discovered roles, releases and operations with their actual input and output contracts. Do not inherit extra requirements, routes or permissions from a sample.
 
 ## Revise a published workflow
 

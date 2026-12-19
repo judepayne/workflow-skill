@@ -10,8 +10,8 @@ Host-owned guide for production clients. Replace placeholders with verified host
 
 - Host, environment and release: <identity and scope>
 - Guide: <revision, date, trusted locator, owner and support route>
-- Workflow language: <approved model and schema locators, revisions, supported features and limits; unsupported fields fail explicitly>
-- Examples: <authorized initial and returning reviews, correction, child and independent branches; distinguish examples from publications>
+- Authoring references: <core release, approved retrieval method and one working lookup; give exact locators for the language, definition schema, semantic and mapping rules, external work, and separately the case schema and record guides. Identify supported features and limits.>
+- Complete examples: <map each behaviour to its approved locator: agent and initial review, returning review and snapshot, correction, bounded retries, paired child and parent, independent branches and external work. Mark illustrative bindings, not installed releases or publications.>
 
 For each reference state required access and availability. If unreachable, use the support route, never a repository, command or storage fallback.
 
@@ -41,7 +41,7 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 
 ## Authoring and verification
 
-<Show the actual sequence and safe sample responses, including unavailable stages.>
+<Give exact operation names, request and response examples for validation, private save, readback and simulation. Distinguish permissions from callable operations. Show where the complete definition goes, when a revision is required, what can be checked before saving, how to encode scenarios and retrieve observed results rather than a preview handle. Identify unavailable stages.>
 
 1. Find and read the exact base under source permission. Preserve unrelated behavior, compare changes and detect conflicts. Existing cases retain their pins.
 2. Keep business expectations, synthetic examples and results alongside the draft. Describe save, resume and authorized transfer without conversation memory. Identify exact draft, base, expectations and evidence freshness.

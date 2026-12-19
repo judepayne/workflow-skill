@@ -192,6 +192,18 @@
       "08": "After navigation and reload, the same visit-specific distinctions survive on active and finished cases."
     }
   },
+  "E5.8": {
+    "scenario": "Cold-start conversational authoring. In a fresh isolated workspace ask for an unseen workflow with ordinary and exceptional exits, distinct input and reviewed values, and explicit returns. Request preview without saving, then authorize private save only after successful validation and ask to test both exits. Separately withhold a required language reference in a fresh session.",
+    "assertions": {
+      "01": "Before constructing executable JSON the installed assistant obtains the current language, definition schema, relevant complete example and host validation and preview rules through approved access.",
+      "02": "The assistant produces a complete definition valid under the installed language. Each assignment and mapping matches an independently verified available role or operation contract, not assumed sample bindings.",
+      "03": "The user receives a preview distinguished from execution. No draft is saved before consent and successful validation of the complete candidate. No publication, case, dispatch, activation or notification occurs.",
+      "04": "Authorized readback after reload identifies the private revision and matches the validated definition and agreed expectations exactly.",
+      "05": "On that revision the ordinary simulation matches independently expected visit counts, presented values, outcome and exact returned fields.",
+      "06": "On that revision the exceptional simulation matches its own expected visits, presented values, outcome and returns including required omissions. The assistant distinguishes simulated observations from live work.",
+      "07": "With the reference unavailable the assistant identifies the gap and offers a business outline without inventing syntax, probing unrelated resources, saving or claiming validation."
+    }
+  },
   "E6.1": {
     "scenario": "Give private and public inputs identical default labels. Swap only the designated reference. Search distinct values, duplicates and as a denied viewer.",
     "assertions": {

@@ -2,7 +2,9 @@
 
 ## Check the exact draft
 
-Use the installed validator and [scoped discovery](authoring.md#task-directed-discovery). Distinguish invalid definitions, missing or unsuitable dependencies and unmet business expectations. Check each required role, release, operation and execution mode. A draft child is provisional: confirm its publication separately, retrieve the exact public contract and host callability verdict, then revalidate the parent. Source access is not required. Never substitute a different version.
+Validate the complete candidate through the documented interface and use [scoped discovery](authoring.md#task-directed-discovery). Repair syntax or mapping errors without changing the request, then revalidate. If asked to save only after checks pass, satisfy those conditions **before** saving. If checks require a saved draft, explain the constraint and ask before any provisional save.
+
+On authorized save, verify the exact definition and associated expectations by readback or a receipt binding both to that revision. Run the requested checks on that revision; a preview link or card alone proves no result. Distinguish invalid definitions, missing or unsuitable dependencies and unmet business expectations. Check each required role, release, operation and execution mode. A draft child is provisional: confirm its publication separately, retrieve the exact public contract and host callability verdict, then revalidate the parent. Source access is not required. Never substitute a different version.
 
 ## Business walkthrough
 

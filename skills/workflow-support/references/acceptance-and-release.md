@@ -30,6 +30,14 @@ Where authorized, exercise the installed producer and corrector with supported, 
 
 **E7–8 · Integration and recovery.** Exercise [native facilities](optional-facilities.md#prove-the-integration) separately, including a host limited to manual review. Interrupt after provider acceptance but before local receipt, not just between polls. Compare invocation, effect and transition counts. Prove [recovery](web-and-workers.md) or visible uncertainty without speculative replay. Apply [history contradictions](conformance-inventory.md#history-contradictions) and native approval, result, join and actor mutations on detached copies alongside genuine intermediate histories. Never alter live evidence.
 
+### Cold-start authoring
+
+**E5.8** is a Phase VI requirement for conversational authoring, not the optional demonstration. Use the real installed assistant with authorized model access and effective ON. Respect OFF and cost limits; record blocked or explicitly excluded coverage, never substitute a scripted answer for authoring proof. Keep paid calls separately authorized: the repeatable command verifies evidence bound to the tested build, installed references, model and policy rather than silently replaying them.
+
+The independent writer fixes a new business request and predicted observations before seeing the candidate. Use an available transformation and human review where supported. Start with no prior conversation, drafts or publications. Supply no JSON, tool names, internal identifiers, example pointers or coaching. Score the first proposal separately from any repairs. Repeat the missing-reference control in isolation without cached content.
+
+Verify [reference delivery](../SKILL.md#authoring-references) from actual retrieval or supplied context, not file presence. Compare authorized validation input, diagnostics, stored revision, simulation observations, user-visible claims and independent effect counts. Check both paths even when a preview renders. A hand-written definition, edited candidate or manually supplied solution cannot pass.
+
 ## Developer walkthrough with the production skill
 
 In VI use the actual installed client and an approved participant or isolated harness. In VII offer a guided version. If absent record unavailable; continue native tests. Record environment, releases, calls, coaching and results. Compare what the user sees with engine decisions and independently observed business outcomes. Installation approval is not authority for any business effect.
