@@ -32,4 +32,9 @@ If uncertain, retain the original intent, record `outcome_unknown` where defined
 
 Monitor heartbeat, oldest pending work, expired claims, blocked pins, uncertain outcomes and delivery failures. Distinguish normal waiting from intervention. Restrict diagnostics to authorized operators and use existing alerting.
 
+For each operation identify the last durable fact before each possible interruption and the next permitted action. Prefer a single atomic commit for local changes where possible. Never assume that commit covers a separate provider. Demonstrate these distinctions through installed controls:
+
+- **Reserved vs launched:** protect ownership before the first worker action, including general host controls. Contrast proven non-launch with an accepted request whose reply was lost. Race authorized recovery on the original intent; fence late results from the expired owner. A missing target is not evidence of permission denial.
+- **Dispatch vs receipt:** keep the audience eligible while withdrawing alert dispatch authority, then restore it. Check unrelated work, retirement of obsolete alerts and one delivery per eligible pending destination or a visible blocker. Test recipient loss separately. Optional failure must not undo a decision; required failure stays visible until every required delivery is reconciled.
+
 With isolated providers, race claims, revoke dispatch rights, test distinct identities and inject crashes after acceptance but before receipt for launches and deliveries. Exercise malformed and late results, obsolete reminders and branch-local uncertainty. Interrupt child work after start and again after completion. Compare with uninterrupted execution: one child, one acceptance, one resulting review and unchanged counters. Repeat after human reset; refuse old reviews and results.

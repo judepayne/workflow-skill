@@ -46,6 +46,8 @@ Each effect needs its **own** human confirmation. This does not require two clic
 
 ## Prove it
 
+Trace protected information from its source through every permitted reuse. Prefer an authorized reference and a fresh view over copying evidence into general conversation history. With distinct synthetic markers and a permitted control, withdraw access before reuse and separately during a delayed response. Inspect actual model inputs (including summaries), retained files, streamed output, saved replies and reopened views where present. Distinguish an earlier authorized disclosure from a new one after withdrawal. A clean final screen alone is not proof.
+
 On each enabled surface delay successful start and review preparation responses. Try editing A to B before the response arrives. Block the edit or invalidate the proposal; compare confirmed values with independent authorized readback. When preview and saving share a turn, verify the visible receipt identifies the saved revision, including after reload.
 
 First demonstrate a complete ON journey without a JSON transfer: conversational draft → rendered preview → confirmed publication and receipt → separately confirmed start and receipt → authorized evidence comparison → explicit review decision and receipt → status. In OFF mode verify the corresponding handoffs. Record the initial and final effective settings. A working button in isolation is not a completed journey.

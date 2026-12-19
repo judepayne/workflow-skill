@@ -29,10 +29,10 @@ The agent will explore the codebase, outline its approach and ask you key questi
 - **Host prerequisites:** Authentication, authorization, skill discovery, tool calling, web forms, durable storage.
 - **For automation:** Background jobs, service identities, versioned skills.
 - **Reused when available:** App registration, human notifications, connector operations, event delivery, skill authoring.
-- **For full verification:** Separate acceptance-test writing and final review, using approved fresh sessions or qualified people.
+- **For full verification:** Independent acceptance-test writing and review, using approved fresh sessions or qualified people.
 
 ## Testing combinations
 
-The implementer writes unit, [conformance](skills/workflow-support/references/conformance-inventory.md) and regression tests. A [separate test writer](skills/workflow-support/references/independent-review.md) defines expected business results before seeing the implementation, then builds acceptance tests. A fresh reviewer challenges both. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records tested combinations and gaps.
+The implementer demonstrates each prescribed journey as it is built, alongside unit, [conformance](skills/workflow-support/references/conformance-inventory.md) and regression tests. A [separate writer](skills/workflow-support/references/independent-review.md) predicts outcomes before seeing the product and builds independent comparisons and additional journeys. A fresh reviewer qualifies the tests before repairs are scored against a frozen suite, then challenges the final installation. The [coverage matrix](skills/workflow-support/references/compositional-testing.md#coverage-matrix) records what was proved and what remains open.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)

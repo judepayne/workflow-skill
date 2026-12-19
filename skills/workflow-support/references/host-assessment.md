@@ -33,6 +33,16 @@ Inspect skills, filters and allowed tools under the active workflow profile. Can
 
 For promotion verify source and audience, independent reviewer eligibility, self-approval refusal, exact evidence binding and separate release and worker rights. Report absent stages and authorized manual alternatives. Do not add an author or governance system by default.
 
+## Agree what can be proved
+
+For each capability put the following in the existing plan before approval. Share the contract, not test answers or a prescribed host API.
+
+- **Policy:** who can perform each action, on what, under which authority? Separate private draft ownership from publication rights. If a different publisher must act, identify the authorized exact-revision handoff. Separate permission to dispatch an alert from recipient eligibility; agree when delivery is optional or mandatory and who resolves a blocker.
+- **Operation:** identify inputs, outcomes, errors, stable identities and allowed state changes. Trace which stages exist between reservation, launch, acceptance and recovery. Identify where authorization changes can intervene, what proves non-launch and what remains unknown. Include indirect processing and delivery of retained information after revocation.
+- **Observation:** name the independent reader or receiver, correlation fields and approved controls for time, restart, competing actions, permission changes and lost replies. Identify the actual consumer of a return. Do not add a forbidden nested call to obtain evidence. Agree the boundaries early enough to prepare independent comparisons without the product.
+
+Distinguish an optional facility, a missing required capability, an unobservable path and a state excluded by design. For example, if local child creation and linkage are atomic, propose rollback, restart and concurrent sibling checks proving one linked child and no lost progress. Demonstrate atomicity; locality alone proves nothing. Record an unavailable uncertainty race separately, never as passed. Agree alternatives or exclusions explicitly before relying on them. An installation omission is not a reason to declare a required capability inapplicable.
+
 ## Proposal
 
 Show affected files, adaptations, tests and repeat-run behavior. Separate decisions needed now from later enablement gates and local conventions. Recommend an option and explain its consequence. Request corrections to the map and approval for specific work and effects, naming what stays disabled and why.

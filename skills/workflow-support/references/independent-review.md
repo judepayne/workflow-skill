@@ -1,28 +1,52 @@
-# Separate implementation, acceptance tests and final review
+# Independent acceptance and review
 
-Use three distinct people or agent sessions. The **implementer** owns product code, unit tests, [native conformance](conformance-inventory.md), [host regressions](host-regression.md) and the common command. The **test writer** owns executable business acceptance tests. The **final reviewer** challenges both. Neither author signs off their own work.
+Use three distinct people or agent sessions. Separate **driving the installed application** from **deciding whether its behaviour is correct**. Neither author signs off their work.
+
+| Role | Owns |
+|---|---|
+| Implementer | Product, native checks, [host regressions](host-regression.md), repeatable installed E journeys, raw observations and common command. |
+| Independent test writer | E predictions, executable comparisons, independent readbacks and controls; complete [C interactions](compositional-testing.md#three-layers). |
+| Fresh reviewer | Independent I challenges, test qualification, implementation review and final verdicts. |
 
 ## Arrange before work
 
-Agree roles, tools, allowed effects, time and cost limits, dependencies, isolated workspaces and disposable stores with the developer. Specify mandatory independent reruns and evidence-only checks. Prefer fresh capable coding agents, Medium or higher, High for final review where available. A qualified human or coordinator-provided session can fill either independent role. Request coordinator deliverables rather than launching duplicates. Supply only approved material, not credentials, prior conversations, private reasoning or other assessments. No further delegation, real effects, metered or external calls by default.
+Agree roles, isolation, approved materials, tools, dependencies, disposable stores, effects, time and cost limits. Name mandatory reruns and evidence-only checks. Prefer fresh capable coding agents, Medium or higher, High for review where available. Qualified people or coordinator-provided sessions can fill the roles. Request coordinator deliverables rather than launching duplicates. No credentials, private sessions, hidden reasoning, other assessments, further delegation, real effects, metered or external calls by default.
 
-## V · Test writer
+## Design before candidate access
 
-1. **Design before seeing the solution.** After approval, supply the unchanged host, host instructions, skills, agreed interfaces, business requirements, exclusions and synthetic test limits. Work alongside implementation if isolated. Before access to candidate code, tests, outputs or findings, record a versioned plan for every [E assertion](../assets/acceptance.json) and [C interaction](compositional-testing.md#three-layers): actor, stimulus, expected result or refusal, controls and independent observation point. Resolve ambiguous requirements with the developer, not by watching the product.
-2. **Implement the tests.** Now connect them to installed interfaces in a separate checkout. Change only acceptance tests and fixtures. Adapt selectors and setup, not expected behavior. Record contract discrepancies; require explicit agreement for changed expectations and retain the original. Deliver runnable tests, matrix and reproduction instructions for integration without rewriting by the implementer.
-3. **Prove the business result.** If a reviewer rejects A and B then approves C, check the consumer actually receives C. Neither `finished` nor the engine’s predicted return proves it. Use the [acceptance procedure](acceptance-and-release.md#review-and-repair-pass). Keep expectations independent of product helpers.
+Supply only the unchanged host, project guidance, skills, approved scope, [interfaces and observations](host-assessment.md#agree-what-can-be-proved), risks and exclusions. Work in isolation alongside implementation.
 
-## VI · Final reviewer
+1. **Writer:** freeze versioned predictions for each [E assertion](../assets/acceptance.json), required variant and selected C interaction: actor, stimulus, expected outcome or refusal, working control and independent observation. Resolve ambiguities with the developer, not by watching the product. Prepare synthetic inputs, comparisons, evidence checks and independent receivers now, without waiting for the build.
+2. **Reviewer:** independently freeze I challenges and expectations against E. Reveal only C scenario descriptions, not predictions, tests or results. Record overlaps and freeze replacements. Unreplaced overlaps are reruns, not fresh coverage. Keep I private until exercised.
+3. **Implementer:** demonstrate the approved behaviour through installed interfaces. Keep journey setup and actions reusable, separate from comparisons. Preserve raw observations, not just pass flags. Do not request the writer's predictions or challenges to guide implementation.
 
-1. With only the pre-solution materials, freeze initial [I challenges](compositional-testing.md#three-layers) and expected results against the known E suite.
-2. Reveal only C scenario descriptions, not tests, results or implementation. Record overlaps and freeze replacements before candidate access. Unreplaced overlaps count as reruns, not fresh coverage.
-3. Now provide frozen source including new files, tests, build identity, baseline, commands and evidence. Inspect without editing the candidate.
+## Connect once
 
-- **Test quality:** for every E, C and regression check, trace stimulus → installed path → independent observation. Would the comparison fail for the wrong value, actor, timing, refusal cause or effect count? Try safe counterexamples. Check omissions and isolation.
-- **Implementation:** trace a decision through preview, confirmation, commit and history. Look for competing rule implementations. Run fresh challenges and agreed reruns, compare regressions to baseline and reconcile confirmations with durable records and receiver effects. For agreed evidence-only checks inspect original build-linked records; do not claim reruns.
+Freeze the first product including new files. Identify the accompanying journey drivers separately so a test fix cannot change the product under review. Give the writer a separate copy and setup instructions, not builder verdicts as expected results. The writer owns the executable acceptance tests and may change only their tests and fixtures. Reuse an installed journey where sound; independently control stimuli, inspect actual requests and read authoritative results. Add a separate probe where the driver hides or preselects the answer. Never rely solely on builder summaries, product predictions or test adapters that implement business behaviour.
 
-Give separate verdicts for proof quality and product behavior. Report per ID expected versus observed, locator, reproduction, impact and limitations. Distinguish incomplete proof from a reproduced defect.
+For example, drive rejection of A and B then approval of C once. Independently read what the consumer received and compare with the predicted C. A terminal label, the stored proposal and the engine’s predicted return are not that observation.
 
-## Repairs and limits
+Integrate the writer's tests unchanged. Run the agreed checks for diagnosis, without scoring repairs. Keep deferred live checks open, not simulated. Give the reviewer frozen source, test sources, predictions, [coverage matrix](compositional-testing.md#coverage-matrix), baseline, commands and build-linked evidence. The reviewer may run isolated probes, never edit the candidate.
 
-Send failures to the responsible author. Preserve reproductions, repeat VI on the repaired build and independently recheck changed proof and behavior. Resolve disputes by evidence. If independence is compromised, declined or unavailable, disclose it and use documented self-review for limited handover. Missing required work, interruption or silence is not approval.
+## Qualify the tests
+
+Before scoring repairs, the reviewer checks every required variant, including regressions and obligations outside E. Keep **test adequacy** separate from **product result**.
+
+- **Reached:** did the right actor and input reach the named installed boundary at the intended time? A setup failure cannot establish a downstream result.
+- **Discriminating:** would the comparison detect a plausible wrong value, actor, timing, cause or count? Try detached counterexamples for each comparison mechanism and high-risk contrast. A refusal needs an otherwise working control: changing the visit while varying authority proves neither cause in isolation.
+- **Independent:** trace actual observations to the authorized source, including receiver effects. Compare to frozen predictions, not another rendering of the same answer. Inspect visual and interaction evidence against the specification, not just presence of a capture.
+- **Attributable:** distinguish a product discrepancy from a faulty test, absent facility, missing permission or ambiguous requirement. Reproduce disputed findings. Missing proof is neither a pass nor by itself a product failure.
+
+A qualified test may **pass or fail**. A correctly observed refusal of a required operation can fail that requirement while leaving later checks blocked. Mark unqualified comparisons and unexercised paths explicitly; retain all IDs and gaps. Never require a green product to qualify a test or count an unqualified result as product progress.
+
+Return test defects to their owners for correction against the same product. Independently recheck them. Qualify previously blocked checks when reachable, recording first coverage rather than a repair gain. Freeze the executable suite (drivers, fixtures, controls, comparisons, aggregation and run settings) separately from the product and predictions. Record identities and baseline results for that combination. Preserve the original run. Unresolved required coverage blocks sign-off, not work on independently established defects.
+
+## Repair and final review
+
+- **Product defect:** the implementer reproduces, adds a native regression and repairs the product without editing frozen tests. Run the reproduction, affected checks and dependent journeys on fresh data. The reviewer checks affected behaviour and a fresh variation. Widen checks when impact is uncertain. Intermediate runs are not release evidence.
+- **Proof change:** recall the writer only for reviewer-confirmed test defects or missing proof. The owning author corrects the affected component separately. Version changes, preserve old results and independently requalify changed checks and dependants. Compare old and new suites on the same product where safe; otherwise mark the break in comparability. Establish a new baseline before claiming repair gains. Expectation or scope changes require explicit developer agreement. Never silently drop variants.
+- **Blocked:** identify the missing decision, access, facility or observation and its owner. Resume when that prerequisite changes. Do not repeatedly rewrite tests for the same blocker.
+
+On the final frozen candidate run the [full command](acceptance-and-release.md#review-and-repair-pass). Independently rerun agreed checks and I challenges, reconcile earlier findings and inspect evidence-only records without claiming reruns. Trace preview → confirmation → commit → history and actual effects. Check competing rule implementations, permission changes, startup and regressions. Reuse unchanged design assessments only with traceable identities, never execution results from another candidate.
+
+Report per-ID expected and observed results, locator, reproduction, impact and limits. Separate proof quality, product behaviour, host regression and live evidence. New findings reopen the affected work and require final verification again. Compromised independence, interruption or missing required proof permits limited handover only.

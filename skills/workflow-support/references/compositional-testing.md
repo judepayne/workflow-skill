@@ -4,7 +4,7 @@ Choose consequential combinations, not every permutation. In II agree the risks,
 
 ## Three layers
 
-- **E — prescribed.** The writer implements the [manifest](../assets/acceptance.json). The implementer runs the complementary [native suites](conformance-inventory.md), including supplied traces.
+- **E — prescribed.** The implementer builds reusable drivers for [prescribed journeys](../assets/acceptance.json) alongside the [native suites](conformance-inventory.md). Reserve blind and separately authorized exercises for their agreed gates. The writer independently defines and implements the acceptance comparisons, readbacks and controls. Reuse actions, not verdicts.
 - **C — acceptance-test writer.** Add a test for each selected risk E leaves open, including at least one new combination where features interact. Change the graph, dependency or timing, not just labels. Retain reproducible tests for VI.
 - **I — final reviewer.** Follow the [staged challenge freeze](independent-review.md) before candidate access. Challenge each mandatory risk where feasible; disclose prior exposure and gaps.
 
@@ -14,4 +14,6 @@ For parallel work, reverse completion order and restart between contributions. C
 
 ## Coverage matrix
 
-One row per variant or omitted risk: **ID/layer · risk · order or fault · expected contrast · actual and evidence link · verdict or gap**. Keep layers separate. Preserve failures as regressions and recheck repairs with a fresh variation.
+Use one host-owned matrix from planning through handover. Start with **requirement reference and layer · variant or omitted risk · applicability and authority · planned demonstration and independent observation · owner**. Link mandatory checks without E IDs by their source section, including channel, screen, monitor and renderer checks. Do not duplicate the specification or count these as extra E passes.
+
+Keep blind predictions and challenges separate until their [independence gates](independent-review.md#design-before-candidate-access) are met. Then link the frozen expectations, actual evidence, test qualification, product verdict and any remaining gap per variant. Retain layer, product and suite identities. Report newly proved coverage separately from corrected tests and actual product repairs.
