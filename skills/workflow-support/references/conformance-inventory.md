@@ -67,7 +67,7 @@ Run the four `composition` cases through the same handlers as single features, w
 - **Parallel:** validate the parent against its exact child. `child` completes the outstanding research call via both agent results and advances through `check_evidence`; `research` and `finance` approve their respective reviews. Follow `order`, restart immediately after `child` and compare both branch states, exact child outcome and values, `expected_research_data`, unchanged `expected_parent_data`, accepted ledger, producer and group visit. The review and child result must survive sibling progress. After joining, compare `expected_final.results` with the join record and verify retained history, counts, unchanged parent data and final state.
 - **Agent decision:** apply the two template edits to a fresh copy for each row. Execute search, then `check_match` once. Check `next` and the search visit as producer; call extract once only on the positive route. Compare terminal outcome and exact returned values. The decision visit is not the search visit. Replay must not look for a child call.
 
-These are prescribed controls, not a substitute for [independently generated interactions](independent-review.md#three-layers).
+These are prescribed controls, not a substitute for [independent challenges](independent-review.md#browser-first).
 
 ## External work
 
