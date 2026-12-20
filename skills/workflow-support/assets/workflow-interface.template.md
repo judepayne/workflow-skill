@@ -38,7 +38,7 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 - Evidence: <list vs detail vs offer vs restricted history, model-visible vs human-only, redactions and release attribution; distinguish absent, restricted and unknown>
 - Confirmation: <actual trusted controls, offer renewal, exact payload and identity, expiry, conflicts, deduplication and receipt lookup; a digest prefix is not full identity>
 - Step status: <authorized per-visit activity and exceptions, safe reasons, observation time and freshness, unsupported telemetry, refresh and recovery readback>
-- Navigation: <actual app, monitor, preview, forms, maps and links; where to obtain authorized actions, consequences, counts and recorded decisions>
+- Navigation: <actual app, monitor, preview, forms and links; how to open the exact draft or pre-start publication map and pinned case history, obtain authorized comparisons for returning reviews, actions, consequences, counts and recorded decisions>
 
 ## Authoring and verification
 
@@ -71,7 +71,7 @@ For each give the approved locator, scope, status, limits and safe fallback.
 
 ## Operations
 
-Inventory discovery, source, drafts, validation, preview, verification, publication, starts, activation, monitoring, offers, decisions, child operations and recovery. Identify worker-only operations. For each supported operation give its actual name and contract; for unavailable operations state the blocker, not an invented invocation.
+Inventory discovery, source, drafts, validation, preview, verification, publication, process projection (access, version binding and restricted responses), starts, activation, monitoring, offers, decisions, child operations and recovery. Identify worker-only operations. For each supported operation give its actual name and contract; for unavailable operations state the blocker, not an invented invocation.
 
 ### <Actual operation name>
 

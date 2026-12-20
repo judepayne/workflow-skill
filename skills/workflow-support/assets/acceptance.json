@@ -189,7 +189,10 @@
       "05": "A first review with equal source fields makes no previous-review or unchanged claim.",
       "06": "An unchanged comparison identifies a genuine preceding review and its offered value.",
       "07": "A changed comparison shows the preceding offer and current value in the correct order.",
-      "08": "After navigation and reload, the same visit-specific distinctions survive on active and finished cases."
+      "08": "After navigation and reload, the same visit-specific distinctions survive on active and finished cases.",
+      "09": "Repeat a split parallel review after revision. Each returning reviewer sees their authorized previous and current proposals together at decision and confirmation. Compare to the preceding committed review’s offer, not current storage. Contrast a competing uncommitted offer with distinct evidence. Fresh fields and decisions; no sibling evidence.",
+      "10": "Keep a previous receipt open through a fresh review. The old success cannot be mistaken for completion of the new task. Both visits remain distinguishable on authorized receipt lookup.",
+      "11": "Withhold prior evidence on return, including during delayed delivery. No previous value, inferred equality, older visible substitute or private context leaks. Required evidence unavailable prevents action. Contrast an authorized viewer and a different group reusing the same lane names."
     }
   },
   "E5.8": {
@@ -226,6 +229,16 @@
       "06": "Contrast an overdue review, business rejection, invalid unrelated delivery and a failed alert with step failure. Contrast missing telemetry with verified monitoring interruption: only the latter establishes a blocker, neither a negative result nor an uncertain dispatch.",
       "07": "Compare the child ledger with the map across intended start, confirmed outstanding child, completion awaiting acceptance and parent acceptance: neutral, child wait, neutral, completed visit. Inspect intermediate stages only where observable.",
       "08": "Where conditions overlap, unresolved effect uncertainty masks a failed attempt, and a confirmed unresolved failure masks a blocker. Resolve each independently and verify the next applicable condition; never clear uncertainty by expiry."
+    }
+  },
+  "E5.11": {
+    "scenario": "Follow a version from draft outline to publication. Publish a newer version, explicitly select and start the older one, then compare its running case and completed history. Include parallel work, an exclusive choice, a return and a restricted viewer. Inspect workspace and authorized chat on wide and narrow screens.",
+    "assertions": {
+      "01": "Before start and through confirmation the selected version has a readable static map with responsibilities, alternatives and outcomes, no execution annotations. Draft, sample run and real case are distinguishable. Viewing does not start work.",
+      "02": "The case uses the same visual language, preserves its pinned version and shows actual visits and decisions. Responsibility remains legible in one consistent colour, independently of status; attribution matches authorized evidence.",
+      "03": "At a Choice the selected arrow and emphasized connector appear only after commitment. Follow the actual route and distinguish untaken exits without relying on colour. Each parallel lane connects to both fork and join even when stacked.",
+      "04": "A business user can identify the action, consequence, decision reason where permitted, and final result without decoding internal syntax or identifiers. Verify exact values, required disclosures and authorized technical readback remain intact.",
+      "05": "Contrast start or monitor access without source rights and a revoked view. Inspect payloads as well as visible and accessible text: no hidden rules, evidence or identities disclosed by maps or explanations. Include a restricted decision otherwise inferable from arrows, untaken exits, downstream destinations or counts."
     }
   },
   "E6.1": {

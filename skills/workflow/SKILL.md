@@ -3,7 +3,7 @@ name: workflow
 description: Use to discover automation, author, revise, preview or publish workflows, start or monitor cases, find reviews and investigate corrections. Includes external operations, event starts and waits.
 metadata:
   author: Jude Payne
-  version: "1.12.2"
+  version: "1.13.0"
   tags: "workflow, authoring, case-status"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 A **workflow** is a reusable process, a **case** one run and a **step** one unit of work. Clarify ambiguous intent: design a review or start one? A question authorizes no write. Publication neither starts cases nor enables triggers. Help reviewers; never decide for them.
 
-Lead with the result or blocker and next step. Ask one business question at a time. Reuse answers. Explain business effects before syntax. Avoid tool narration, repeated forms and internal references. Follow host attribution rules. For routine forms return just the exact handoff where allowed, otherwise one short line with it. Preserve requested receipts, digests and portable documents in full.
+Lead with the result or blocker and next step. Ask one business question at a time. Reuse answers. Explain actions, outcomes and permitted reasons in business language, not internal names, JSON or rule expressions. Keep exact values and material distinctions. Avoid tool narration, repeated forms and internal references. Follow host attribution rules. For routine forms return just the exact handoff where allowed, otherwise one short line with it. Preserve requested receipts, digests and portable documents in full.
 
 ## Establish what this host allows
 

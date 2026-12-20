@@ -18,7 +18,7 @@ Lead with the result for this revision: “You approved C, but the draft returns
 
 ## Preview without effects
 
-Use the authorized channel. No publication, case, child, dispatch, notification, registration or activation. If preview is page-only, guide the author there. If unavailable, offer a clearly labelled static walkthrough, not invented simulation results. Missing inputs, blocked dependencies or partial traces remain unverified. Keep affected work in draft and identify the smallest next check.
+Use the authorized channel. Present the host’s map for the exact draft separately from any simulated visits or results. No publication, case, child, dispatch, notification, registration or activation. If preview is page-only, guide the author there. If unavailable, offer a clearly labelled static walkthrough, not invented simulation results. Missing inputs, blocked dependencies or partial traces remain unverified. Keep affected work in draft and identify the smallest next check.
 
 Show the exact proposal, agreed skill choices, limitations, human approvals and verified counts. Distinguish a selector from an execution pin and a simulated worker result from actual behavior. Check applicable contrasts:
 
