@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.17.0"
+  version: "1.18.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -52,8 +52,8 @@ The implementer builds [host-native tests and interaction checks](references/ind
 ## VI. Evaluate, repair and rerun
 
 1. **Independent review.** The reviewer conducts [browser walkthroughs first](references/independent-review.md#browser-first), then [inspects code and qualifies tests](references/independent-review.md#qualify-the-tests). Record the baseline before scoring repairs.
-2. **Repair.** Reproduce, add regressions and recheck affected paths against that suite. Follow the [change rules](references/independent-review.md#repair-and-final-review); stop and report unresolved prerequisites rather than repeating unchanged investigations.
-3. **Final verification.** Run the full command and independent review on the same final candidate, including [host regressions](references/host-regression.md), challenges, screen evidence and separately authorized [cold-start authoring](references/acceptance-and-release.md#cold-start-authoring). Return new defects to repair. Without both parts of independent review, give limited handover only.
+2. **Repair only as needed.** Follow the [checkpoint and stopping rules](references/independent-review.md#repair-and-final-review): at most two consolidated repair rounds, each followed by fresh independent review. Track changes from the initial implementation.
+3. **Final verification.** Run the full command and independent review on the same final candidate, including [host regressions](references/host-regression.md), challenges, screen evidence and separately authorized [cold-start authoring](references/acceptance-and-release.md#cold-start-authoring). Stop as soon as a checkpoint meets final verification. If the budget is exhausted with outstanding issues or either part of independent review is missing, give limited handover and ask for developer direction.
 
 ## VII. Hand over
 

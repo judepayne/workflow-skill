@@ -4,7 +4,7 @@
 
 ## Arrange before work
 
-Agree roles, isolation, approved materials, tools, dependencies, disposable stores, effects, time and cost limits. Name mandatory reruns and evidence-only checks. Prefer a fresh frontier coding agent with browser access and High reasoning where available, or a qualified independent person. Use a coordinator-provided session rather than launching duplicates. No credentials, private sessions, hidden reasoning, other assessments, further delegation, real effects, metered or external calls by default. Disclose prior exposure; if independence or required access is missing, report the limitation and arrange fresh coverage before sign-off.
+Agree roles, isolation, approved materials, tools, dependencies, disposable stores, effects, time and cost limits. Agree the [repair limit and stopping conditions](#repair-and-final-review), mandatory reruns and evidence-only checks. Prefer a fresh frontier coding agent with browser access and High reasoning where available, or a qualified independent person. Use a coordinator-provided session rather than launching duplicates. No credentials, private sessions, hidden reasoning, other assessments, further delegation, real effects, metered or external calls by default. Disclose prior exposure; if independence or required access is missing, report the limitation and arrange fresh coverage before sign-off.
 
 ## Coverage matrix
 
@@ -51,8 +51,20 @@ Return one prioritized report to the implementer: requirement, expected versus o
 
 ## Repair and final review
 
-- **Product:** reproduce confirmed issues, add focused regressions and repair without changing frozen expectations. Run the reproduction, affected checks and dependent journeys on fresh data. Reviewer independently checks affected behaviour and a fresh variation. Widen checks when impact is uncertain.
+**Two repair rounds maximum, not a target.** A round is one consolidated handback from review to the implementer for changes, ending with a newly frozen candidate. Count product and test corrections together, not per ticket. Development before the first freeze and read-only investigation are not repair rounds. A smaller approved budget takes precedence.
+
+| Frozen checkpoint | Independent review | Next decision |
+|---|---|---|
+| Initial implementation | Walk through the installed product, inspect architecture and tests, qualify evidence and record the baseline. | If needed, send one prioritized report for repair 1. |
+| After repair 1 | Check fixes, consequential changes and regressions; challenge with fresh variations. | If needed, consolidate outstanding and new findings for repair 2. |
+| After repair 2 | Perform final verification and reconcile all findings. | Stop and report. No automatic third repair. |
+
+At each checkpoint use a fresh reviewer session in the same role. Follow [browser first](#browser-first), then [code and test inspection](#qualify-the-tests). Reveal prior reports only after the first encounter; then explicitly reproduce earlier findings. Prioritize correctness, authority, recovery, required behaviour and the ability to make informed decisions. Record cosmetic preferences separately; do not spend a round on them or dismiss accessibility or disclosure failures as cosmetic.
+
+- **Product:** reproduce confirmed issues, add focused regressions and repair without changing frozen expectations. Run the reproduction, affected checks and dependent journeys on fresh data. Widen checks when impact is uncertain.
 - **Proof:** implementer corrects test defects separately against the same product. Preserve originals and version changes. Independently requalify changed checks and dependants. Compare old and new on the same product where safe; otherwise report broken comparability. Require developer agreement for expectation or scope changes. Never silently drop a variant.
 - **Blocked:** name the missing decision, access, facility or observation and owner. Resume when it changes. New coverage is not a repair gain. Score repairs only against comparable, qualified baselines.
 
-On the same final frozen build run the [full command](acceptance-and-release.md#review-and-repair-pass) and obtain fresh independent review, browser first. Repeat agreed checks and private challenges, reconcile earlier findings and inspect evidence-only records without claiming reruns. A fresh session fills the same reviewer role; give it prior reports only after first encounter. Reuse traceable unchanged design assessments, never execution results from another build. Intermediate checks are not release evidence. New findings reopen affected work and require final verification again. Incomplete required evidence or compromised independence permits limited handover only.
+**Measure convergence.** Preserve each reached checkpoint in the [same coverage record](#coverage-matrix), with product, suite and evidence identities. Compare with the preceding checkpoint and the initial baseline. Distinguish verified fixes, persistent defects, regressions of previously passing behaviour, newly discovered defects, newly demonstrated coverage and proof corrections. Keep untested and blocked items visible. Do not infer improvement from pass totals or classify a newly exposed defect as a regression without comparable earlier evidence.
+
+**Final verification and early stop.** Any checkpoint review may serve as final if complete. On that same frozen build run the [full command](acceptance-and-release.md#review-and-repair-pass), repeat agreed checks and private challenges, reconcile findings and inspect evidence-only records without claiming reruns. Reuse traceable unchanged design assessments, never execution results from another build. A targeted recheck alone is insufficient. Stop early once all sign-off conditions hold; do not add a redundant review. A material finding during verification may use only a remaining authorized round, followed by verification on the new build. At the limit, or if blocked, give limited handover with unresolved risks, evidence gaps and recommended next steps. Ask the developer for direction before further work; never reset the count or grant sign-off for exhausted budget.

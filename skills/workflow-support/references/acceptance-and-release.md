@@ -8,7 +8,7 @@ Build one repeatable host command incrementally. Copy the [E1–E8 manifest](../
 
 - For **each assertion and variant** (order, channel, identity, adapter) capture full ID such as `E1.3.06`, build, run, test locator, expected value, independently observed actual, verdict and evidence. Several assertions may share a journey, not a result. Observe returns, stored evidence and receiver effects directly. A declaration, screenshot, success marker or unrelated refusal proves none of these. Compare the entire case on refusal. Use authorized readers without extending production access.
 - Recompute comparisons from retained observations and frozen expectations; never trust a stored pass flag. Fail on missing, skipped, stale, duplicate, interrupted, unqualified, failed or unevidenced required results. Demonstrate rejection with disposable negative controls, including a wrong observation retaining a success flag. Distinguish pass, fail, partial, blocked, not run and pre-agreed exclusion with reason. Verify safe refusal for blocked features. No empty scenario passes; no passing variant masks another.
-- [Freeze the tests](independent-review.md#construction-and-self-review) and [qualify the evidence](independent-review.md#qualify-the-tests) before scoring repairs. Preserve failures, reproduce, add regressions and repair. Rerun reproductions and the full command on the final build. Keep [host regression](host-regression.md) and [final review verdicts](independent-review.md) separate. No full sign-off with incomplete required evidence, missing independent checks or unresolved correctness or authorization defects.
+- [Freeze the tests](independent-review.md#construction-and-self-review) and [qualify the evidence](independent-review.md#qualify-the-tests) before scoring repairs. Follow the [bounded repair and final verification rules](independent-review.md#repair-and-final-review). Keep [host regression](host-regression.md) and [final review verdicts](independent-review.md) separate. No full sign-off with incomplete required evidence, missing independent checks or unresolved correctness or authorization defects.
 
 ## Installed journeys
 
@@ -55,7 +55,7 @@ Stop at unsupported boundaries. Preserve base, draft, brief and outstanding deci
 
 ## Developer report of partial results
 
-Before offering a demo, tell the developer **What remains unproved**, even after a green run. Separate confirmed defects, incomplete proof and agreed exclusions. Give consequences, IDs, evidence and next investigation. Reconcile earlier findings against this candidate. Separate model checks, storage, browser, simulated integration, interactive use, unattended exact-release execution and recovery. Identify substitutions, coaching, settings and target versus stand-in. Supply commands and the complete evidence matrix.
+Before offering a demo, tell the developer **What remains unproved**, even after a green run. Separate confirmed defects, incomplete proof and agreed exclusions. Give consequences, IDs, evidence and next investigation. Include the [checkpoint comparison](independent-review.md#repair-and-final-review) and reconcile earlier findings against this candidate. Separate model checks, storage, browser, simulated integration, interactive use, unattended exact-release execution and recovery. Identify substitutions, coaching, settings and target versus stand-in. Supply commands and the complete evidence matrix.
 
 ## Operator handover
 
