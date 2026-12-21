@@ -10,7 +10,7 @@ The implementer during construction and the independent reviewer during first en
 
 ## Browser evidence
 
-Include the [visual comparison](#visual-fidelity) alongside the following checks.
+Include the [visual comparison](#visual-fidelity) alongside the following checks. Save a new draft while another is selected; release a delayed old refresh and check the receipt, route, next edit and readback belong together. Contrast distinct terminal steps without returned values. On a losing submission followed by authority loss verify a safe explanation survives removal of private data.
 
 Apply [PR-25 visual semantics](../principles/PR-25.md) and [PR-26 review context](../principles/PR-26.md). Compare the [screen contract](../requirements/screens.md) with the actual next action, business reference, responsible role and destination before and after navigation. At each visible fork check the label and symbol together: **Choice** for one route, **Parallel** for all lanes. Verify the distinction on wide and stacked layouts and in the accessible reading order. Follow each selected exit to its node and each parallel lane to its join. Distinguish a previous receipt from new work without interpreting technical diagnostics.
 
@@ -22,4 +22,4 @@ Run [E5.4 and E5.9–11](../../assets/acceptance.json) and the following checks.
 
 Compare eligible reviewer and observer lists, actions and permitted history. Test identical proposals, short supported searches, multiple eligible steps, restricted children, hidden later-page cases, direct links and revocation. Inspect responses and accessibility tree for leakage. Check each filter, selection and scroll through refresh, back and a colleague’s decision, including departure from the filter.
 
-Exercise initial and returning reviews with changed and equal proposals on separate visits, blank new feedback, cancelled edits, competing submissions, lost replies and a finished exception. Inspect bypassed and later choices reaching the same outcome. Check the route changes only after commitment. Publish another version and verify the older case still shows its own route. Screenshots alone cannot establish motion, submission, keyboard behaviour or durable effects.
+Exercise initial and returning reviews with multiple read-only fields, changed and equal proposals on separate visits, blank new feedback, cancelled edits, competing submissions, lost replies and a finished exception. Inspect bypassed and later choices reaching the same outcome. Check the route changes only after commitment. Publish another version and verify the older case still shows its own route. Screenshots alone cannot establish motion, submission, keyboard behaviour or durable effects.

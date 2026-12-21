@@ -21,7 +21,7 @@ For example, if required recovery is absent, the implementation is incomplete. I
 
 ## Interaction checks
 
-Apply [PR-29 interactions](../principles/PR-29.md). These contrasts apply during construction and independent assessment. Follow each requirement to its actual consumer. Keep an explicit gap where authority or facilities prevent observation.
+Apply [PR-29 interactions](../principles/PR-29.md). These contrasts apply during construction and independent assessment. They are a minimum, not a closed list. For each consequential operation derive a combined test from the actual invariant at risk. Keep working and single-condition controls. Check both what must not happen and what must remain true after interruption, recovery or changed authority. Follow each requirement to its actual consumer. Keep an explicit gap where authority or facilities prevent observation.
 
 | Interaction | Contrast to prove |
 |---|---|
@@ -35,7 +35,7 @@ Apply [PR-29 interactions](../principles/PR-29.md). These contrasts apply during
 
 ## Qualify observations
 
-Apply [PR-28 discriminating checks](../principles/PR-28.md). Challenge the extraction and comparison stages separately. On detached copies retain an apparent success while changing one consequential fact: wrong executor, visit or value, missing or extra launch, unrelated event delivery, incorrect accessible actor or wrong caller result identity. Require the corresponding check to reject the substitution for that reason, not only a broken file digest. Keep genuine records as positive controls.
+Apply [PR-28 discriminating checks](../principles/PR-28.md). Challenge the extraction and comparison stages separately. On detached copies retain an apparent success while changing one consequential fact: wrong executor, visit or value, missing or extra launch, unrelated event delivery, incorrect accessible actor or wrong caller result identity. Require the corresponding check to reject the substitution for that reason, not only a broken file digest. Keep genuine records as positive controls. Compare the accepted values, executor, release and original intent independently on recovery as well as ordinary completion. Also vary linked copies together to expose comparisons relying only on mutual agreement.
 
 For every required variant, including obligations outside E, keep **test adequacy** separate from **product result**:
 

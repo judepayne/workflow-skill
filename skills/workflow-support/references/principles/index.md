@@ -26,6 +26,7 @@ Use the index to identify relevant guidance. Open individual files as needed, no
 
 ## Execution and recovery
 - [PR-16 — Preserve immutable versions, identities and provenance](PR-16.md)
+- [PR-33 — Preserve established facts across changes of context](PR-33.md)
 - [PR-17 — Commit related business changes atomically](PR-17.md)
 - [PR-18 — Design external effects for interruption and recovery](PR-18.md)
 - [PR-19 — Enforce execution ownership at the effect boundary](PR-19.md)

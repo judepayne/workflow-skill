@@ -92,6 +92,8 @@ Apply [PR-16 provenance](../principles/PR-16.md) and [PR-26 previous versus curr
 
 For each returning review use the immutable offer behind the **immediately preceding committed review** of that decision, never an expired, superseded or losing offer. Establish the exact values by verified field lineage or a trusted snapshot of that commitment. Match the case, pinned definition, logical step and group/branch across ordered visits, including a fresh parallel round. Verify each offer against its own producing visit and attempt. Reused lane names, equal values, matching labels or a prior receipt alone establish no relationship. Across steps require an explicit link. Do not substitute the latest edit, current case data, another lane, an older visible visit or another reviewer’s private evidence.
 
+Establish which fields represent the reviewed subject from verified form bindings or an explicit host mapping, including multi-field offers and different review steps. Check this during authoring. Resolve ambiguities with the author before relying on a comparison; never infer correspondence from position or matching values.
+
 Reauthorize prior and current evidence separately for this viewer, action and channel, including at confirmation, reload and delayed delivery. Compare authorized values exactly. Distinguish first visit, comparable, missing and restricted context without revealing hidden facts. Never claim equality from missing or redacted values. If required decision evidence cannot be shown, withhold the action. Bind the comparison to the [trusted offer](channels.md#trusted-interactions); never carry over consent. This is a host projection, not a new workflow field, permission or automatic snapshot write.
 
 ## Operational status

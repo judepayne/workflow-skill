@@ -4,7 +4,7 @@ Register shared jobs once. Use [approved host facilities](optional-facilities.md
 
 ## Durable dispatch
 
-Apply [PR-18 interruption and recovery](../principles/PR-18.md) and [PR-19 ownership at dispatch](../principles/PR-19.md).
+Apply [PR-18 interruption and recovery](../principles/PR-18.md) and [PR-19 ownership at dispatch](../principles/PR-19.md). Before a nontransactional invocation, durably distinguish possible dispatch from proven non-launch. Once invocation can have occurred, neither an exception class, local rollback, missing receipt nor lease expiry establishes non-launch. Reclaim and operator recovery must respect that same boundary.
 
 1. Commit an intent with the case change. Bind stable identity to case, visit, group, branch, attempt and operation. Save target, arguments, exact release where applicable, delegation and recovery context. Index pending work. Do not lock independent branches while waiting.
 2. Claim conditionally with a bounded lease. Protect ownership from reservation, including general host controls. At dispatch recheck current ownership, pending visit, approved identity, operation and resource rights. Fence expired holders from initiating effects, saving receipts or advancing work. A lease check before a pause is insufficient: serialize handoff with dispatch or enforce fencing at the receiving boundary. Where an earlier send could still arrive, require receiver deduplication or equivalent protection before reissuing; otherwise preserve uncertainty.
@@ -45,6 +45,8 @@ Apply [PR-09 failure isolation](../principles/PR-09.md). Observe [native constra
 - **Consume:** use shared handlers, not a process per wait. Resolve start or resume by trusted registration, never payload-supplied case, actor or destination. Verify authority, contract, occurrence, freshness and scope. Commit the consumer key, evidence and effect atomically or through recoverable idempotency before acknowledgement. Recover prior receipts after crashes. Give invalid deliveries a safe disposition rather than looping. Keep eligible consumers independent.
 
 ## Human notifications
+
+Apply [PR-33 established facts](../principles/PR-33.md). Retain unresolved mandatory destinations independently of the currently eligible audience. Withhold unauthorised sends without losing the blocker or recovery path. Close each obligation only by receipt or authorised disposition, including explicit retirement of obsolete work.
 
 Use durable dispatch for assignments, reminders and escalations. Key each delivery by visit, purpose, scheduled time and destination. Query engine schedules across root and branches. Recheck pending attempt, time, dispatch authority and current eligible audience separately. Default to one delivery per approved shared destination, or per explicitly approved recipient. Respect preferences. Minimize content; reauthorize when links open.
 

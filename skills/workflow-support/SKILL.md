@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.24.0"
+  version: "1.25.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -38,7 +38,7 @@ Implementer: update the plan. Wait for [explicit developer approval](references/
 
 ## V. Implement and demonstrate
 
-Implementer: follow [construction milestones](references/process/implementation.md). Establish the unchanged baseline before edits. Build the first complete human journey early. Check the [working visual prototype](references/process/implementation.md#working-visual-prototype) before extending the renderer across surfaces. Complete workspace, conversation, workers and authoring. Review architecture, implementation correctness and completeness, test quality and test completeness. Close feasible gaps, run the full builder command and freeze the candidate, tests and evidence separately. Hand off safe user instructions without findings.
+Implementer: follow [construction milestones](references/process/implementation.md). Establish the unchanged baseline before edits. Analyse invariants, changing facts, interruption and recovery before each implementation milestone. Build the first complete human journey early. Check the [working visual prototype](references/process/implementation.md#working-visual-prototype) before extending the renderer across surfaces. Complete workspace, conversation, workers and authoring. Review architecture, implementation correctness and completeness, test quality and test completeness. Close feasible gaps, run the full builder command and freeze the candidate, tests and evidence separately. Hand off safe user instructions without findings.
 
 ## VI. Review and repair
 
