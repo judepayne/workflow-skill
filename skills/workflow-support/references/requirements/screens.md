@@ -25,6 +25,7 @@ During assessment open each desktop and phone illustration at full size. These s
 | Both active | [1100](../../assets/parallel-active-1100.png) | [390](../../assets/parallel-active-390.png) | One current step per active lane |
 | One complete | [1100](../../assets/parallel-1100.png) | [390](../../assets/parallel-390.png) | Private appendix rework, unchanged payment details |
 | Workflows | [1100](../../assets/definitions-1100.png) | [390](../../assets/definitions-390.png) | Draft preview, publication and separate start |
+| Chat history | [1100](../../assets/chat-history-1100.png) | [390](../../assets/chat-history-390.png) | Approval, request for changes and unsubmitted proposal |
 | Chat | [1100](../../assets/chat-1100.png) | [390](../../assets/chat-390.png) | Confirmation with the published map, edit and cancel |
 
 Read local UI and accessibility guidance. Trace an authenticated list/detail route and maintained form to the actual layout, controls, styles, required-field errors, keyboard and focus handling. Cite these sources, map the regions below to an annotated proposal and identify deviations before approval. If guidance conflicts with practice or no precedent exists, ask the developer. Reuse one renderer, not a new framework or per-workflow components, routes or CSS.
@@ -105,6 +106,28 @@ Show fresh editable fields and action-specific requirements (“Required to reje
 Use verb labels and [bound confirmation](channels.md#open-is-not-confirm). Show subject, choice, relevant values, entered reason and engine-proposed consequence together. Preserve exact numbers, significant spaces and line breaks through receipt. State next actor **and** action or final outcome on form, confirmation and receipt. Show exhaustion, unsupported routes and uncertain alternatives conditionally. Confirm only a branch’s contribution; explain how the parent decides later. Flag conflicting labels in preview; never rewrite them to promise an outcome. Omit empty groups and avoid redundant clicks.
 
 Replace committed controls with the authorized receipt identifying the decision and visit. Scope “No longer waiting on you” to that completed work. When a fresh task appears, move old success to history or clearly separate and label it as previous. Never imply the new task is complete, even on live refresh. Keep permitted proof of submission distinct from current case access; do not imply retry.
+
+## Conversation history
+
+Make each [historical entry](channels.md#open-is-not-confirm) understandable before opening a receipt, including actions taken through chat controls without a typed message. Show the permitted workflow, distinguishing case reference, review or attempt where relevant, action, time and recorded consequence or feedback. Keep current work separate. Apply [PR-24](../principles/PR-24.md) and [PR-26](../principles/PR-26.md).
+
+Examples for an authorised viewer, as recorded at the time:
+
+> **Client name review · Willow Ltd — Case 42**\
+> Approved the proposed legal name · Review 2\
+> Both teams had approved the name.\
+> 20 Dec 2026, 23:50 UTC · View receipt
+
+> **Expense description · Case 63**\
+> Requested changes · Review 1\
+> “Please include the destination.”\
+> 20 Dec 2026, 23:49 UTC · View receipt
+
+> **Client name review · North Trading — Case 57**\
+> Approval proposed but not submitted.\
+> 20 Dec 2026, 23:48 UTC
+
+Only mention both approvals if the recorded evidence already established both. Never turn one contribution into a group result. An unsubmitted proposal has no decision receipt; a missing response alone does not prove non-submission. Recheck disclosure before showing any detail, including names and reasons.
 
 ## Workflows tab
 
