@@ -1,0 +1,27 @@
+# Consultation and agreement
+
+## Developer consultation
+
+Offer to walk through decisions individually or present recommended settings with exceptions. Respect prior choices. Explain observed conventions; ask only about material unknowns, one at a time, with an example, options, consequence and recommendation. Separate decisions needed now from later enablement and reversible local details.
+
+Ask early whether a fresh independent reviewer can use the installed browser first, then inspect the code and the implementer's tests. Explain [roles and limits](#arrange-before-work), available mechanisms, models, reasoning, access, retention, isolation, cost and limited handover if declined. Ask separately about metered tests.
+
+Resolve functional scope, deferrals, author and publisher roles, searchable references, evidence visibility, service versus represented execution or no workers, activation rights, skill handoffs, recovery and synthetic effects. Ask the [trial question](#ask-then-verify) separately from disclosure and retention. A project yes never grants separate authority. Record delegated decision limits and refer exceptions to the developer. Close with changed plan, affected files, repeat setup, decisions, remaining disabled paths and explicit approvals needed.
+
+## Arrange before work
+
+Agree roles, isolation, approved materials, tools, dependencies, disposable stores, effects, time and cost limits. Agree the [repair limit and stopping conditions](repair-and-handover.md#repair-and-final-review), mandatory reruns and evidence-only checks. Prefer a fresh frontier coding agent with browser access and High reasoning where available, or a qualified independent person. Use a coordinator-provided session rather than launching duplicates. No credentials, private sessions, hidden reasoning, other assessments, further delegation, real effects, metered or external calls by default. Disclose prior exposure; if independence or required access is missing, report the limitation and arrange fresh coverage before sign-off.
+
+## Ask, then verify
+
+At setup and before the first test of each developer trial, show the target environment and current setting or “unknown”. Explain both modes and ask:
+
+> For this environment, do you want conversational workflow assistance ON or OFF?
+
+Wait for an explicit answer. It covers this trial’s stages only. Never ask ordinary users to set policy. The choice grants no access, setting change, notification or unattended execution. If unsupported, identify the gap and agree any narrower test. No silent fallback.
+
+Explain the [channel limits](../requirements/channels.md#channel-policy) before asking. Record the decision separately from permission to change the setting or exercise effects. Agree how to verify it as an ordinary user.
+
+## Approval
+
+Update scope, map, tests, exclusions and role assignments. **Wait for explicit developer approval of the plan, authority, test effects and exit conditions.** Answers can include approval if nothing material changes. Neither a setup request nor mode choice suffices.

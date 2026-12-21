@@ -4,6 +4,8 @@ This is the screen contract for workspace, preview and trusted chat cards. Adapt
 
 ## Business language
 
+Apply [PR-24 business meaning](../principles/PR-24.md).
+
 Across forms, maps, confirmations, results, receipts and activity, let a business user understand what, who, why and what happens next without reading code. Use meaningful labels for roles, actions, outcomes, references, dates and conditions. For example: “Legal requested changes, so the proposal needs revision.” Explain only what authorized evidence establishes; if the reason is restricted, say so without exposing the rule or inventing a cause.
 
 Keep exact business values, required identity, audience, warnings and consequences visible at the decision. Separate authorized technical inspection, source and copyable identifiers from everyday reading. Never require interpreting JSON, hashes, internal keys, guard expressions or route numbers. Plain language changes presentation, not binding, precision, audit records or rights. Use a safe distinguishing reference when labels collide.
@@ -14,14 +16,14 @@ During assessment open each desktop and phone illustration at full size. These s
 
 | View | Desktop | Phone | Compare |
 |---|---|---|---|
-| Published template | [1100](../assets/template-1100.png) | [390](../assets/template-390.png) | Before start: responsibilities and possible routes |
-| Same version, active case | [1100](../assets/revision-1100.png) | [390](../assets/revision-390.png) | Two contributions and one chosen route; then a later returning review confirmation |
-| Cases | [1100](../assets/case-1100.png) | [390](../assets/case-390.png) | Returning review above process and activity |
-| Decision branches | [1100](../assets/dispatch-1100.png) | [390](../assets/dispatch-390.png) | Before and after approval; separate marker examples below |
-| Both active | [1100](../assets/parallel-active-1100.png) | [390](../assets/parallel-active-390.png) | One current step per active lane |
-| One complete | [1100](../assets/parallel-1100.png) | [390](../assets/parallel-390.png) | Private appendix rework, unchanged payment details |
-| Workflows | [1100](../assets/definitions-1100.png) | [390](../assets/definitions-390.png) | Draft preview, publication and separate start |
-| Chat | [1100](../assets/chat-1100.png) | [390](../assets/chat-390.png) | Confirmation with the published map, edit and cancel |
+| Published template | [1100](../../assets/template-1100.png) | [390](../../assets/template-390.png) | Before start: responsibilities and possible routes |
+| Same version, active case | [1100](../../assets/revision-1100.png) | [390](../../assets/revision-390.png) | Two contributions and one chosen route; then a later returning review confirmation |
+| Cases | [1100](../../assets/case-1100.png) | [390](../../assets/case-390.png) | Returning review above process and activity |
+| Decision branches | [1100](../../assets/dispatch-1100.png) | [390](../../assets/dispatch-390.png) | Before and after approval; separate marker examples below |
+| Both active | [1100](../../assets/parallel-active-1100.png) | [390](../../assets/parallel-active-390.png) | One current step per active lane |
+| One complete | [1100](../../assets/parallel-1100.png) | [390](../../assets/parallel-390.png) | Private appendix rework, unchanged payment details |
+| Workflows | [1100](../../assets/definitions-1100.png) | [390](../../assets/definitions-390.png) | Draft preview, publication and separate start |
+| Chat | [1100](../../assets/chat-1100.png) | [390](../../assets/chat-390.png) | Confirmation with the published map, edit and cancel |
 
 Read local UI and accessibility guidance. Trace an authenticated list/detail route and maintained form to the actual layout, controls, styles, required-field errors, keyboard and focus handling. Cite these sources, map the regions below to an annotated proposal and identify deviations before approval. If guidance conflicts with practice or no precedent exists, ask the developer. Reuse one renderer, not a new framework or per-workflow components, routes or CSS.
 
@@ -43,6 +45,8 @@ Wide: 30–35% keyboard-operable list, flexible detail, visible and programmatic
 **Detail order:** reference, version and status → current work and authorized action → entire permitted process → activity. Keep the map immediately below the action through review, preparation, editing, confirmation and receipt, including on phones and below chat cards rather than in assistant prose.
 
 ## Process map
+
+Apply [PR-25 visual semantics](../principles/PR-25.md) and [PR-20 independent contributions](../principles/PR-20.md).
 
 Use one map renderer with two views of the [authorized process](storage-and-operations.md#expose-one-service). Share layout and styling; apply status through host styles (e.g. CSS), never by hiding unauthorized data. Mark restricted or partial views. Provide a keyboard-readable equivalent; colour, icons or a text dump alone cannot replace the diagram.
 
@@ -78,6 +82,8 @@ Markers are noninteractive. Provide an accessible symbol key outside the route. 
 
 ## Decision presentation
 
+Apply [PR-23 authoritative consequences](../principles/PR-23.md) and [PR-26 historical context](../principles/PR-26.md). Distinguish task prose from verified behaviour of the exact operation and release. Surface conflicts in preview and at decision time. Never present a contradicted instruction as the consequence. Withhold confirmation if the effect cannot be accurately explained; do not rewrite immutable definitions.
+
 Render the [trusted offer](channels.md#one-service-two-surfaces) as a labelled region, not another case. Show subject even for identical proposals, team, verified stage, deadline and supplied references. Render field values as text. Use labelled read-only values, not disabled inputs. Preview uses the same renderer with submission disabled.
 
 For reconsideration, identify the fresh review and show the [authorized comparison](storage-and-operations.md#review-context) **at the choice and through confirmation**, not just in history. Put the verified prior and current proposals side by side on desktop, stacked in that order on phones. Make changes clear without obscuring exact values. Say “Unchanged since last review” only for verified equality. Distinguish requested, original research, previous rejection, current proposal and previous feedback. Group the verified pair once at the first paired field, retaining labels and bindings. Preserve the relative order of other fields, read-only before edits. Report missing context safely; a first review makes no previous-value claim.
@@ -94,11 +100,3 @@ Replace committed controls with the authorized receipt identifying the decision 
 - **Preview:** show the [template](#process-map) before saving, on reopening and through confirmation, in chat and workspace. Identify title, version, base, diff and worker mode. Distinguish validity, dependencies and [business checks](storage-and-operations.md#business-verification). Lead with mismatches and link to the visit. Mark stale or incomplete checks. Show sample forms, visits, retry charges and actual simulated returns on ordinary and exceptional paths. Separate sample navigation from disabled submission. Label static outlines. Hide source and internal IDs behind disclosure.
 - **Publish:** show exact version and full copyable content identity or verified host comparison. Display the designated reference or opaque ID and audience in preview and confirmation. Bind publication to the reviewed draft and disclosure choice even if source digest is unchanged. Return ID, version, digest and link.
 - **Start:** select a published version explicitly and show its [template](#process-map). Give typed inputs distinct accessible labels, required indicators and reference audience. Show input summary and first step, separate Start action, then receipt and case link. Show event activation separately with exact scope and version before enabling or disabling. Show safe alert destinations, not service details. Use [channel handoffs and reconciliation](channels.md) rather than blind retries.
-
-## Browser evidence
-
-Run [E5.4 and E5.9–11](../assets/acceptance.json) and the following checks. Measure at least two full cycles under normal motion (mean period within 10% of target); inspect the live shape and accessible name with motion disabled. Record each deviation, capture locator and untested view. Compare the actual reference form and two unrelated workflows at wide and 390 px, reflow at 320 px, supported themes, 200% zoom and keyboard only. Inspect captures, focus return, required errors and associations, labels, contrast, long translations and wrapping. Check loading, no matches, restricted, stale, overdue, blocked, unknown and retryable read errors.
-
-Compare eligible reviewer and observer lists, actions and permitted history. Test identical proposals, short supported searches, multiple eligible steps, restricted children, hidden later-page cases, direct links and revocation. Inspect responses and accessibility tree for leakage. Check each filter, selection and scroll through refresh, back and a colleague’s decision, including departure from the filter.
-
-Exercise initial and returning reviews with changed and equal proposals on separate visits, blank new feedback, cancelled edits, competing submissions, lost replies and a finished exception. Inspect bypassed and later choices reaching the same outcome. Check the route changes only after commitment. Publish another version and verify the older case still shows its own route. Screenshots alone cannot establish motion, submission, keyboard behaviour or durable effects.

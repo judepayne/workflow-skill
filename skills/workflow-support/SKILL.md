@@ -3,66 +3,49 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.18.0"
+  version: "1.19.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
 # Add workflow support to a host
 
-Build once. A second workflow needs only a definition, not another page, job, endpoint or deployment. Use host-native code, identity, storage, UI and operations. Work in development only: no deployment, production migrations, live jobs, real recipients or external business writes. Verify isolation before exercising approved effects.
+Build once. A second workflow needs a definition, not another page, job, endpoint or deployment. Development only: no deployment, production migrations, live jobs, real recipients or external business writes. Verify isolation before exercising approved effects. Stop for developer agreement if authority, scope or risk changes.
 
-Use core for language semantics, the linked feature guides for host behaviour and the acceptance material for proof. Examples never override rules. Surface conflicts before implementing the affected capability.
+## Choose the next reading by role and task
 
-Keep one plan. At each gate report **Proved / Still missing / Next**. Resume after clarification or interruption from the last verified gate, reconciling uncertain effects first. Return to approval if scope, authority or risks change.
+- **Process:** follow the stages below. The implementer owns construction and repeatable tests. The independent reviewer starts at [VI](#vi-review-and-repair) with the approved brief, not the installer’s records.
+- **Principles:** scan the [index](references/principles/index.md) when planning. Open the linked PR files for the decision at hand; do not preload the directory. GOOD and AVOID illustrate reasoning, not new acceptance conditions.
+- **Requirements:** [workflow-core](../workflow-core/SKILL.md) owns language semantics. Host obligations live in [integration](references/requirements/host-integration.md), [validation](references/requirements/validation.md), [shared operations](references/requirements/storage-and-operations.md), [channels](references/requirements/channels.md), [screens](references/requirements/screens.md), [execution](references/requirements/execution-and-recovery.md) and [optional facilities](references/requirements/optional-facilities.md). Resolve conflicts before building the affected capability. Examples never override rules.
+- **Verification:** follow the matching [installed journeys](references/verification/acceptance-and-release.md#installed-journeys) and linked checks as each capability lands. Selective reading does not narrow required coverage. Track it in [one record](references/verification/evidence.md#coverage-matrix).
 
-## I. Discover — read only
+At each gate report **Proved / Still missing / Next**. Resume from the last verified gate after interruption or clarification. Reconcile uncertain effects before proceeding.
 
-Confirm the checkout, project instructions and whether this is the target or a stand-in. Locate [workflow-core](../workflow-core/SKILL.md) 1.11.1 and, for conversational support, [workflow](../workflow/SKILL.md) 1.13.0. Request missing sources. Identify how the installed assistant can retrieve complete references under ordinary author permissions. Follow the [host assessment](references/host-assessment.md), including [optional facilities](references/optional-facilities.md), [channel policy](references/channels.md) and skill authoring. Compare the [screen references](references/screens.md#design-references) with a maintained host form.
+## I. Assess — read only
 
-Separately inventory development tools for [regression checks](references/host-regression.md) and [independent browser and code review](references/independent-review.md). No edits, tests or delegation yet. Cite paths, symbols or supplied contracts. Distinguish verified reuse, proposed additions, blockers and unknowns.
+Implementer: confirm the checkout, project instructions and whether it is the target or a stand-in. Locate core 1.11.1 and, for conversation, [workflow](../workflow/SKILL.md) 1.13.0. Request missing sources. Follow [assessment](references/process/assessment.md), including ordinary author retrieval, effective channel limits, optional facilities and [screen references](references/requirements/screens.md#design-references). Inventory [regression tools](references/verification/host-regression.md) and independent browser and source access. Cite evidence, proposals, blockers and unknowns. No edits, tests or delegation.
 
 ## II. Plan
 
-Propose the complete reusable installation unless asked for less. Include each available optional facility or agree an exclusion. Map [rule ownership](references/storage-and-operations.md#one-engine-many-consumers) and identify shared consumers. Use the [coverage matrix](references/independent-review.md#coverage-matrix) as the testable part of the plan, not a second specification. Link **requirement → host evidence and adaptation → authority → demonstration → independent observation**. Account for the [native suites](references/conformance-inventory.md), every [E assertion](assets/acceptance.json), mandatory checks outside E (including screens), interaction risks and R1–R15. Include affected files, layout, installed client, migrations, recovery, test effects and costs.
-
-Agree which actors, operations, failure points and independent readbacks are available [before building](references/host-assessment.md#agree-what-can-be-proved). Show unresolved choices and blockers. A named interface family alone is not a testable agreement.
+Implementer: [map the complete installation](references/process/assessment.md#plan-the-installation) and agree observable boundaries. Include rule ownership, prerequisites, affected files, risks, proof methods and gaps. Keep one plan.
 
 ## III. Consult
 
-Follow [developer consultation](references/host-assessment.md#developer-consultation). Show the journey, plan and authorization map in conversation. Ask early about the independent reviewer, browser and source access, and costs. Obtain this trial’s explicit [ON/OFF choice](references/channels.md) before implementation or testing. Record decisions separately from approval. Stop here for assessment only.
+Implementer and developer: show the journey, plan and authority map in conversation. Follow [consultation](references/process/consultation.md), including independent review arrangements, costs and the explicit [ON/OFF choice](references/process/consultation.md#ask-then-verify) before testing or implementation. Record decisions separately from approval. Stop here for assessment only.
 
 ## IV. Agree
 
-Update scope, map, tests, exclusions and role assignments. **Wait for explicit developer approval of the plan, authority, test effects and exit conditions.** Answers can include approval if nothing material changes. Neither a setup request nor mode choice suffices.
+Implementer: update the plan. Wait for [explicit developer approval](references/process/consultation.md#approval) of authority, test effects, exclusions and exit conditions. A setup request or mode choice alone is insufficient.
 
-## V. Build and demonstrate each capability
+## V. Implement and demonstrate
 
-Record the approved [unchanged-host baseline](references/host-regression.md) before editing. Then persist the agreed plan, map and evidence links in host documentation. For upgrades inspect existing cases, pins, identities, schedules and ledgers first. Preserve immutable history and local adaptations; prove resumption and rollback or stop.
+Implementer: follow [construction milestones](references/process/implementation.md). Establish the unchanged baseline before edits. Build the first complete human journey early; extend through the workspace, conversation, workers and authoring. Run the full builder command, complete architectural self-review and freeze the candidate, tests and evidence separately. Hand off safe user instructions without findings.
 
-The implementer builds [host-native tests and interaction checks](references/independent-review.md#construction-and-self-review), [one command](references/acceptance-and-release.md#review-and-repair-pass) and installed journeys **alongside the product**. Exercise approved variants as they become available. Reserve independent challenges and separately authorized exercises for their agreed gates; demonstrate the underlying capabilities with different inputs. Record results and gaps. Builder checks are not independent acceptance.
+## VI. Review and repair
 
-1. **Rules.** Prove [one deterministic engine](references/storage-and-operations.md#one-engine-many-consumers) with [native validation](references/validation-procedure.md). Compare complete transitions and unchanged refusals. No runtime dependency on developer skills or fixtures.
-2. **First handoff (E1).** Verify effective [channel policy](references/channels.md) before business tests. Install the client and [authoring references](#authoring-references). Publish the safe host [guide](assets/workflow-interface.template.md) even for partial support; update as capabilities land. Through the installed service demonstrate [discovery](references/storage-and-operations.md#capability-discovery) → draft → effect-free preview and [business verification](references/storage-and-operations.md#business-verification) → confirmed private save → gated publication → separate start → eligible human review, refusal and correction → receipt and reload. Compare the [pre-start template and case](references/screens.md#process-map), [returning review](references/screens.md#decision-presentation), durable history and actual return. Use a human-only path first; defer optional alerts to step 4, not publication checks.
-3. **Workspace and chat.** Reuse the [renderer and monitor](references/screens.md) for a second definition. Apply the [business language rule](references/screens.md#business-language) across surfaces. Check [browser evidence](references/screens.md#browser-evidence) on each enabled surface, including status changes in parallel lanes. Inspect wide and narrow captures against the illustrations; record deviations. Verify revocation at both processing and delivery.
-4. **Execution.** Connect [workers, alerts and external execution](references/web-and-workers.md) through approved [host facilities](references/optional-facilities.md). Demonstrate authorized dispatch, denial, restart and original-intent recovery at each applicable boundary, using independent receiver records. Verify sibling progress and a single join. Compare [step status](references/storage-and-operations.md#operational-status) and permitted reasons to independent operational evidence through restart and recovery.
-5. **Extend authoring.** Recheck discovery, verification and publication across integrated dependencies. Demonstrate a valid but wrong draft blocked from publication and a corrected revision passing unchanged expectations. Verify reference retrieval; tailor only the installed `workflow` copy with verified terminology, guide discovery and navigation. Document the delta; no embedded grants, secrets or test answers.
+Independent reviewer: [browser first, then source and tests](references/process/independent-review.md). Record the initial verdict before scoring repairs. Include private challenges and separately authorised [cold-start authoring](references/verification/acceptance-and-release.md#cold-start-authoring).
 
-**Build gate.** Check normal startup, run the builder checks and complete the [architectural self-review and freeze](references/independent-review.md#construction-and-self-review). Reconcile every planned demonstration, including untested paths. Continue unrelated work around blockers; never claim a missing demonstration.
-
-## VI. Evaluate, repair and rerun
-
-1. **Independent review.** The reviewer conducts [browser walkthroughs first](references/independent-review.md#browser-first), then [inspects code and qualifies tests](references/independent-review.md#qualify-the-tests). Record the baseline before scoring repairs.
-2. **Repair only as needed.** Follow the [checkpoint and stopping rules](references/independent-review.md#repair-and-final-review): at most two consolidated repair rounds, each followed by fresh independent review. Track changes from the initial implementation.
-3. **Final verification.** Run the full command and independent review on the same final candidate, including [host regressions](references/host-regression.md), challenges, screen evidence and separately authorized [cold-start authoring](references/acceptance-and-release.md#cold-start-authoring). Stop as soon as a checkpoint meets final verification. If the budget is exhausted with outstanding issues or either part of independent review is missing, give limited handover and ask for developer direction.
+Implementer and reviewer: follow [checkpoint and stopping rules](references/process/repair-and-handover.md#repair-and-final-review). At most two consolidated repair rounds, each followed by fresh independent review. Require the full command and complete review on the same final candidate, including host regressions and screen evidence. Stop early when all gates hold. Missing independent assurance permits limited handover only.
 
 ## VII. Hand over
 
-Give separate verdicts, the [partial results report](references/acceptance-and-release.md#developer-report-of-partial-results), evidence and operator runbook. Unless declined, offer a [guided demonstration](references/acceptance-and-release.md#developer-walkthrough-with-the-production-skill) in isolation with fresh approval for effects. Watching is optional. Stop after handover or demonstration; do not deploy.
-
-## Authoring references
-
-For conversational authoring, derive the installed reference set from the **same core release as the validator**. Package it with the installed assistant or serve equivalent content through an approved host reference facility. Do not require access to the development checkout or maintain another specification.
-
-- Supply the core `references/` language guides, both schemas, complete `assets/*.template.json` examples and any case examples linked from the guides. Distinguish definitions from case records. Keep the technical index for assistant use, not a required reading list for authors.
-- Index by behaviour in the [host guide](assets/workflow-interface.template.md#identity-and-approved-references). Point the installed skill directly to that index and its lookup method. Adapt paths, links or containers to host restrictions without changing rules or JSON. Keep local operation contracts separate from portable examples.
-- On installation and upgrade, retrieve every indexed item through the assistant’s authorized channel as an ordinary author. Compare complete content against core, accounting for documented packaging changes. Check links, truncation, revision and agreement with installed schemas. Record source, locator and result. Missing or stale material blocks executable authoring, not business discussion.
+Implementer: give [separate verdicts, evidence, remaining gaps and operator instructions](references/process/repair-and-handover.md#developer-report-of-partial-results). Unless declined, offer a [guided demonstration](references/verification/acceptance-and-release.md#developer-walkthrough-with-the-production-skill) in isolation with fresh approval for effects. Watching is optional. Stop after handover or demonstration; do not deploy.

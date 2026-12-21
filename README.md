@@ -18,7 +18,9 @@ A workflow is modelled as a state machine (stored as JSON). Steps in the flow ca
 
 ## Getting Started
 
-The three directories under [`skills/`](skills/) contain Markdown instructions, JSON schemas and examples, test data and static PNG illustrations. No executable scripts, package dependencies or runtime are bundled. The coding agent builds one [workflow engine](skills/workflow-support/references/storage-and-operations.md#one-engine-many-consumers) using your platform’s approved tools. Preview and execution apply the same rules. Authors can check [available capabilities](skills/workflow-support/references/storage-and-operations.md#capability-discovery) and [test a draft against their business expectations](skills/workflow-support/references/storage-and-operations.md#business-verification) without running a real case.
+The three directories under [`skills/`](skills/) contain Markdown instructions, JSON schemas and examples, test data and static PNG illustrations. No executable scripts, package dependencies or runtime are bundled. The coding agent builds one [workflow engine](skills/workflow-support/references/requirements/storage-and-operations.md#one-engine-many-consumers) using your platform’s approved tools. Preview and execution apply the same rules. Authors can check [available capabilities](skills/workflow-support/references/requirements/storage-and-operations.md#capability-discovery) and [test a draft against their business expectations](skills/workflow-support/references/requirements/storage-and-operations.md#business-verification) without running a real case.
+
+Start with the [installation procedure](skills/workflow-support/SKILL.md). It routes each role to the current task, the relevant [engineering principles](skills/workflow-support/references/principles/index.md), [host requirements](skills/workflow-support/references/requirements/host-integration.md) and [verification checks](skills/workflow-support/references/verification/acceptance-and-release.md). Read individual principles as needed.
 
 Open your coding agent in the repo of your agentic platform. Tell the agent, using the workflow-support, workflow-core and workflow skills, please add workflows to my app!
 
@@ -33,6 +35,6 @@ The agent will explore the codebase, outline its approach and ask you key questi
 
 ## Testing combinations
 
-The implementer demonstrates each prescribed journey as it is built, alongside unit, [conformance](skills/workflow-support/references/conformance-inventory.md) and regression tests. The implementer checks architectural consistency and interactions before handover. A [fresh independent reviewer](skills/workflow-support/references/independent-review.md) walks through the installed product in a browser before inspecting the code and tests, then challenges the final installation after repairs. The [coverage matrix](skills/workflow-support/references/independent-review.md#coverage-matrix) records what was proved and what remains open.
+The implementer demonstrates each prescribed journey as it is built, alongside unit, [conformance](skills/workflow-support/references/verification/conformance-inventory.md) and regression tests. The implementer checks architectural consistency and interactions before handover. A [fresh independent reviewer](skills/workflow-support/references/process/independent-review.md) walks through the installed product in a browser before inspecting the code and tests, then challenges the final installation after repairs. The [coverage matrix](skills/workflow-support/references/verification/evidence.md#coverage-matrix) records what was proved and what remains open.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)
