@@ -12,6 +12,8 @@ Give the reviewer the supplied requirements, approved scope, risks, user instruc
 
 Use the real browser as the intended people. Cover agreed [journeys](../verification/acceptance-and-release.md#installed-journeys) and each mandatory interaction risk where feasible, including novel challenges. Follow work across distinct identities, confirmation, reload, return and recovery. Perform the [business readability check](../verification/browser.md#browser-evidence) before consulting technical details. Record how you distinguished similar cases and understood the task, changed values, consequence and actual outcome. Inspect [screen evidence](../verification/browser.md#browser-evidence), including fresh captures and keyboard, narrow, accessibility and motion behaviour. Use browser automation or disposable helpers adaptively; do not require particular selectors, request sequences or wording unless contractual. Never substitute direct calls for a claimed UI action.
 
+Before seeing builder evidence, independently [compare fresh captures side by side](../verification/browser.md#visual-fidelity) with the supplied designs at each checkpoint. Record your own visual verdict and material differences even if every action works. After source release trace recurring discrepancies to the shared presentation logic and check any claimed exception against the developer’s actual agreement.
+
 Record evidence at checkpoints. If automation breaks, inspect the actual page. Reconcile a possibly submitted action by original receipt or authorized read before another attempt; never blindly replay. Preserve the interruption, isolate affected steps and continue unrelated work safely. Missing evidence is not a pass.
 
 ## Qualify the tests

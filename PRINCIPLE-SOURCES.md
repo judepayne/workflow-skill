@@ -38,3 +38,4 @@ Visual counterexamples in `skills/workflow-support/assets/avoid/` use synthetic 
 | 28 | T19 R2 test qualification: detached executor, extra launch and accessible actor substitutions. |
 | 29 | T19 R1 §§3–4 topic collision and identity switch. |
 | 30 | T19 `FINAL.md` and R0→R1 decisions: 54 of 56 new passes previously partial or not run. |
+| 31 | Trial 20 manual P2, developer-supplied screenshot of Two team review, cropped to the synthetic process region (`decorated-outline`). Compare P0–P2 `parallel-1440` captures, R1 `REPORT.md` §5 and R2 `encounter.md` process fidelity. The renderer used lane borders and treated revisiting a shared destination during traversal as a return. |

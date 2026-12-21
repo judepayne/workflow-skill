@@ -1,6 +1,16 @@
 # Browser checks
 
+## Visual fidelity
+
+The implementer during construction and the independent reviewer during first encounter each open the [matching designs](../requirements/screens.md#design-references) **beside their own captures**. Compare the same region, state and available width, accounting for the host shell. Include the complete diagram from incoming step through shared next work; use overlapping captures if it scrolls. Compare desktop and phone, then check reflow at 320 px. Use the closest structural example for unfamiliar workflows.
+
+1. **Whole view first.** Compare information hierarchy, density, alignment and grouping. Can you find the case, current responsibility, decision and consequence as readily? Check the list, detail, confirmation and chat where enabled. Extra task panels or repeated technical text must not bury the work.
+2. **Trace the lines ([PR-31](../principles/PR-31.md)).** Follow every lane from one fork back to one join without relying on captions. Check both active and one complete. Contrast two routes to the same next step with a true loop. Verify the same relationships in the template, live case and accessible reading order. Reject a decorated list even if all labels, markers and counts are present.
+3. **Record the comparison** in the existing coverage record (reviewer: first encounter notes, then reconcile). Pair reference and capture locators with build, state, width, observed differences, verdict and any explicit developer agreement. For E5.11.06 an unapproved material departure fails; unavailable comparisons remain unproved. Recheck after changes. Screenshot counts, pixel equality and passing functional checks do not establish fidelity.
+
 ## Browser evidence
+
+Include the [visual comparison](#visual-fidelity) alongside the following checks.
 
 Apply [PR-25 visual semantics](../principles/PR-25.md) and [PR-26 review context](../principles/PR-26.md). Compare the [screen contract](../requirements/screens.md) with the actual next action, business reference, responsible role and destination before and after navigation. At each visible fork check the label and symbol together: **Choice** for one route, **Parallel** for all lanes. Verify the distinction on wide and stacked layouts and in the accessible reading order. Follow each selected exit to its node and each parallel lane to its join. Distinguish a previous receipt from new work without interpreting technical diagnostics.
 

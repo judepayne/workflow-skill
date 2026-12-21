@@ -37,6 +37,7 @@ Use the index to identify relevant guidance. Open individual files as needed, no
 - [PR-24 — Present business meaning without sacrificing precision](PR-24.md)
 - [PR-25 — Preserve workflow meaning in every representation](PR-25.md)
 - [PR-26 — Separate historical evidence from current obligations](PR-26.md)
+- [PR-31 — Compose the business process, not the traversal](PR-31.md)
 
 ## Verification
 - [PR-27 — Verify business intent independently of technical validity](PR-27.md)
