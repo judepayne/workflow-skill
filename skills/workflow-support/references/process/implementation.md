@@ -12,7 +12,7 @@ The implementer builds [host-native tests and interaction checks](../verificatio
 
 At each milestone read the linked requirements, follow their PR links for unfamiliar or consequential decisions, then exercise the corresponding [journeys](../verification/acceptance-and-release.md#installed-journeys). For each AVOID example in scope, check the underlying risk rather than copying its inputs.
 
-**Build gate.** Check normal startup, run the builder checks and complete the [architectural self-review and freeze](#construction-and-self-review). Reconcile every planned demonstration, including untested paths. Continue unrelated work around blockers; never claim a missing demonstration.
+**Build gate.** Complete the [self-review](#construction-and-self-review) before freezing. Check normal startup and run the full builder command on the resulting candidate. Reconcile actual results, not only planned demonstrations. If further changes are needed, repeat affected reviews and rerun before freezing.
 
 ## Construction and self-review
 
@@ -20,4 +20,10 @@ Build tests with each capability. Derive expected values and refusals from the c
 
 At the build gate inspect the diff against the [rule ownership plan](../requirements/storage-and-operations.md#one-engine-many-consumers). Trace each consequential decision through all consumers. Look for duplicated rules, bypasses, stale evidence and mismatched identities. For each [interaction](../verification/evidence.md#interaction-checks) identify the enforcing code and check or specific gap. Revisit applicable [principles](../principles/index.md) against actual call paths. In particular, work backwards from each execution refusal to the prerequisite checks at earlier stages. Explain differences in actor, scope or timing; close unintended gaps. Extend the same tests and coverage record, not a second checklist.
 
-Freeze first product including new files, tests, fixtures, run settings, expectations and raw results with separate identities. Supply safe clean setup and user instructions separately from source, test internals, verdicts and known findings.
+At each milestone and before the first freeze, make the [four assessments](../verification/evidence.md#four-assessments) explicit in the existing coverage record:
+
+1. **Implementation correctness and completeness.** Trace each requirement to the installed behaviour, including less common paths. Distinguish absent implementation from incorrect behaviour. Complete missing work and correct defects within scope.
+2. **Test quality.** For each comparison mechanism and high-risk contrast, demonstrate that a genuine control passes and a plausible [detached alteration](../verification/evidence.md#qualify-observations) fails for the intended reason. Repair insensitive checks and preserve both results.
+3. **Test completeness.** Work from required variants back to checks and reached evidence. Write and run missing feasible tests now; a gap entry is not a substitute. For remaining gaps, record the exact obstacle, consequence, owner and next action. Reserve independent and separately authorised work for its agreed gate. Continue unrelated work around blockers.
+
+Freeze the first product including new files, tests, fixtures, run settings, expectations and raw results with separate identities. Supply safe clean setup and user instructions separately from source, test internals, verdicts and known findings.

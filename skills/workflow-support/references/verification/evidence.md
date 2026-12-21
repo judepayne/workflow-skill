@@ -6,6 +6,19 @@ Apply [PR-30 evidence limits](../principles/PR-30.md).
 
 Use one host-owned coverage record keyed by [manifest](../../assets/acceptance.json) assertion IDs and mandatory source references outside E. Include native fixtures, [installed journeys](acceptance-and-release.md#installed-journeys), safety and interaction risks, presentation, channels, live evidence and host regressions. For each record applicability, authority, stimulus, expected result, working control, observable boundary, owner and evidence method. Retain every required variant (including actor, failure point, order and channel). Name meaningful combinations explicitly, not an automatic cross product. Link shared observations only for matching actors, inputs, visits and boundaries. Track architectural alternatives, unavailable experiments and approved substitutes separately. Do not copy the specification into multiple inventories.
 
+## Four assessments
+
+Start from the approved requirements and applicable variants, not the tests that happen to exist. Reconcile the [manifest](../../assets/acceptance.json), [native suites](conformance-inventory.md), [installed journeys](acceptance-and-release.md#installed-journeys), [host regressions](host-regression.md) and mandatory checks outside E, including [screens](browser.md) and [interactions](#interaction-checks). In the [same record](#coverage-matrix), distinguish four judgements for each obligation. Link shared evidence rather than duplicating rows.
+
+| Assessment | What to establish |
+|---|---|
+| Implementation correctness | Does the actual path enforce the rule and produce the intended outcome? Cite the decision, observed result or contradiction. |
+| Implementation completeness | Is every required path implemented and connected for its intended actors and channels, including refusals and recovery? Identify missing or unreachable behaviour. |
+| Test quality | Would the check detect a plausible wrong result for the right reason? [Qualify the observations](#qualify-observations) and link the working and altered controls. |
+| Test completeness | Which required variants have a check, which ran and which reached the intended boundary? Identify omitted, skipped, interrupted and unobserved variants separately. |
+
+For example, if required recovery is absent, the implementation is incomplete. If recovery repeats an accepted operation, it is incorrect. Never testing an interruption after acceptance leaves a coverage gap. A check that accepts two launches instead of one is inadequate even if that run launched only once. Record all applicable findings. Missing proof alone leaves product behaviour unknown; code presence alone does not prove correctness.
+
 ## Interaction checks
 
 Apply [PR-29 interactions](../principles/PR-29.md). These contrasts apply during construction and independent assessment. Follow each requirement to its actual consumer. Keep an explicit gap where authority or facilities prevent observation.
@@ -22,7 +35,7 @@ Apply [PR-29 interactions](../principles/PR-29.md). These contrasts apply during
 
 ## Qualify observations
 
-Apply [PR-28 discriminating checks](../principles/PR-28.md). Challenge the extraction and comparison stages separately. On detached copies retain an apparent success while changing one consequential fact: wrong executor or visit, extra launch, unrelated event delivery, incorrect accessible actor or wrong caller result identity. Require the corresponding check to reject the substitution for that reason, not only a broken file digest. Keep genuine records as positive controls.
+Apply [PR-28 discriminating checks](../principles/PR-28.md). Challenge the extraction and comparison stages separately. On detached copies retain an apparent success while changing one consequential fact: wrong executor, visit or value, missing or extra launch, unrelated event delivery, incorrect accessible actor or wrong caller result identity. Require the corresponding check to reject the substitution for that reason, not only a broken file digest. Keep genuine records as positive controls.
 
 For every required variant, including obligations outside E, keep **test adequacy** separate from **product result**:
 

@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.19.0"
+  version: "1.20.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -38,11 +38,11 @@ Implementer: update the plan. Wait for [explicit developer approval](references/
 
 ## V. Implement and demonstrate
 
-Implementer: follow [construction milestones](references/process/implementation.md). Establish the unchanged baseline before edits. Build the first complete human journey early; extend through the workspace, conversation, workers and authoring. Run the full builder command, complete architectural self-review and freeze the candidate, tests and evidence separately. Hand off safe user instructions without findings.
+Implementer: follow [construction milestones](references/process/implementation.md). Establish the unchanged baseline before edits. Build the first complete human journey early; extend through the workspace, conversation, workers and authoring. Review architecture, implementation correctness and completeness, test quality and test completeness. Close feasible gaps, run the full builder command and freeze the candidate, tests and evidence separately. Hand off safe user instructions without findings.
 
 ## VI. Review and repair
 
-Independent reviewer: [browser first, then source and tests](references/process/independent-review.md). Record the initial verdict before scoring repairs. Include private challenges and separately authorised [cold-start authoring](references/verification/acceptance-and-release.md#cold-start-authoring).
+Independent reviewer: [browser first, then source and tests](references/process/independent-review.md). Independently report the [four assessments](references/verification/evidence.md#four-assessments) at each checkpoint. Record the initial verdict before scoring repairs. Include private challenges and separately authorised [cold-start authoring](references/verification/acceptance-and-release.md#cold-start-authoring).
 
 Implementer and reviewer: follow [checkpoint and stopping rules](references/process/repair-and-handover.md#repair-and-final-review). At most two consolidated repair rounds, each followed by fresh independent review. Require the full command and complete review on the same final candidate, including host regressions and screen evidence. Stop early when all gates hold. Missing independent assurance permits limited handover only.
 
