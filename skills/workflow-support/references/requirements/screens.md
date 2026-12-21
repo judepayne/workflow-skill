@@ -6,9 +6,9 @@ This is the screen contract for workspace, preview and trusted chat cards. Adapt
 
 Apply [PR-24 business meaning](../principles/PR-24.md).
 
-Across forms, maps, confirmations, results, receipts and activity, let a business user understand what, who, why and what happens next without reading code. Use meaningful labels for roles, actions, outcomes, references, dates and conditions. For example: “Legal requested changes, so the proposal needs revision.” Explain only what authorized evidence establishes; if the reason is restricted, say so without exposing the rule or inventing a cause.
+Across lists, forms, maps, confirmations, results, receipts, chat and activity, let a business user understand what, who, why and what happens next without reading code. Use meaningful labels for roles, actions, outcomes, references, dates and conditions. For example: “Legal requested changes, so the proposal needs revision.” Explain only what authorized evidence establishes; if the reason is restricted, say so without exposing the rule or inventing a cause.
 
-Keep exact business values, required identity, audience, warnings and consequences visible at the decision. Separate authorized technical inspection, source and copyable identifiers from everyday reading. Never require interpreting JSON, hashes, internal keys, guard expressions or route numbers. Plain language changes presentation, not binding, precision, audit records or rights. Use a safe distinguishing reference when labels collide.
+Keep exact business values, required identity, audience, warnings and consequences visible at the decision. Keep internal field names, machine conditions and diagnostic identifiers out of routine labels and explanations. Offer exact records, source and copyable identifiers separately through authorized technical disclosure. Never hide a required business value, warning or approval condition there. Never require interpreting JSON, hashes, internal keys, guard expressions or route numbers. Plain language changes presentation, not binding, precision, audit records or rights. Use a safe distinguishing reference when labels collide.
 
 ## Design references
 
@@ -18,6 +18,7 @@ During assessment open each desktop and phone illustration at full size. These s
 |---|---|---|---|
 | Published template | [1100](../../assets/template-1100.png) | [390](../../assets/template-390.png) | Before start: responsibilities and possible routes |
 | Same version, active case | [1100](../../assets/revision-1100.png) | [390](../../assets/revision-390.png) | Two contributions and one chosen route; then a later returning review confirmation |
+| Case list | [1100](../../assets/case-list-1100.png) | [390](../../assets/case-list-390.png) | Same-name cases, different responsibilities and outcomes |
 | Cases | [1100](../../assets/case-1100.png) | [390](../../assets/case-390.png) | Returning review above process and activity |
 | Repeated visits | [1100](../../assets/attempts-1100.png) | [390](../../assets/attempts-390.png) | The same three attempts in process and activity |
 | Decision branches | [1100](../../assets/dispatch-1100.png) | [390](../../assets/dispatch-390.png) | Before and after approval; separate marker examples below |
@@ -33,6 +34,8 @@ Read local UI and accessibility guidance. Trace an authenticated list/detail rou
 Use one [Workflows entry](optional-facilities.md#application-integration), **Workflows** heading and tabs **Workflows**, **Cases** in that order. Call units of work steps. Show environment, simulation status, permitted destinations, alerts and refresh. Keep unrelated conversation lists out of the work area.
 
 Agree relevance beyond the inbox: starters, eligible reviewers, past participants and other monitors can have different rights. Map summary, detail, step labels, actors, decisions, evidence and child links separately. A monitor need not see source or private child records. Opening an overview never claims, decides or launches work.
+
+In every filter, including the list beside an open detail, make the permitted business reference and current task or outcome easy to scan. Where references repeat, add a stable, safe distinguishing case reference. If only an opaque identifier is permitted, keep the permitted work context rather than reducing the row to that identifier. Do not expose private values to make cases easier to distinguish.
 
 - **All:** one row per relevant visible case. Show workflow title, version, safe reference, current step or outcome, responsible role, visible branches, status and due/overdue information. Use the publication’s designated reference and audience, including for children, otherwise an opaque ID. Never infer a reference from field order or type. Apply the same disclosure limits to search, cards, chat and alerts.
 - **Waiting on me:** at least one review actionable now under the same case, entitlement, visit and action checks as submission. Overdue work can qualify. Starting, receiving an alert or having acted previously is insufficient. Show mixed cases here, including other visible waits or blockers.

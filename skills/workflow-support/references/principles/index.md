@@ -1,6 +1,6 @@
 # Engineering principles
 
-Use the index to identify relevant guidance. Open individual files as needed, not the whole directory. GOOD illustrates a design; AVOID describes a failure or a discriminating counterexample. Neither replaces the requirements or acceptance checks.
+Use the index to identify relevant guidance. Open individual files as needed, not the whole directory. GOOD illustrates a design; AVOID describes a failure or a discriminating counterexample. Neither replaces the requirements or acceptance checks. Follow visual links as needed. Images under `assets/avoid/` are cropped counterexamples from synthetic installations, never designs to copy.
 
 ## Architecture
 - [PR-01 — One authority for each business rule](PR-01.md)
