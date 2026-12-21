@@ -2,12 +2,12 @@
 
 <a href="img/museum-loan.svg"><img align="right" width="46%" src="img/museum-loan.svg" alt="Museum loan workflow: an AI agent reads the file, an automatic rule routes missing paperwork to the registrar, and a curator decides whether to approve courier collection."></a>
 
-**Your agentic platform needs workflows! Here are the skills to add them and run them.** Built for multi-user chat applications where people and agents share work across sessions, with human reviews along the way.
+**Your agentic platform needs workflows! Here are the skills to add them and run them.** Built for multi-user chat applications where people and agents share work across sessions, with human reviews along the way. [The existing assistant uses tools; Workflows owns the screens](skills/workflow-support/references/requirements/storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui). No changes to the chat interface.
 
-At **development time**, use [`workflow-support`](skills/workflow-support/SKILL.md) to integrate and test workflows. [`workflow-core`](skills/workflow-core/SKILL.md) defines the language, with schemas, rules and worked examples. For the full integration, we recommend a frontier model that can read the included diagrams. At **runtime**, people use [`workflow`](skills/workflow/SKILL.md) in chat to author workflows, start cases and review steps. The host runs the workflow.
+At **development time**, use [`workflow-support`](skills/workflow-support/SKILL.md) to integrate and test workflows. [`workflow-core`](skills/workflow-core/SKILL.md) defines the language, with schemas, rules and worked examples. For the full integration, we recommend a frontier model that can read the included diagrams. At **runtime**, people use [`workflow`](skills/workflow/SKILL.md) in chat to author workflows and check progress. Workflows presents private forms and decisions. The host runs the workflow.
 
 A workflow is modelled as a state machine (stored as JSON). Steps in the flow can be:
-- Human steps (the workflow skill will generate UI's for you)
+- Human steps (Workflows renders the review form)
 - Agentic steps (an Agentic step maps to a skill. Helpful if your application has a skill-authoring skill!)
 - guards (automatic rules)
 - Other workflows

@@ -3,7 +3,7 @@ name: workflow
 description: Use to discover automation, author, revise, preview or publish workflows, start or monitor cases, find reviews and investigate corrections. Includes external operations, event starts and waits.
 metadata:
   author: Jude Payne
-  version: "1.13.0"
+  version: "1.14.0"
   tags: "workflow, authoring, case-status"
 ---
 
@@ -12,6 +12,8 @@ metadata:
 A **workflow** is a reusable process, a **case** one run and a **step** one unit of work. Clarify ambiguous intent: design a review or start one? A question authorizes no write. Publication neither starts cases nor enables triggers. Help reviewers; never decide for them.
 
 Lead with the result or blocker and next step. Ask one business question at a time. Reuse answers. Explain actions, outcomes and permitted reasons in business language, not internal names, JSON or rule expressions. Keep exact values and material distinctions. Avoid tool narration, repeated forms and internal references. Follow host attribution rules. For routine forms return just the exact handoff where allowed, otherwise one short line with it. Preserve requested receipts, digests and portable documents in full.
+
+Answer in the existing conversation using authorised host tools. For [my work](references/case-operations.md#inspect-or-list), query current cases, not the skill catalogue. Give the permitted answer first; do not substitute a button, mode switch or generic directions. Workflow screens belong in Workflows.
 
 ## Establish what this host allows
 
@@ -37,6 +39,6 @@ Understand the request → check capabilities → set [business expectations](re
 
 ## Before any effect
 
-Use documented controls. If chat cannot act, explain before requesting confirmation and transfer exact content through an approved handoff. Check matching receipts or current records before repeating an offer: the user may have acted since your last reply. Never bypass denial.
+Use only existing trusted host confirmation that meets the full contract. If chat cannot act, explain before requesting confirmation and transfer exact content through an approved handoff. Check matching receipts or current records before repeating an offer: the user may have acted since your last reply. Never bypass denial.
 
 Use the host’s confirmation bound to this action and payload, including private saves. Never infer consent from a transcript. Recheck changed offers, versions, permissions or settings. Revalidate edits and obtain fresh consent. Renew expired unsubmitted forms only on request for the resolved subject, without carrying over decisions. After timeout reconcile the original request or report **outcome unknown**. Never blindly retry, create a replacement, send a notification or promise reversal.

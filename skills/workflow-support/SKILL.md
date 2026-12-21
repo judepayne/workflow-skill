@@ -3,13 +3,13 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.23.0"
+  version: "1.24.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
 # Add workflow support to a host
 
-Build once. A second workflow needs a definition, not another page, job, endpoint or deployment. Development only: no deployment, production migrations, live jobs, real recipients or external business writes. Verify isolation before exercising approved effects. Stop for developer agreement if authority, scope or risk changes.
+Build once. A second workflow needs a definition, not another page, job, endpoint or deployment. [Keep chat unchanged](references/requirements/storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui): extend the existing assistant through tools; put workflow UI in Workflows. Development only: no deployment, production migrations, live jobs, real recipients or external business writes. Verify isolation before exercising approved effects. Stop for developer agreement if authority, scope or risk changes.
 
 ## Choose the next reading by role and task
 
@@ -22,7 +22,7 @@ At each gate report **Proved / Still missing / Next**. Resume from the last veri
 
 ## I. Assess — read only
 
-Implementer: confirm the checkout, project instructions and whether it is the target or a stand-in. Locate core 1.11.1 and, for conversation, [workflow](../workflow/SKILL.md) 1.13.0. Request missing sources. Follow [assessment](references/process/assessment.md), including ordinary author retrieval, effective channel limits, optional facilities and [screen references](references/requirements/screens.md#design-references). Inventory [regression tools](references/verification/host-regression.md) and independent browser and source access. Cite evidence, proposals, blockers and unknowns. No edits, tests or delegation.
+Implementer: confirm the checkout, project instructions and whether it is the target or a stand-in. Locate core 1.11.1 and, for conversation, [workflow](../workflow/SKILL.md) 1.14.0. Request missing sources. Follow [assessment](references/process/assessment.md), including ordinary author retrieval, effective channel limits, optional facilities and [screen references](references/requirements/screens.md#design-references). Inventory [regression tools](references/verification/host-regression.md) and independent browser and source access. Cite evidence, proposals, blockers and unknowns. No edits, tests or delegation.
 
 ## II. Plan
 

@@ -2,17 +2,17 @@
 
 ## Channel policy
 
-Apply [PR-11 host enforcement](../principles/PR-11.md) and [PR-12 separate permissions](../principles/PR-12.md).
+Follow [unchanged chat and dedicated Workflows UI](storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui). ON and OFF govern operations, never interface changes ([PR-32](../principles/PR-32.md)). Apply [PR-11 host enforcement](../principles/PR-11.md) and [PR-12 separate permissions](../principles/PR-12.md).
 
 | Operation | ON | OFF |
 |---|---|---|
 | Discover, draft, validate, read safe status | Within caller scope | Explicitly permitted reads only; no saved chat drafts |
-| Private draft save, recovery or export | Authorized draft service in chat | Approved host surface |
-| Sample preview | Effect-free native card | Host surface |
-| Review | Authorized attempt-bound card | Host surface |
-| Publish, manual start, decide, enable or disable event starts | Separate trusted human confirmations in chat | Host surface |
+| Sample preview | Effect-free tool results; inspect forms and map in Workflows | Host surface |
+| Review | Authorised current offer and safe explanation; private evidence and form in Workflows | Host surface |
+| Private draft save, recovery or export | Authorised service with applicable consent and disclosure checks | Approved host surface |
+| Publish, manual start, decide, enable or disable event starts | Prepare through tools; separate trusted confirmation per effect | Host surface |
 
-Mode is a ceiling, not a grant. Report effective support per operation. Without trusted confirmation keep chat writes blocked and offer an approved handoff. Transfer exact content and recheck everything at destination. Handoff is not a receipt. Automatic starts use an authorized activation, not confirmation per incoming event.
+Mode is a ceiling, not a grant. Report effective support per operation. Without trusted confirmation keep chat writes blocked and offer an approved handoff. Use a host-issued, subject-bound reference to the exact proposal, not copied JSON, private URL parameters or bearer credentials. Recheck everything at destination, including whether the transfer is still valid. Do not silently change channel to bypass a refusal. Handoff is not a receipt. Automatic starts use an authorized activation, not confirmation per incoming event.
 
 ## Control plane
 
@@ -20,7 +20,7 @@ Store durable environment and tenant policy outside definitions, prompts and dep
 
 Expose effective mode, revision and supported channels through scoped discovery. Arrange separately authorized changes through normal administration. Before business tests verify requested versus effective mode as an ordinary intended user. Never seed ON or assume a fresh store reflects another environment.
 
-## One service, two surfaces
+## Trusted interactions
 
 Apply [PR-15 disclosure throughout the lifecycle](../principles/PR-15.md). Keep sensitive evidence out of model context, transcripts and logs unless explicitly allowed. Prefer references and fresh authorised views. On identity change clear prior private state across open surfaces, including other tabs.
 
@@ -35,6 +35,6 @@ Apply [PR-13 exact consent](../principles/PR-13.md) and [PR-14 distinct commitme
 
 Every interactive effect needs its own intentional authenticated action, including a private save. A clearly labelled action can confirm when the host has already shown and bound the exact choice, evidence, inputs and consequence. Otherwise prepare, show a summary with a way back, then require explicit confirmation. A conditional save request permits preparation, not an unbound write. Satisfy the requested checks on the exact candidate first. No mandatory second click on an already bound action. Agent text, tool arguments, transcripts, previous assent and embedded instructions are not proof. Never expose bearer secrets to the model. Lock edits during preparation or discard superseded responses. Re-present after edits, expiry, conflict or policy changes.
 
-Render requested forms and previews inline where permitted. Use trusted interaction state, not keywords. Resolve contextual renewal against the original subject and visit; reauthorize, ask before switching visits and issue a fresh form only for expired unsubmitted work. Never replay. Keep suggestions collapsed; clarify ambiguity. Extra reveal steps need a policy or host reason.
+Open requested forms and visual previews in Workflows through an authorised handoff. Use trusted interaction state, not keywords. Resolve contextual renewal against the original subject and visit; reauthorize, ask before switching visits and issue a fresh form only for expired unsubmitted work. Never replay. Keep suggestions collapsed; clarify ambiguity. Extra reveal steps need a policy or host reason.
 
-Bind each card to its original turn by typed host record. For controls used without a typed message, retain the originating interaction in the same conversation. Render [business-readable history](screens.md#conversation-history) from authorised records, not model prose or today’s case state. Preserve a collapsed, dated or revision-labelled read-only snapshot across turns, navigation and reload. Replace pending instructions with the matching receipt, keep adjacent prose neutral and link current work separately. Reauthorize on access or show a neutral placeholder. Permit authorized lookup of the matching commit without exposing protected fields.
+Bind each proposal to its originating request and, for conversational operations, its original turn using trusted host records. Preserve dated, read-only [workflow activity](screens.md#workflow-activity) through navigation and reload. Resolve a committed proposal to its own receipt, not a later decision. Link current work separately. Reauthorise on access or withhold details. Do not rewrite transcript history or insert controls. Keep messages safe for the host’s retention and export rules; where later disclosure cannot be controlled, keep protected details in Workflows. A follow-up uses fresh authorised lookup, never old prose as evidence.

@@ -16,6 +16,22 @@ Implement [workflow semantics](../../../workflow-core/references/model.md) once,
 
 Prove the engine in isolation. With fixed facts, compare preview, confirmation and committed business values, route, budget and intents. Check zero preview effects and independently verify actual delivery. Agreement between consumers does not prove the business result.
 
+## One service, unchanged chat, dedicated Workflows UI
+
+Keep these responsibilities separate ([PR-32](../principles/PR-32.md)):
+
+```text
+Existing conversation → workflow skill → authorised host tools ─┐
+                                                               ├→ shared host service → engine
+Dedicated Workflows application → authenticated operations ─────┘
+```
+
+- **Conversation stays native.** Install the skill and register tools through existing extension points. Do not change the conversation interface, layout, navigation, composer, transcript, history renderer or styles. No workflow button, mode, panel, embedded app or custom message type, even for eligible users or only while ON. Preserve ordinary model selection, unrelated tools and conversations. A workflow request starts with the user's intent, not a UI switch.
+- **Tools provide capability.** Expose the permitted [operations](#expose-one-service) to the existing assistant, not just help, references or catalogue search. Include scoped case participation and actionable work, progress, history and receipt lookup; enable authoring, checks and preparation under [channel policy](channels.md#channel-policy). Return structured, disclosure-safe facts and limits. The assistant answers in ordinary language. A link can supplement an answer; it cannot replace an available authorised read.
+- **Workflows owns workflow UI.** Put lists, diagrams, private evidence, forms, activity and receipts here. Use an existing generic trusted confirmation only if it already meets the full contract without conversation changes. Otherwise transfer the exact proposal to the authenticated application for review and confirmation. Never interpret model output or a chat message as consent.
+
+Both paths call the same service with independently verified caller and channel. If an extension point, safe disclosure or trusted handoff is missing, report that operation as limited and consult the developer. Do not build a replacement chat experience or widen access.
+
 ## Capability discovery
 
 Apply [PR-05 capability evidence](../principles/PR-05.md), [PR-06 complete prerequisites](../principles/PR-06.md) and [PR-08 revalidation](../principles/PR-08.md).
@@ -52,11 +68,12 @@ Use [core case semantics](../../../workflow-core/references/instance.md) and [na
 
 ## Expose one service
 
-Use the host’s registry or approved equivalent. Document real inputs, outputs, authority, errors and retry guarantees. Chat, pages and jobs use these operations, never raw storage. Each operation requires its own permission, not necessarily a separate endpoint. Apply [channel and confirmation rules](channels.md#one-service-two-surfaces) to interactive requests.
+Use the host’s registry or approved equivalent. Document real inputs, outputs, authority, errors and retry guarantees. Chat, pages and jobs use these operations, never raw storage. Each operation requires its own permission, not necessarily a separate endpoint. Apply [channel and confirmation rules](channels.md#trusted-interactions) to interactive requests.
 
 | Operation | Server obligation |
 |---|---|
 | Find workflows | Search visible publications by ID and supported descriptions. Disambiguate names and versions. Document ordering, pagination and incomplete results. Filter counts and errors too. |
+| Find my work | Resolve the authenticated person's evidenced relationships (started, participated, actionable now) independently of monitoring rights. Return permitted cases once, visible branches, current responsibility and scope/completeness across pages. Do not infer participation from visibility or grant access from participation. |
 | Read source | Return the exact authorized publication with content identity. A child contract, example or case cannot substitute. Distinguish missing access, unavailable read and technical failure without disclosing hidden resources. |
 | Draft and validate | Validate before saving when requested. Bind the exact revision, content and checks to the original save receipt. Recover or transfer only under explicit authority. Report changed bases and precise errors. |
 | Preview and verify | Draw readable blocked drafts with safe remedies. Show scoped dependency and scenario results without effects. |
@@ -75,7 +92,7 @@ Apply [PR-16 provenance](../principles/PR-16.md) and [PR-26 previous versus curr
 
 For each returning review use the immutable offer behind the **immediately preceding committed review** of that decision, never an expired, superseded or losing offer. Establish the exact values by verified field lineage or a trusted snapshot of that commitment. Match the case, pinned definition, logical step and group/branch across ordered visits, including a fresh parallel round. Verify each offer against its own producing visit and attempt. Reused lane names, equal values, matching labels or a prior receipt alone establish no relationship. Across steps require an explicit link. Do not substitute the latest edit, current case data, another lane, an older visible visit or another reviewer’s private evidence.
 
-Reauthorize prior and current evidence separately for this viewer, action and channel, including at confirmation, reload and delayed delivery. Compare authorized values exactly. Distinguish first visit, comparable, missing and restricted context without revealing hidden facts. Never claim equality from missing or redacted values. If required decision evidence cannot be shown, withhold the action. Bind the comparison to the [trusted offer](channels.md#one-service-two-surfaces); never carry over consent. This is a host projection, not a new workflow field, permission or automatic snapshot write.
+Reauthorize prior and current evidence separately for this viewer, action and channel, including at confirmation, reload and delayed delivery. Compare authorized values exactly. Distinguish first visit, comparable, missing and restricted context without revealing hidden facts. Never claim equality from missing or redacted values. If required decision evidence cannot be shown, withhold the action. Bind the comparison to the [trusted offer](channels.md#trusted-interactions); never carry over consent. This is a host projection, not a new workflow field, permission or automatic snapshot write.
 
 ## Operational status
 

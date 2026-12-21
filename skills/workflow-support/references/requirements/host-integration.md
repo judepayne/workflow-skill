@@ -2,7 +2,7 @@
 
 Apply [PR-03 reusable capabilities](../principles/PR-03.md) and [PR-04 native integration](../principles/PR-04.md).
 
-Provide one reusable installation. Use the host’s authenticated identity, storage, navigation and service conventions. New definitions using supported capabilities must not require application code. Separate the installed client and [safe interface guide](../../assets/workflow-interface.template.md) from developer tools, fixtures, grants and operator instructions. Keep synthetic bindings out of normal startup.
+Follow [one service, unchanged chat, dedicated Workflows UI](storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui). Provide one reusable installation. Use the host’s authenticated identity, storage, navigation and service conventions. New definitions using supported capabilities must not require application code. Separate the installed client and [safe interface guide](../../assets/workflow-interface.template.md) from developer tools, fixtures, grants and operator instructions. Keep synthetic bindings out of normal startup.
 
 ## Facility boundaries
 

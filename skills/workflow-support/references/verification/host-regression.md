@@ -14,7 +14,7 @@ A successful new workflow does not establish that existing functionality still w
 | R8 | Clean install and upgrade on disposable synthetic stores; existing records, active work and recovery survive. |
 | R9 | Authentication, existing profile resolution, resource authorization and denial behaviour. |
 | R10 | Skill catalogue by profile, discovery, loading and execution, including users without workflow access. |
-| R11 | Ordinary chat, persistence, history, model tools and recovery outside Workflows. |
+| R11 | [Unchanged conversation UI](channels.md#ordinary-conversation), ordinary replies, model selection, tools, persistence, history and recovery for workflow-enabled and other users. |
 | R12 | Existing apps, navigation, direct links and accessibility. |
 | R13 | Existing jobs, alerts, connectors and event processing still work independently. |
 | R14 | Dependency, repository security and remaining CI checks under approved conditions. |

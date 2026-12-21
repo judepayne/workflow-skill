@@ -33,7 +33,8 @@ For narrow transformations, distinguish documented behavior, enforced guarantees
 
 ## Channels and evidence
 
-- Conversation: <effective ON/OFF, scope, revision, allowed channels per operation, refresh and approved page handoff>
+- Existing conversation: <effective ON/OFF, scope, revision, refresh, available tools per operation, disclosure limits, existing trusted confirmation or exact Workflows handoff; no new chat controls>
+- My work: <authenticated participation, actionable reviews, authorised status/history and receipt lookup; pagination, completeness, safe links and empty vs unavailable>
 - Case reference: <opaque default, how to select or revise the published input key and audience outside executable JSON, searchable fields, multiple matches, eligibility filters, server-only matching, visible branch and actor details, pagination and refresh>
 - Evidence: <list vs detail vs offer vs restricted history, model-visible vs human-only, redactions and release attribution; distinguish absent, restricted and unknown>
 - Confirmation: <actual trusted controls, offer renewal, exact payload and identity, expiry, conflicts, deduplication and receipt lookup; a digest prefix is not full identity>

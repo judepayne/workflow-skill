@@ -163,10 +163,10 @@
     }
   },
   "E5.2": {
-    "scenario": "Leave one chat offer pending, confirm another. Navigate away and back, send plain text, reload, then edit the subject elsewhere.",
+    "scenario": "Initiate two offers in ordinary conversation. Leave one pending, confirm the other through an existing trusted confirmation or exact Workflows handoff. Navigate away and back, send plain text, reload, then edit the subject elsewhere.",
     "assertions": {
-      "01": "Before the plain turn, returning shows original read-only cards without live pending controls.",
-      "02": "After the turn and reload each card remains on its originating turn; adjacent text does not contradict the matching receipt.",
+      "01": "Before the plain turn, returning shows original read-only workflow activity without live pending controls.",
+      "02": "After the turn and reload each record remains bound to its originating turn; ordinary transcript text does not contradict the matching receipt. No custom transcript UI.",
       "03": "No effect for the pending offer, one for the confirmed offer, no replay.",
       "04": "After the edit, dated or revision-labelled history stays distinct from links to current work.",
       "05": "Renewal produces a distinct offer for the unchanged visit with the old offer invalid and zero effects. After re-entry require reselection."
@@ -195,6 +195,16 @@
       "11": "Withhold prior evidence on return, including during delayed delivery. No previous value, inferred equality, older visible substitute or private context leaks. Required evidence unavailable prevents action. Contrast an authorized viewer and a different group reusing the same lane names."
     }
   },
+  "E5.5": {
+    "scenario": "Ask about current involvement in the ordinary conversation, then ask what needs action. Vary caller and case state, interleave an unrelated message and repeat after a change elsewhere. Compare ON and OFF under the agreed disclosure policy.",
+    "assertions": {
+      "01": "Compared with the unchanged host, no workflow-specific chat controls, styles, transcript components, mode or embedded app. Existing model selection, unrelated conversation, tools and recovery still work.",
+      "02": "Through the actual assistant tool path, compare permitted answers with independent case and task records. Distinguish started, participated, eligible now and merely visible. Show a parallel case once with permitted branches. No writes or invented responsibility.",
+      "03": "Check complete empty, paginated, incomplete, denied and revoked reads. Recheck on follow-up; no stale result, hidden marker or false absence. Where an answer is authorised, directions to a page alone fail.",
+      "04": "Trace a private action to an exact authenticated handoff or existing fully bound confirmation. No effect on opening, no private payload in links, no chat assent as consent. Reject altered, stale and wrong-person transfers; recover the original receipt.",
+      "05": "With separately authorised real inference, an uncoached ordinary question selects the relevant capability and receives a correct, current business answer. Contrast an unrelated message. Scripted calls prove only the tool path; record blocked without authorisation."
+    }
+  },
   "E5.8": {
     "scenario": "Cold-start conversational authoring. In a fresh isolated workspace ask for an unseen workflow with ordinary and exceptional exits, distinct input and reviewed values, and explicit returns. Request preview without saving, then authorize private save only after successful validation and ask to test both exits. Separately withhold a required language reference in a fresh session.",
     "assertions": {
@@ -208,7 +218,7 @@
     }
   },
   "E5.9": {
-    "scenario": "Inspect the installed process on wide and narrow layouts, in the workspace and enabled chat cards. Use two simultaneous human reviews, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow.",
+    "scenario": "Inspect the installed process on wide and narrow layouts, in Workflows directly and after authorised conversational handoff. Use two simultaneous human reviews, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow.",
     "assertions": {
       "01": "Both active lanes simultaneously show a bold current step, accessible current status and a steady solid blue dot. Only the halos pulse; verify change over time, not just a still or element count.",
       "02": "Completing one lane replaces only its current marker with a green tick. The other stays current and pulsing. Finished work has no current or pulsing marker.",
@@ -219,7 +229,7 @@
     }
   },
   "E5.10": {
-    "scenario": "Drive installed operations with controlled evidence and compare independent source records to authorized list, detail, process map and enabled chat. Use wide and narrow views. Cover each supported activity, missing telemetry and exceptional conditions on individual branches. Record unsupported sources explicitly.",
+    "scenario": "Drive installed operations with controlled evidence and compare independent source records to authorized list, detail, process map and permitted conversational status answers. Verify visual markers in Workflows, not in chat. Use wide and narrow views. Cover each supported activity, missing telemetry and exceptional conditions on individual branches. Record unsupported sources explicitly.",
     "assertions": {
       "01": "Current markers match the screen contract in shape, colour, accessible name and measured halo period. Without motion or colour they remain distinguishable. Ordinary steps add no status message. Verify human, queued and running agent, external wait, child wait and neutral presentations where applicable.",
       "02": "Compare independent queue, executor and commit records. Claim, heartbeat or launch receipt alone never shows running. Queue → executing → result awaiting acceptance → committed shows queued → running → neutral → tick when evidenced. Expire queue and executing signals separately: each becomes neutral, never revived by delayed responses. A status read failure alone never asserts an unknown effect.",
@@ -232,7 +242,7 @@
     }
   },
   "E5.11": {
-    "scenario": "Follow a version from draft outline to publication. Publish a newer version, explicitly select and start the older one, then compare its running case and completed history. Include parallel work, an exclusive choice, a return and a restricted viewer. Inspect workspace and authorized chat on wide and narrow screens.",
+    "scenario": "Follow a version from draft outline to publication. Publish a newer version, explicitly select and start the older one, then compare its running case and completed history. Include parallel work, an exclusive choice, a return and a restricted viewer. Inspect Workflows directly and through authorised chat handoffs on wide and narrow screens.",
     "assertions": {
       "01": "Before start and through confirmation the selected version has a readable static map with responsibilities, alternatives and outcomes, no execution annotations. Draft, sample run and real case are distinguishable. Viewing does not start work.",
       "02": "The case uses the same visual language, preserves its pinned version and shows actual visits and decisions. Responsibility remains legible in one consistent colour, independently of status; attribution matches authorized evidence. Repeated operations show matching Attempt 1, Attempt 2 and subsequent numbers in the map and activity wherever counts are permitted.",
@@ -280,7 +290,7 @@
       "02": "A's private unsaved draft and edits are absent on B's workspace and after back navigation.",
       "03": "A's unsent review text and private prefills are absent, including when B independently qualifies for the same task.",
       "04": "Pending start and decision confirmations prepared by A disappear; B cannot continue A's intake as B.",
-      "05": "Private receipts and historical cards belonging only to A are unavailable to B after navigation and reload.",
+      "05": "Private receipts and historical records belonging only to A are unavailable to B after navigation and reload.",
       "06": "Submitting A's prepared requests as B fails for subject mismatch or denied access, with no new case or decision.",
       "07": "The equal-role peer can independently open permitted work without inheriting A's edits or consent.",
       "08": "The differently entitled peer sees only their own authorized actions and no private markers through direct links.",

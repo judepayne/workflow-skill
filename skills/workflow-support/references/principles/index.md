@@ -8,6 +8,7 @@ Use the index to identify relevant guidance. Open individual files as needed, no
 - [PR-03 — Build capabilities, not individual workflows](PR-03.md)
 - [PR-04 — Integrate with the host rather than creating a parallel platform](PR-04.md)
 - [PR-05 — Establish capabilities from evidence, not assumptions](PR-05.md)
+- [PR-32 — Extend the assistant, not the chat interface](PR-32.md)
 
 ## Dependencies and integration
 - [PR-06 — Resolve complete operational prerequisites](PR-06.md)

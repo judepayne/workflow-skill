@@ -1,6 +1,6 @@
 # Workspace and review screens
 
-This is the screen contract for workspace, preview and trusted chat cards. Adapt the host’s components, theme and spacing, not the information hierarchy or behaviour. Use [authorized service projections](storage-and-operations.md#expose-one-service) and [channel controls](channels.md). Never reconstruct business rules in the renderer or send hidden data to the browser.
+This screen contract applies to the dedicated Workflows application, including destinations reached from [unchanged chat](storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui). It does not prescribe new conversation UI. Adapt the host’s components, theme and spacing, not the information hierarchy or behaviour. Use [authorized service projections](storage-and-operations.md#expose-one-service) and [channel controls](channels.md). Never reconstruct business rules in the renderer or send hidden data to the browser.
 
 ## Business language
 
@@ -27,8 +27,8 @@ Open each pair at full size during assessment. Identify material departures in t
 | Both active | [1100](../../assets/parallel-active-1100.png) | [390](../../assets/parallel-active-390.png) | One current step per active lane |
 | One complete | [1100](../../assets/parallel-1100.png) | [390](../../assets/parallel-390.png) | Private appendix rework, unchanged payment details |
 | Workflows | [1100](../../assets/definitions-1100.png) | [390](../../assets/definitions-390.png) | Draft preview, publication and separate start |
-| Chat history | [1100](../../assets/chat-history-1100.png) | [390](../../assets/chat-history-390.png) | Approval, request for changes and unsubmitted proposal |
-| Chat | [1100](../../assets/chat-1100.png) | [390](../../assets/chat-390.png) | Confirmation with the published map, edit and cancel |
+| Workflow activity | [1100](../../assets/activity-1100.png) | [390](../../assets/activity-390.png) | Approval, request for changes and unsubmitted proposal |
+| Start in Workflows | [1100](../../assets/start-1100.png) | [390](../../assets/start-390.png) | Confirmation with the published map, edit and cancel |
 
 Read local UI and accessibility guidance. Trace an authenticated list/detail route and maintained form to the actual layout, controls, styles, required-field errors, keyboard and focus handling. Cite these sources, map the regions below to an annotated proposal and identify deviations before approval. If guidance conflicts with practice or no precedent exists, ask the developer. Reuse one renderer, not a new framework or per-workflow components, routes or CSS.
 
@@ -49,7 +49,7 @@ Filter before counts and pagination. Show scoped counts where known and mark par
 
 Wide: 30–35% keyboard-operable list, flexible detail, visible and programmatic selection. Narrow: list → detail with labelled Back, or expand directly under the selected row, never below unrelated cases. Preserve search, filter, cursor and scroll across selection, refresh, back and review. If a case leaves the filter, remove the row, retain the [authorized receipt](#decision-presentation) for that decision and offer return. Never reset to All or open a different case automatically.
 
-**Detail order:** reference, version and status → current work and authorized action → entire permitted process → activity. Keep the map immediately below the action through review, preparation, editing, confirmation and receipt, including on phones and below chat cards rather than in assistant prose.
+**Detail order:** reference, version and status → current work and authorized action → entire permitted process → activity. Keep the map immediately below the action through review, preparation, editing, confirmation and receipt, including on phones and after a handoff. An assistant summary cannot replace the map.
 
 ## Process map
 
@@ -61,12 +61,12 @@ Show distinct exits to a shared step converging on **one** destination, not a se
 
 Use one map renderer with two views of the [authorized process](storage-and-operations.md#expose-one-service). Share layout and styling; apply status through host styles (e.g. CSS), never by hiding unauthorized data. Mark restricted or partial views. Provide a keyboard-readable equivalent; colour, icons or a text dump alone cannot replace the diagram.
 
-- **Template.** Show the selected version before manual start, through confirmation, in workspace and enabled chat. Use the same outline for the exact draft in preview and publication. Show permitted steps, actions, choices, parallel work, returns and outcomes. Use hollow step nodes; no execution markers, animation, visit counts, timestamps, chosen paths or invented assignments. Distinguish labelled sample runs from the outline and from real cases.
+- **Template.** Show the selected version before manual start, through confirmation in Workflows, including after transfer from chat. Use the same outline for the exact draft in preview and publication. Show permitted steps, actions, choices, parallel work, returns and outcomes. Use hollow step nodes; no execution markers, animation, visit counts, timestamps, chosen paths or invented assignments. Distinguish labelled sample runs from the outline and from real cases.
 - **Case.** Draw the pinned version with actual visits in order, current steps and still-required work. Use recorded choices, never re-evaluate historical guards. At unresolved decisions show alternatives, not a predicted path; resume below a merge only for common work. End each path at its terminal. Never insert bypassed outcomes into the main line or list nodes in depth-first order. Expand recorded visits, not infinite future loops.
 
 ### Visual grammar
 
-Label each visible split **where the lines fork**, on both template and case maps, including narrow screens and chat. Use **Choice** for one route and **Parallel** for all required lanes. Keep the words beside their junction symbols, not just in the preceding step, lane headings, join or key. Convey the same distinction in the accessible reading order.
+Label each visible split **where the lines fork**, on both template and case maps, including narrow screens. Use **Choice** for one route and **Parallel** for all required lanes. Keep the words beside their junction symbols, not just in the preceding step, lane headings, join or key. Convey the same distinction in the accessible reading order.
 
 1. **Responsibility is independent of status.** Under the prominent step title use smaller text in one consistent, contrasting colour per theme (e.g. slate blue) for every actor, without icons or badges. Name the person/team and role, AI agent and skill, workflow engine, service and operation, child workflow, or expected event and source. Show the responsible role on open reviews, not an individual assignee. Name people only for authorized recorded actions. Label simulations and restricted actors. Attached exits inherit the actor unless labelled otherwise. An outcome is not an actor.
 2. **Choice means one route.** Show **Choice** with a small distinct circle (e.g. copper). Connect each alternative with a line and hollow node; label it by business condition or action. On commitment replace the circle with an arrowhead toward the chosen route and emphasize its line. For multiple or stacked exits place the arrow on the selected connector so its destination is clear. Mute unused exits legibly and mark each “Not taken” for this visit only. Preserve distinct actions even at a common destination; draw shared outcomes once. Neither decision nor status marks are controls.
@@ -103,7 +103,7 @@ Markers are noninteractive. Provide an accessible symbol key outside the route. 
 
 Apply [PR-23 authoritative consequences](../principles/PR-23.md) and [PR-26 historical context](../principles/PR-26.md). Distinguish task prose from verified behaviour of the exact operation and release. Surface conflicts in preview and at decision time. Never present a contradicted instruction as the consequence. Withhold confirmation if the effect cannot be accurately explained; do not rewrite immutable definitions.
 
-Render the [trusted offer](channels.md#one-service-two-surfaces) as a labelled region, not another case. Show subject even for identical proposals, team, verified stage, deadline and supplied references. Render field values as text. Use labelled read-only values, not disabled inputs. Preview uses the same renderer with submission disabled.
+Render the [trusted offer](channels.md#trusted-interactions) as a labelled region, not another case. Show subject even for identical proposals, team, verified stage, deadline and supplied references. Render field values as text. Use labelled read-only values, not disabled inputs. Preview uses the same renderer with submission disabled.
 
 For reconsideration, identify the fresh review and show the [authorized comparison](storage-and-operations.md#review-context) **at the choice and through confirmation**, not just in history. Put the verified prior and current proposals side by side on desktop, stacked in that order on phones. Make changes clear without obscuring exact values. Say “Unchanged since last review” only for verified equality. Distinguish requested, original research, previous rejection, current proposal and previous feedback. Group the verified pair once at the first paired field, retaining labels and bindings. Preserve the relative order of other fields, read-only before edits. Report missing context safely; a first review makes no previous-value claim.
 
@@ -113,9 +113,9 @@ Use verb labels and [bound confirmation](channels.md#open-is-not-confirm). Show 
 
 Replace committed controls with the authorized receipt identifying the decision and visit. Scope “No longer waiting on you” to that completed work. When a fresh task appears, move old success to history or clearly separate and label it as previous. Never imply the new task is complete, even on live refresh. Keep permitted proof of submission distinct from current case access; do not imply retry.
 
-## Conversation history
+## Workflow activity
 
-Make each [historical entry](channels.md#open-is-not-confirm) understandable before opening a receipt, including actions taken through chat controls without a typed message. Show the permitted workflow, distinguishing case reference, review or attempt where relevant, action, time and recorded consequence or feedback. Keep current work separate. Apply [PR-24](../principles/PR-24.md) and [PR-26](../principles/PR-26.md).
+Make each [historical entry](channels.md#open-is-not-confirm) understandable before opening a receipt, including actions initiated through the assistant or completed without a typed message. Keep this activity in Workflows, not in a new transcript component. Show the permitted workflow, distinguishing case reference, review or attempt where relevant, action, time and recorded consequence or feedback. Keep current work separate. Apply [PR-24](../principles/PR-24.md) and [PR-26](../principles/PR-26.md).
 
 Examples for an authorised viewer, as recorded at the time:
 
@@ -138,6 +138,6 @@ Only mention both approvals if the recorded evidence already established both. N
 ## Workflows tab
 
 - **Find:** separate drafts and publications. Search phrases and IDs across case, spaces, hyphens and underscores. Show version, lifecycle and authorized open, resume, revise and export controls. Distinguish empty results from failure.
-- **Preview:** show the [template](#process-map) before saving, on reopening and through confirmation, in chat and workspace. Identify title, version, base, diff and worker mode. Distinguish validity, dependencies and [business checks](storage-and-operations.md#business-verification). Lead with mismatches and link to the visit. Mark stale or incomplete checks. Show sample forms, visits, retry charges and actual simulated returns on ordinary and exceptional paths. Separate sample navigation from disabled submission. Label static outlines. Hide source and internal IDs behind disclosure.
+- **Preview:** show the [template](#process-map) before saving, on reopening and through confirmation in Workflows, including after a conversational handoff. Identify title, version, base, diff and worker mode. Distinguish validity, dependencies and [business checks](storage-and-operations.md#business-verification). Lead with mismatches and link to the visit. Mark stale or incomplete checks. Show sample forms, visits, retry charges and actual simulated returns on ordinary and exceptional paths. Separate sample navigation from disabled submission. Label static outlines. Hide source and internal IDs behind disclosure.
 - **Publish:** show exact version and full copyable content identity or verified host comparison. Display the designated reference or opaque ID and audience in preview and confirmation. Bind publication to the reviewed draft and disclosure choice even if source digest is unchanged. Return ID, version, digest and link.
 - **Start:** select a published version explicitly and show its [template](#process-map). Give typed inputs distinct accessible labels, required indicators and reference audience. Show input summary and first step, separate Start action, then receipt and case link. Show event activation separately with exact scope and version before enabling or disabling. Show safe alert destinations, not service details. Use [channel handoffs and reconciliation](channels.md) rather than blind retries.

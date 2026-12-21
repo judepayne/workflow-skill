@@ -4,7 +4,7 @@ Use only for a developer-requested trial in an authorized test environment with 
 
 ## Before the first test
 
-Show the current setting or “unknown”. Explain **ON** (authorized help and human-confirmed actions in chat) and **OFF** (protected work on host pages). Ask:
+Show the current setting or “unknown”. Explain **ON** (authorised tool assistance with trusted confirmation or Workflows handoff) and **OFF** (protected work on host pages). Ask:
 
 > For this environment, do you want conversational workflow assistance ON or OFF?
 
@@ -12,7 +12,7 @@ Wait for the developer. Reuse an explicit setup answer for this same trial only.
 
 ## One case, one step at a time
 
-Use the chosen channel throughout. For **ON**, exercise native chat controls and host-bound confirmation. For **OFF**, direct the signed-in user to the authorized host surface for preview, publication, start, review and protected evidence. Read back permitted receipts and status; never execute a browser-only action through chat. Recheck on policy changes. In either mode, an unverified step stays unverified.
+Respect the chosen policy throughout. For **ON**, begin in ordinary conversation. Ask about current involvement, verify the answer against actual cases, then exercise authoring tools and existing trusted confirmation or the exact handoff to Workflows. Do not switch to a special chat mode. A scripted reply is not evidence of natural-language understanding. For **OFF**, direct the signed-in user to the authorized host surface for preview, publication, start, review and protected evidence. Read back permitted receipts and status; never execute a browser-only action through chat. Recheck on policy changes. In either mode, an unverified step stays unverified.
 
 1. **Draft.** Discover actual roles and worker capabilities. Record expected results for an ordinary case and a correction before drafting a new workflow.
 2. **Validate and preview.** Run the [business walkthrough](preview-and-publication.md#business-walkthrough) against the saved revision. Compare actual sample forms, counts and returns with the agreed expectations. A walkthrough is not a rendered preview. No live effects.
