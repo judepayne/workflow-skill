@@ -19,6 +19,7 @@ During assessment open each desktop and phone illustration at full size. These s
 | Published template | [1100](../../assets/template-1100.png) | [390](../../assets/template-390.png) | Before start: responsibilities and possible routes |
 | Same version, active case | [1100](../../assets/revision-1100.png) | [390](../../assets/revision-390.png) | Two contributions and one chosen route; then a later returning review confirmation |
 | Cases | [1100](../../assets/case-1100.png) | [390](../../assets/case-390.png) | Returning review above process and activity |
+| Repeated visits | [1100](../../assets/attempts-1100.png) | [390](../../assets/attempts-390.png) | The same three attempts in process and activity |
 | Decision branches | [1100](../../assets/dispatch-1100.png) | [390](../../assets/dispatch-390.png) | Before and after approval; separate marker examples below |
 | Both active | [1100](../../assets/parallel-active-1100.png) | [390](../../assets/parallel-active-390.png) | One current step per active lane |
 | One complete | [1100](../../assets/parallel-1100.png) | [390](../../assets/parallel-390.png) | Private appendix rework, unchanged payment details |
@@ -60,7 +61,13 @@ Label each visible split **where the lines fork**, on both template and case map
 1. **Responsibility is independent of status.** Under the prominent step title use smaller text in one consistent, contrasting colour per theme (e.g. slate blue) for every actor, without icons or badges. Name the person/team and role, AI agent and skill, workflow engine, service and operation, child workflow, or expected event and source. Show the responsible role on open reviews, not an individual assignee. Name people only for authorized recorded actions. Label simulations and restricted actors. Attached exits inherit the actor unless labelled otherwise. An outcome is not an actor.
 2. **Choice means one route.** Show **Choice** with a small distinct circle (e.g. copper). Connect each alternative with a line and hollow node; label it by business condition or action. On commitment replace the circle with an arrowhead toward the chosen route and emphasize its line. For multiple or stacked exits place the arrow on the selected connector so its destination is clear. Mute unused exits legibly and mark each “Not taken” for this visit only. Preserve distinct actions even at a common destination; draw shared outcomes once. Neither decision nor status marks are controls.
 3. **Parallel means all contributions.** Show **Parallel** with a short horizontal bar (e.g. teal) at the shared fork, including on each fresh round. Group the labelled lanes visually. Connect every lane to the same split and join even when stacked on phones. Keep completed siblings visible and private retries inside their lane. Rejoin once; in cases show verified counts and outstanding work. A completed contribution need not be approval. A changed common proposal requires a fresh round after collection.
-4. **Returns.** Connect a future return with a hollow node and plain step and actor text, never button, panel or link styling. Distinguish review ordinals, operation visits, retries spent and remaining, exhaustion and resets by cycle. Never use revisions or tokens as business counts. Show a child’s wait or permitted result; link only if authorized.
+4. **Returns.** Connect a future return with a hollow node and plain step and actor text, never button, panel or link styling. Show retries spent and remaining, exhaustion and resets by cycle separately from visit numbers. Show a child’s wait or permitted result; link only if authorized.
+
+### Repeated visits
+
+When a step repeats, append **Attempt 1**, **Attempt 2**, **Attempt 3** and so on to its title, including the first visit. Match the numbers in the case map and activity, including chat and accessible text. Keep **Review 1**, **Review 2** for human reviews and **Round 1**, **Round 2** for parallel groups; never stack labels.
+
+Count actual entries to that logical step in the case and branch, in recorded order. A new business visit counts even with identical values or timestamps. Refresh, transport retries, worker claims and case revisions do not. Never expose restricted counts, renumber filtered history or number hypothetical visits on a template.
 
 ### Current step markers
 
