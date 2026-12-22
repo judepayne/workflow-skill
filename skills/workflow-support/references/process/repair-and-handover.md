@@ -28,4 +28,6 @@ Before offering a demo, tell the developer **What remains unproved**, even after
 
 ## Operator handover
 
+Give the ordinary interactive launch and the isolated test command separately. Before sharing a walkthrough URL, [verify the actual instance](../verification/channels.md#ordinary-conversation), not a sibling process or a different build. Identify the effective route and any simulated business effects. If live verification is blocked, say so before offering any limited UI inspection; never hand over a scripted chat server as the application.
+
 Separately document the revision, interface locator, registration, configuration, authority owners, service supervision, health checks and alert destinations. Cover stale claims, blocked pins, uncertain effects, safe reconciliation and escalation, storage and index changes, tested backup/restore, migration prerequisites, release sequence, smoke checks, stop conditions and rollback preserving immutable cases and work identities. State what remains untested. No credentials or deployment.

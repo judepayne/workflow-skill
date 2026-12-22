@@ -20,7 +20,7 @@ At setup and before the first test of each developer trial, show the target envi
 
 Wait for an explicit answer. It covers this trial’s stages only. Never ask ordinary users to set policy. The choice grants no access, setting change, notification or unattended execution. If unsupported, identify the gap and agree any narrower test. No silent fallback.
 
-Explain the [channel limits](../requirements/channels.md#channel-policy) before asking. Show an ordinary question, its authorised tool result and the handoff for a private action. Neither choice permits chat UI changes. Distinguish a scripted test session from a functioning assistant before offering a walkthrough. Record the decision separately from permission to change the setting or exercise effects. Agree how to verify it as an ordinary user.
+Explain the [channel limits](../requirements/channels.md#channel-policy) before asking. Show an ordinary question, its authorised tool result and the handoff for a private action. Neither choice permits chat UI changes. Identify the ordinary interactive launch and any separate test launcher. Agree which existing model route to preserve, permitted synthetic data, live checks and cost limits. Obtain separate approval for inference or provider changes. If unavailable, record the live gap; do not substitute a test server for the interactive host. Record the decision separately from permission to change the setting or exercise effects. Agree how to verify it as an ordinary user.
 
 ## Approval
 

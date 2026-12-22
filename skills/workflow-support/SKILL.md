@@ -3,13 +3,13 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.25.0"
+  version: "1.26.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
 # Add workflow support to a host
 
-Build once. A second workflow needs a definition, not another page, job, endpoint or deployment. [Keep chat unchanged](references/requirements/storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui): extend the existing assistant through tools; put workflow UI in Workflows. Development only: no deployment, production migrations, live jobs, real recipients or external business writes. Verify isolation before exercising approved effects. Stop for developer agreement if authority, scope or risk changes.
+Build once. A second workflow needs a definition, not another page, job, endpoint or deployment. [Keep chat unchanged](references/requirements/storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui): keep ordinary chat and its model routing working throughout installation, review and handover. Extend the assistant through tools; put workflow UI in Workflows. [Scripted models are test-only](references/requirements/channels.md#preserve-ordinary-chat). Development only: no deployment, production migrations, live jobs, real recipients or external business writes. Verify isolation before exercising approved effects. Stop for developer agreement if authority, scope or risk changes.
 
 ## Choose the next reading by role and task
 

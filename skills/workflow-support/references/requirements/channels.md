@@ -1,5 +1,11 @@
 # Conversational authority and confirmation
 
+## Preserve ordinary chat
+
+Adding workflows must never disable, replace or redirect ordinary chat, even temporarily. Preserve normal startup, provider and model selection, existing conversations and unrelated tools for all users. Workflow assistance OFF disables workflow operations, not chat. Simulated business effects do not require simulated conversation.
+
+Isolate scripted models in explicitly invoked tests with separate state. Never use them as the default, a fallback, or the interactive instance for developers, reviewers or users. A missing prerequisite or withheld inference approval blocks the affected check, not existing chat. Preserve the host configuration, explain the limitation and request a decision; never silently switch providers or incur unapproved charges.
+
 ## Channel policy
 
 Follow [unchanged chat and dedicated Workflows UI](storage-and-operations.md#one-service-unchanged-chat-dedicated-workflows-ui). ON and OFF govern operations, never interface changes ([PR-32](../principles/PR-32.md)). Apply [PR-11 host enforcement](../principles/PR-11.md) and [PR-12 separate permissions](../principles/PR-12.md).

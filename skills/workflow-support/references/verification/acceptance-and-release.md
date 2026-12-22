@@ -44,7 +44,7 @@ Verify [reference delivery](../requirements/host-integration.md#authoring-refere
 
 ## Developer walkthrough with the production skill
 
-In VI use the actual installed client and an approved participant or isolated harness. In VII offer a guided version. If absent record unavailable; continue native tests. Record environment, releases, calls, coaching and results. Compare what the user sees with engine decisions and independently observed business outcomes. Installation approval is not authority for any business effect.
+In VI use the actual installed client and an approved participant or isolated harness retaining the authorised real model path. In VII offer a guided version on the [verified interactive instance](channels.md#ordinary-conversation). If absent record unavailable; continue native tests. Record environment, releases, calls, coaching and results. Compare what the user sees with engine decisions and independently observed business outcomes. Installation approval is not authority for any business effect.
 
 1. Start cold with a capability question without naming workflows. Verify approved guide and operation discovery, not guessed roles or transformations. Check required citations and routing. If the skill never loads, inspect host discovery.
 2. Give a representative case and exception. Check that the assistant obtains scoped facts and records expectations before drafting. Score the first uncoached answer, candidate and preview separately. Check actual rights, limits, visits and returns. Never publish an incorrect candidate to test it.

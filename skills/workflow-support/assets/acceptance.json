@@ -198,11 +198,11 @@
   "E5.5": {
     "scenario": "Ask about current involvement in the ordinary conversation, then ask what needs action. Vary caller and case state, interleave an unrelated message and repeat after a change elsewhere. Compare ON and OFF under the agreed disclosure policy.",
     "assertions": {
-      "01": "Compared with the unchanged host, no workflow-specific chat controls, styles, transcript components, mode or embedded app. Existing model selection, unrelated conversation, tools and recovery still work.",
+      "01": "Compared with the unchanged host, no workflow-specific chat controls, styles, transcript components, mode or embedded app. Existing model selection, unrelated conversation, tools and recovery still work. Compare effective interactive routing with baseline before and after isolated tests, including with assistance OFF. No test override or scripted fallback reaches interactive sessions.",
       "02": "Through the actual assistant tool path, compare permitted answers with independent case and task records. Distinguish started, participated, eligible now and merely visible. Show a parallel case once with permitted branches. No writes or invented responsibility.",
       "03": "Check complete empty, paginated, incomplete, denied and revoked reads. Recheck on follow-up; no stale result, hidden marker or false absence. Where an answer is authorised, directions to a page alone fail.",
       "04": "Trace a private action to an exact authenticated handoff or existing fully bound confirmation. No effect on opening, no private payload in links, no chat assent as consent. Reject altered, stale and wrong-person transfers; recover the original receipt.",
-      "05": "With separately authorised real inference, an uncoached ordinary question selects the relevant capability and receives a correct, current business answer. Contrast an unrelated message. Scripted calls prove only the tool path; record blocked without authorisation."
+      "05": "With separately authorised real inference on the actual interactive instance, an uncoached ordinary question about pending work selects the relevant capability and receives a correct, current business answer. Match it to an authorised tool call and independent synthetic task records. Verify a specific answer to a fresh unrelated question, including with assistance OFF. Scripted calls prove only the tool path; record blocked without authorisation."
     }
   },
   "E5.8": {
