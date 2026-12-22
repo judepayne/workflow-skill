@@ -1,6 +1,6 @@
 # Independent review
 
-**Two roles.** The implementer owns product code, repeatable host-native tests, expected results, controls, installed demonstrations and regressions. A fresh independent reviewer owns assurance: first use the installed product, then inspect its code and tests, challenge the results and decide what is established. Neither a successful command nor the implementer's self-review is independent assurance. No separate test writer, second comprehensive suite or permanent browser framework is required.
+**Installed assurance.** Keep the [design review](design-review.md) separate. Do not give the acceptance reviewer the technical plan or design findings until after the browser encounter. The implementer owns product code, repeatable host-native tests, expected results, controls, installed demonstrations and regressions. A fresh independent reviewer owns assurance: first use the installed product, then inspect its code and tests, challenge the results and decide what is established. Neither a successful command nor the implementer's self-review is independent assurance. No separate test writer, second comprehensive suite or permanent browser framework is required.
 
 ## Handoff
 

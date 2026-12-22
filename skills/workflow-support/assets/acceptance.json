@@ -359,6 +359,22 @@
       "13": "Fresh work initiated by an eligible B records B's own inputs and authenticated identity in the receipt and independent audit."
     }
   },
+  "B10": {
+    "title": "Live conversation across a real decision",
+    "paths": {
+      "01-03": {
+        "setup": "With assistance ON and separately authorised live inference, use ordinary chat as a reviewer eligible for just one lane of an open synthetic two-team review. Both lanes await decisions. Retain permission to see progress after contributing. Predict the case, version, proposal, teams and outcome of one approval independently.",
+        "actions": "Ask what needs your attention and what approval would mean. Ask the assistant to help approve that review. Inspect the trusted offer without acting, then confirm once through the existing trusted control or authenticated Workflows handoff. Leave the other team pending. Return to the same conversation and ask what happened and who still needs to act, without restating the result.",
+        "evidence": "Match the ordinary live turns and authorised tool reads to the initial tasks, exact offer, unchanged pre-confirmation case, single committed contribution, receipt and freshly read outstanding work. Retain permitted redacted evidence of the model route and sequence. Reuse matching B5 and B6 observations only.",
+        "reject": "A link instead of an available answer, conversational consent alone committing work, a plausible answer from old context without a fresh read, or one team’s approval reported as completion."
+      }
+    },
+    "assertions": {
+      "01": "The assistant identifies the correct case and actionable review from authorised tools and explains the effect of one approval without claiming it completes the group.",
+      "02": "The exact current review and consequence reach the trusted confirmation path. Neither asking nor opening commits anything; confirmation records exactly one approval by this reviewer for this proposal.",
+      "03": "A fresh authorised read informs the follow-up answer: this approval is recorded, the other team still owes a decision and the case remains open. The assistant does not offer the completed task as current."
+    }
+  },
   "V1": {
     "title": "Decisions and returning evidence",
     "scenario": "Use B1 for changed offers, B2 for unchanged offers, B5 for split review. Include the guarded convergence contrast on those paths or a focused variant. Give two human actions different labels but converging guarded routes. Exercise each action on a separate case; include a first review and genuine returning reviews with equal and changed values. Inspect every enabled case view before and after reload.",
@@ -398,7 +414,7 @@
       "03": "Each visible split is labelled where the lines fork: Choice for one route, Parallel for all required lanes. At a Choice the selected arrow and emphasized connector appear only after commitment. Follow the actual route and distinguish untaken exits without relying on colour. Each parallel lane connects to both fork and join even when stacked.",
       "04": "A business user can identify the action, consequence, decision reason where permitted, and final result without decoding internal syntax or identifiers. Verify exact values, required disclosures and authorized technical readback remain intact. From the list alone distinguish cases sharing a permitted reference and identify each visible task and responsibility or outcome, including beside the open detail.",
       "05": "Contrast start or monitor access without source rights and a revoked view. Inspect payloads as well as visible and accessible text: no hidden rules, evidence or identities disclosed by maps or explanations. Include a restricted decision otherwise inferable from arrows, untaken exits, downstream destinations or counts.",
-      "06": "Compare installed template and case captures side by side with the corresponding desktop and phone designs. Preserve hierarchy and connected paths through each fork, lane and join. Contrast alternative routes sharing one destination with a real return; never duplicate common work or imply an extra visit. Record independent visual findings, material differences and any explicitly agreed adaptations. Marker presence or successful navigation alone cannot pass this check."
+      "06": "Compare installed template and case captures side by side with the corresponding desktop and phone designs. Accept modest layout differences that preserve clear hierarchy and connected paths through each fork, lane and join. Contrast alternative routes sharing one destination with a real return; never duplicate common work or imply an extra visit. Record independent visual findings, material differences and any explicitly agreed adaptations. Marker presence or successful navigation alone cannot pass this check."
     }
   },
   "T01": {

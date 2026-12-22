@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "3.0.0"
+  version: "3.1.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -13,10 +13,10 @@ Build once. A second workflow needs a definition, not another page, job, endpoin
 
 ## Choose the next reading by role and task
 
-- **Process:** follow the stages below. The implementer owns construction and repeatable tests. The independent reviewer starts at [VI](#vi-review-and-repair) with the approved brief, not the installer’s records.
+- **Process:** follow the stages below. The implementer owns construction and repeatable tests. A fresh reviewer challenges the [technical design](references/process/design-review.md) in IV. A different independent reviewer starts at [VI](#vi-review-and-repair) with the approved brief, not the installer’s records.
 - **Principles:** scan the [index](references/principles/index.md) when planning. Open the linked PR files for the decision at hand; do not preload the directory. GOOD and AVOID explain decisions. The [screen designs](references/requirements/screens.md#design-references) set the required visual composition.
 - **Requirements:** [workflow-core](../workflow-core/SKILL.md) owns language semantics. Host obligations live in [integration](references/requirements/host-integration.md), [validation](references/requirements/validation.md), [shared operations](references/requirements/storage-and-operations.md), [channels](references/requirements/channels.md), [screens](references/requirements/screens.md), [execution](references/requirements/execution-and-recovery.md) and [optional facilities](references/requirements/optional-facilities.md). Resolve conflicts before building the affected capability. Examples never override rules.
-- **Verification:** follow the [nine installed journeys](references/verification/acceptance-and-release.md#installed-journeys) as capabilities land. Observe presentation during those journeys; automate technical controls in the host suite. All three are required. Selective reading does not narrow required coverage. Track it in [one record](references/verification/evidence.md#coverage-matrix).
+- **Verification:** follow the [ten installed journeys](references/verification/acceptance-and-release.md#installed-journeys) as capabilities land. Observe presentation during those journeys; automate technical controls in the host suite. All three are required. Selective reading does not narrow required coverage. Track it in [one record](references/verification/evidence.md#coverage-matrix).
 
 At each gate report **Proved / Still missing / Next**. Resume from the last verified gate after interruption or clarification. Reconcile uncertain effects before proceeding.
 
@@ -34,7 +34,7 @@ Implementer and developer: show the journey, plan and authority map in conversat
 
 ## IV. Agree
 
-Implementer: update the plan. Wait for [explicit developer approval](references/process/consultation.md#approval) of authority, test effects, exclusions and exit conditions. A setup request or mode choice alone is insufficient.
+Implementer: add the [technical design and independent challenge](references/process/design-review.md) to the plan. Resolve material findings before construction. Wait for [explicit developer approval](references/process/consultation.md#approval) of authority, test effects, exclusions and exit conditions. A setup request or mode choice alone is insufficient.
 
 ## V. Implement and demonstrate
 
@@ -42,7 +42,7 @@ Implementer: follow [construction milestones](references/process/implementation.
 
 ## VI. Review and repair
 
-Independent reviewer: [browser first, then source and tests](references/process/independent-review.md). Compare fresh captures [side by side with the designs](references/verification/browser.md#visual-fidelity). Independently report the [four assessments](references/verification/evidence.md#four-assessments) at each checkpoint. Record the initial verdict before scoring repairs. Include private challenges and separately authorised [cold-start authoring](references/verification/acceptance-and-release.md#cold-start-authoring).
+Independent reviewer: [browser first, then source and tests](references/process/independent-review.md). Compare fresh captures [side by side with the designs](references/verification/browser.md#visual-fidelity). Independently report the [four assessments](references/verification/evidence.md#four-assessments) at each checkpoint. Record the initial verdict before scoring repairs. Include private challenges, the separately authorised live conversation (B10) and [cold-start authoring](references/verification/acceptance-and-release.md#cold-start-authoring).
 
 Implementer and reviewer: follow [checkpoint and stopping rules](references/process/repair-and-handover.md#repair-and-final-review). At most two consolidated repair rounds, each followed by fresh independent review. Require the full command and complete review on the same final candidate, including host regressions and screen evidence. Stop early when all gates hold. Missing independent assurance permits limited handover only.
 

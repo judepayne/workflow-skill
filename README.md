@@ -24,17 +24,17 @@ Start with the [installation procedure](skills/workflow-support/SKILL.md). It ro
 
 Open your coding agent in the repo of your agentic platform. Tell the agent, using the workflow-support, workflow-core and workflow skills, please add workflows to my app!
 
-The agent will explore the codebase, outline its approach and ask you key questions. Once that is done, the addition of workflow functionality is usually autonomous and takes several hours. Once the implementation is complete, independently reviewed (see below), tested and defects fixed, the agent will tell you if there are any outstanding defects that require your attention and offer to walk you through the new functionality that's been added to your agentic platform.
+The agent will explore the codebase, outline its approach and ask you key questions. Before coding, the agent prepares a [technical design](skills/workflow-support/references/process/design-review.md) for independent challenge and your approval. Once that is done, the addition of workflow functionality is usually autonomous and takes several hours. Once the implementation is complete, independently reviewed (see below), tested and defects fixed, the agent will tell you if there are any outstanding defects that require your attention and offer to walk you through the new functionality that's been added to your agentic platform.
 
 ## Pre-reqs
 
 - **Host prerequisites:** Authentication, authorization, skill discovery, tool calling, web forms, durable storage.
 - **For automation:** Background jobs, service identities, versioned skills.
 - **Reused when available:** App registration, human notifications, connector operations, event delivery, skill authoring.
-- **For full verification:** Independent acceptance-test writing and review, using approved fresh sessions or qualified people.
+- **For full verification:** Independent design review and separate browser-first installed review, using approved fresh sessions or qualified people. The implementer writes the tests.
 
 ## Testing combinations
 
-The [acceptance plan](skills/workflow-support/references/verification/acceptance-and-release.md#installed-journeys) has nine business walkthroughs with alternative paths. Check presentation during those journeys, not in separate tours. The implementer builds automated engineering controls alongside unit, [conformance](skills/workflow-support/references/verification/conformance-inventory.md) and regression tests. The implementer checks architectural consistency and interactions before handover. A [fresh independent reviewer](skills/workflow-support/references/process/independent-review.md) walks through the installed product in a browser before inspecting the code and tests, then challenges the final installation after repairs. The [coverage matrix](skills/workflow-support/references/verification/evidence.md#coverage-matrix) records what was proved and what remains open.
+The [acceptance plan](skills/workflow-support/references/verification/acceptance-and-release.md#installed-journeys) has ten business walkthroughs, including a separately authorised live conversation from task discovery through a decision and follow-up. Check presentation during those journeys, not in separate tours. The implementer builds automated engineering controls alongside unit, [conformance](skills/workflow-support/references/verification/conformance-inventory.md) and regression tests. The implementer checks architectural consistency and interactions before handover. A [fresh independent reviewer](skills/workflow-support/references/process/independent-review.md) walks through the installed product in a browser before inspecting the code and tests, then challenges the final installation after repairs. The [coverage matrix](skills/workflow-support/references/verification/evidence.md#coverage-matrix) records what was proved and what remains open.
 
 [Design](DESIGN.md) · [MIT License](LICENSE)

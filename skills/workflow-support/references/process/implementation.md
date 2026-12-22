@@ -20,7 +20,7 @@ At each milestone read the linked requirements, follow their PR links for unfami
 
 After the first handoff, before extending the layout throughout Workflows, exercise the real shared renderer in the host. Use the first journey and an unrelated definition to show a sequence, alternatives converging on one step, a genuine return and parallel lanes sharing a fork and join. Use authorised previews for capabilities not yet running; label them as previews, never case proof. No separate mock application.
 
-Reopen the matching [designs](../requirements/screens.md#design-references) now. Compare wide and phone captures [side by side](../verification/browser.md#visual-fidelity). Correct structural differences in the shared renderer and recheck both definitions before reuse. Escalate any unresolved design conflict or missing reference to the developer; continue unrelated work. Repeat on real cases as execution becomes available and on the candidate before freezing.
+Reopen the matching [designs](../requirements/screens.md#design-references) now. Compare wide and phone captures [side by side](../verification/browser.md#visual-fidelity). Correct misleading routes and material hierarchy differences in the shared renderer and recheck both definitions before reuse. Escalate any unresolved design conflict or missing reference to the developer; continue unrelated work. Repeat on real cases as execution becomes available and on the candidate before freezing.
 
 ## Construction and self-review
 

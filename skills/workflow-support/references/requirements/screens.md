@@ -12,7 +12,7 @@ Keep exact business values, required identity, audience, warnings and consequenc
 
 ## Design references
 
-The desktop and phone designs below are **authoritative for visual composition**. Preserve the relative prominence and grouping of information, reading order, diagram geometry and responsive relationships. Adapt typography, colours, spacing and controls to the host without losing that hierarchy. Match the relevant region and state, not literal pixels, sample data or an entire host shell. Illustrations never grant access, define business rules or prove execution.
+The desktop and phone designs below are **authoritative for visual composition**. Preserve the relative prominence and grouping of information, reading order, diagram connections and responsive relationships. Modest differences in alignment, proportions, lane spacing or connector shape are acceptable without approval when readers can follow the same process just as readily. Changing the basic grouping or visual priority is material; ambiguous routes, missing destinations or unequal accessible meaning are defects, not style choices. Adapt typography, colours, spacing and controls to the host without losing that hierarchy. Match the relevant region and state, not literal pixels, sample data or an entire host shell. Illustrations never grant access, define business rules or prove execution.
 
 Open each pair at full size during assessment. Identify material departures in the proposal and obtain explicit developer agreement before adopting them. Record the constraint, alternative and how it preserves meaning, access and usability. Approval of a general plan is not a waiver. If images are inaccessible, use the text for planning, report the gap and leave [visual verification](../verification/browser.md#visual-fidelity) open.
 
@@ -55,7 +55,7 @@ Wide: 30–35% keyboard-operable list, flexible detail, visible and programmatic
 
 Apply [PR-31 composition](../principles/PR-31.md), [PR-25 visual semantics](../principles/PR-25.md) and [PR-20 independent contributions](../principles/PR-20.md).
 
-Plan visible relationships separately from execution order. For a wide parallel group, centre the incoming path above a shared fork. Use fine connectors into distinct, lightly grouped peer lanes and back from each lane to one centred join. Continue common work below it. The main line must not bypass the group. On narrow screens keep the same connections around stacked lanes. Borders, indentation, glyphs and “Then →” text cannot substitute for connected paths.
+Plan visible relationships separately from execution order. For a wide parallel group, favour a centred incoming path above a shared fork and fine connectors. Connect distinct peer lanes back to one shared join. Continue common work below it. The main line must not bypass the group. On narrow screens keep the same connections around stacked lanes. Borders, indentation, glyphs and “Then →” text cannot substitute for connected paths.
 
 Show distinct exits to a shared step converging on **one** destination, not a second visit or a return. Reserve return links for actual loops in the visible structure. Use concise business conditions, not formatted field paths. Combine equivalent consequences only when their meaning, priority, effects and disclosure are preserved; never collapse distinct actions, recorded reasons or visits. A summary should orient the reader, not repeat entire task cards above the diagram.
 

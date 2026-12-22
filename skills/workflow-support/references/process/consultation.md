@@ -4,7 +4,7 @@
 
 Offer to walk through decisions individually or present recommended settings with exceptions. Respect prior choices. Explain observed conventions; ask only about material unknowns, one at a time, with an example, options, consequence and recommendation. Separate decisions needed now from later enablement and reversible local details.
 
-Ask early whether a fresh independent reviewer can use the installed browser first, then inspect the code and the implementer's tests. Explain [roles and limits](#arrange-before-work), available mechanisms, models, reasoning, access, retention, isolation, cost and limited handover if declined. Ask separately about metered tests.
+Arrange [independent design review](design-review.md) before implementation and a different fresh reviewer for the installed browser first, then the code and the implementer's tests. Obtain permission before sharing any design or host evidence. Explain [roles and limits](#arrange-before-work), available mechanisms, models, reasoning, access, retention, isolation, cost and limited handover if declined. Ask separately about metered tests.
 
 Resolve functional scope, deferrals, author and publisher roles, searchable references, evidence visibility, service versus represented execution or no workers, activation rights, skill handoffs, recovery and synthetic effects. Ask the [trial question](#ask-then-verify) separately from disclosure and retention. A project yes never grants separate authority. Record delegated decision limits and refer exceptions to the developer. Close with changed plan, affected files, repeat setup, decisions, remaining disabled paths and explicit approvals needed.
 
