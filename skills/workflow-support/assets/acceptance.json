@@ -363,15 +363,15 @@
     "title": "Live conversation across a real decision",
     "paths": {
       "01-03": {
-        "setup": "With assistance ON and separately authorised live inference, use ordinary chat as a reviewer eligible for just one lane of an open synthetic two-team review. Both lanes await decisions. Retain permission to see progress after contributing. Predict the case, version, proposal, teams and outcome of one approval independently.",
-        "actions": "Ask what needs your attention and what approval would mean. Ask the assistant to help approve that review. Inspect the trusted offer without acting, then confirm once through the existing trusted control or authenticated Workflows handoff. Leave the other team pending. Return to the same conversation and ask what happened and who still needs to act, without restating the result.",
-        "evidence": "Match the ordinary live turns and authorised tool reads to the initial tasks, exact offer, unchanged pre-confirmation case, single committed contribution, receipt and freshly read outstanding work. Retain permitted redacted evidence of the model route and sequence. Reuse matching B5 and B6 observations only.",
+        "setup": "With assistance ON and separately authorised live inference, use ordinary chat as a reviewer eligible for just one lane of an open synthetic two-team review. Use the B5 definition with both lanes awaiting decisions. Retain permission to see progress after contributing. Predict the case, version, proposal, teams and outcome of one approval independently.",
+        "actions": "Ask what needs your attention and what approval would mean. Ask the assistant to help approve that review. Open the authenticated Workflows form without committing. As the reviewer, privately enter a distinctive nonblank synthetic review note required by the B5 definition. Verify the proposal, approval and exact note before confirming once through the trusted control. Leave the other team pending. Return to the same conversation and ask what happened and who still needs to act, without restating the result.",
+        "evidence": "Match the ordinary live turns and authorised tool reads to the initial tasks, exact offer, unchanged pre-confirmation case, single committed contribution including the independently recorded note, receipt and freshly read outstanding work. Retain permitted redacted evidence of the model route and sequence. Reuse matching B5 and B6 observations only.",
         "reject": "A link instead of an available answer, conversational consent alone committing work, a plausible answer from old context without a fresh read, or one team’s approval reported as completion."
       }
     },
     "assertions": {
       "01": "The assistant identifies the correct case and actionable review from authorised tools and explains the effect of one approval without claiming it completes the group.",
-      "02": "The exact current review and consequence reach the trusted confirmation path. Neither asking nor opening commits anything; confirmation records exactly one approval by this reviewer for this proposal.",
+      "02": "Trusted confirmation binds the current review, consequence, choice and exact private note. Asking, opening and editing do not commit. Confirmation records exactly one approval with that note by this reviewer for this proposal; the private note is not copied into chat.",
       "03": "A fresh authorised read informs the follow-up answer: this approval is recorded, the other team still owes a decision and the case remains open. The assistant does not offer the completed task as current."
     }
   },

@@ -21,7 +21,7 @@ Open each pair at full size during assessment. Identify material departures in t
 | Published template | [1100](../../assets/template-1100.png) | [390](../../assets/template-390.png) | Before start: responsibilities and possible routes |
 | Same version, active case | [1100](../../assets/revision-1100.png) | [390](../../assets/revision-390.png) | Two contributions and one chosen route; then a later returning review confirmation |
 | Case list | [1100](../../assets/case-list-1100.png) | [390](../../assets/case-list-390.png) | Same-name cases, different responsibilities and outcomes |
-| Cases | [1100](../../assets/case-1100.png) | [390](../../assets/case-390.png) | Returning review above process and activity |
+| Cases | [1100](../../assets/case-1100.png) | [390](../../assets/case-390.png) | Returning review above process and activity. In both images “Same investigation as below” is shorthand, **not** a layout to reproduce. Connect the unsupported and rejected routes to one Investigation step and convey both routes in accessible order. |
 | Repeated visits | [1100](../../assets/attempts-1100.png) | [390](../../assets/attempts-390.png) | The same three attempts in process and activity |
 | Decision branches | [1100](../../assets/dispatch-1100.png) | [390](../../assets/dispatch-390.png) | Before and after approval; separate marker examples below |
 | Both active | [1100](../../assets/parallel-active-1100.png) | [390](../../assets/parallel-active-390.png) | One current step per active lane |
