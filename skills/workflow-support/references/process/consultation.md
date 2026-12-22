@@ -24,4 +24,4 @@ Explain the [channel limits](../requirements/channels.md#channel-policy) before 
 
 ## Approval
 
-Update scope, map, tests, exclusions and role assignments. **Wait for explicit developer approval of the plan, authority, test effects and exit conditions.** Answers can include approval if nothing material changes. Neither a setup request nor mode choice suffices.
+Update scope, map, tests, exclusions and role assignments. Agree where to retain the written design outside the unchanged host baseline, who may read it and the review budget. **Wait for explicit developer approval of the plan, authority, test effects and exit conditions.** Answers can include approval if nothing material changes. Neither a setup request nor mode choice suffices. Plan approval opens Stage V. [Design approval](design-review.md#approval-and-change-control) is a separate decision on the independently reviewed revision.

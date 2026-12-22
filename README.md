@@ -24,7 +24,7 @@ Start with the [installation procedure](skills/workflow-support/SKILL.md). It ro
 
 Open your coding agent in the repo of your agentic platform. Tell the agent, using the workflow-support, workflow-core and workflow skills, please add workflows to my app!
 
-The agent will explore the codebase, outline its approach and ask you key questions. Before coding, the agent prepares a [technical design](skills/workflow-support/references/process/design-review.md) for independent challenge and your approval. Once that is done, the addition of workflow functionality is usually autonomous and takes several hours. Once the implementation is complete, independently reviewed (see below), tested and defects fixed, the agent will tell you if there are any outstanding defects that require your attention and offer to walk you through the new functionality that's been added to your agentic platform.
+The agent will explore the codebase, outline its approach and ask you key questions. Once you approve the installation plan, the agent writes a separate [technical design](skills/workflow-support/references/process/design-review.md) showing how your platform will realise the required functionality and both architectural prescriptions. A fresh reviewer checks completeness and correctness before you approve the design for implementation. Once that is done, the addition of workflow functionality is usually autonomous and takes several hours. Once the implementation is complete, independently reviewed (see below), tested and defects fixed, the agent will tell you if there are any outstanding defects that require your attention and offer to walk you through the new functionality that's been added to your agentic platform.
 
 ## Pre-reqs
 
