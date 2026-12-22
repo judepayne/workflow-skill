@@ -2,6 +2,8 @@
 
 Historical accounting for maintainers, not a second specification or a runtime translation table. The [current manifest](skills/workflow-support/assets/acceptance.json) and [execution plan](skills/workflow-support/references/verification/acceptance-and-release.md#installed-journeys) alone govern new installations. Historical trials retain their original IDs and decisions.
 
+This mapping records WF-46 at `2f9a017`. WF-47 retains these IDs but clarifies proof and changes some setups (notably B6’s three offers). Do not carry earlier verdicts forward without comparing the actual paths.
+
 The 36 groups at `a6bc7e1` mixed user journeys, presentation and engineering. The new plan uses **9 business walkthroughs (99 assertions)**. Collect **24 presentation checks** at those same visits and **82 engineering checks** through automated host tests. Variants, negative controls and separate identities still require distinct executions where the facts differ. The counts do not measure runs or predict time saved.
 
 Read ranges inclusively, in order. A range mapping to one ID combines observations, not evidence: keep separate diagnostics for each value or visit. The only such groups are the returning offer, the two untaken exits and the scheduled visit calculation. T03.08 repeats T03.01–07, including all three timing values. No original obligation is retired. Reuse evidence, not a verdict from another build.

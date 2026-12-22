@@ -1,7 +1,50 @@
 {
   "B1": {
     "title": "Human handoff and correction",
-    "scenario": "Use one review draft for the main path. Run the competing edit, lost response and exact-value contrasts on controlled variants; validate editable bindings in T14. 01–03: Switch drafts and refresh. Open revision 1 in sessions A and B. Save a title in B. Reopen that draft in place in A, edit a different field and save. 04–06: Author a human handoff with a review, correction and final value. Preview, publish and start separately. 07–11: Reviewer requests change. Try a blank reason, then enter reason R, go back from confirmation, submit and have the investigator open the alert. 12–21: Investigator replaces A with distinct B. Original reviewer approves B. Reload and check independent persisted evidence. 22–23: Drop a response after commit, complete another request, then reload. 24–30: Compare exact authoring and input values with what the UI shows, stores and routes. Use adjacent integers 9007199254740991, 9007199254740992 and 9007199254740993, plus a supported small pair. Give the last two large values different routes. Separately exercise editable text and significant whitespace.",
+    "paths": {
+      "01-03": {
+        "setup": "Two same-title drafts X and Y with different content. Sessions A and B can edit Y at revision 1.",
+        "actions": "In A switch X to Y and refresh; release a delayed X response. In B save a new title for Y. In A reopen Y in place, edit a different field and save.",
+        "evidence": "Compare selection, route where present, editor, submitted revision and receipt with independent X/Y reads. Observe editable values together with revision during refresh, not only after settlement.",
+        "reject": "Late X overwrites Y, or A can submit old fields with B's new revision even if the final screen looks right."
+      },
+      "04-06": {
+        "setup": "Author a new human handoff with distinct starter, reviewer and investigator, review, correction, declared approval outcome and caller return. Start with original value A.",
+        "actions": "Preview, confirm publication, then separately confirm start. Observe before each next action.",
+        "evidence": "Count publications and cases for this definition at each boundary; compare stored pins with the exact reviewed content.",
+        "reject": "Preview publishes or publication starts the case that later appears on the start receipt."
+      },
+      "07-11": {
+        "setup": "Use that review with required reason, a second editable value and a known investigator. Identify the inbox and any supported alert path.",
+        "actions": "Request change with a blank reason. Correct to R, make a distinct second edit, return from confirmation to edit, then submit. Open the task directly and, where supported, via the authorised alert.",
+        "evidence": "Compare case, decision evidence and assignments before and after refusal, Back, submission and opening. Count logical tasks separately from recipients and delivery attempts. A refusal audit is not a decision. If confirmation is already fully bound in one step, test cancellation before effect and report any unavailable Back contrast separately.",
+        "reject": "Back preserves R but drops the second edit, or an alert opens a different visit."
+      },
+      "12-21": {
+        "setup": "Use the committed A and R and a distinguishable correction B. Give the original reviewer permission to see the preceding offer.",
+        "actions": "Investigator replaces A with B. Original reviewer approves B. Observe the caller result, reload and reopen history.",
+        "evidence": "Compare both visits to original inputs and committed offers. Independently inspect persisted approval, caller return, ordered human actions, outcome, finish count and case-wide outstanding work; compare history and fresh readback after reload.",
+        "reject": "Form and storage show B but the caller gets A, or an untaken exit is attributed to the wrong visit."
+      },
+      "22-23": {
+        "setup": "Two distinguishable requests by one authorised person. Name the durable effect of each. For external execution use an invocation-capable variant with an independent receiver.",
+        "actions": "Lose only the first reply after durable commit. Complete the second request. Reload and reconcile the first by its original reference without resubmission.",
+        "evidence": "Match each receipt and business write to its own request before and after reconciliation. Compare external invocation and receiver counts on the affected path; share T12 only for the same trigger.",
+        "reject": "Latest receipt returned for both, or one receiver record hides two launches."
+      },
+      "24-27": {
+        "setup": "Use exact source tokens 9007199254740991, 9007199254740992 and 9007199254740993 plus 41 and 42. Give the last two large values different routes and the two small values different routes.",
+        "actions": "Author and reopen literals. Separately start with each input through confirmation. If large literals are refused, still exercise large inputs on a valid definition and both small routes end to end.",
+        "evidence": "Compare original tokens with saved source, confirmation, tested guards, selected destinations, stored inputs and actual caller returns using independent exact arithmetic. Check zero effects for unsupported inputs.",
+        "reject": "Two values collapse to one route, including when the large pair is unsupported."
+      },
+      "28-30": {
+        "setup": "Use a valid required editable text prefill (binding controls in T14). Compare 'North Pier' against 'North  Pier' and separately against North followed by a line break and Pier.",
+        "actions": "Clear the required field, submit, then restore valid text. Carry each distinct value through confirmation, receipt and subsequent review.",
+        "evidence": "Compare exact submitted values and rendered distinctions at all three stages; check the field error and unchanged business record on refusal.",
+        "reject": "Source strings differ but the user sees identical text."
+      }
+    },
     "assertions": {
       "01": "Refresh opens the selected draft with its own source, not the previous selection.",
       "02": "Reopening never combines stale editable fields with a newer revision token.",
@@ -9,13 +52,13 @@
       "04": "After preview: zero publications and zero cases for this definition.",
       "05": "After publication confirmation: one exact version and still zero cases.",
       "06": "After separate start confirmation: exactly one case pinned to that version and content.",
-      "07": "Blank required reason is identified at the field; case, evidence and work assignments remain unchanged.",
+      "07": "Blank required reason is identified at the field; case, decision evidence and work assignments remain unchanged.",
       "08": "Back restores R and other edits without submitting.",
       "09": "Submit creates one inbox handoff to the intended investigator.",
       "10": "Opening the task shows exact R and original value A without advancing the case.",
       "11": "Where supported, the authorized alert opens that same task without deciding it.",
       "12": "Returning review displays original A. Displayed reason equals R. Displayed correction equals B.",
-      "13": "Approval confirmation identifies B, not A.",
+      "13": "Approval confirmation identifies B as the value to approve; A is historical context only.",
       "14": "Persisted approved value equals B.",
       "15": "Terminal return to the caller equals B, independently of the form and stored proposal.",
       "16": "Recorded outcome is the declared approval outcome.",
@@ -37,7 +80,26 @@
   },
   "B2": {
     "title": "Automated lookup, correction and investigation",
-    "scenario": "Run four cases of the same bounded workflow. Start each with a fresh lookup and two corrections available. 01–04: Set one lookup and a two-correction limit. Approve immediately in one case and after a changed correction in a second. 05–09: Repeat the same instruction twice with a supported unchanged second result. Reject again; approve a distinct manual resolution. 10–12: First correction reports unsupported; decline the manual proposal.",
+    "paths": {
+      "01-04": {
+        "setup": "Use one callable workflow for all four cases: fresh lookup A, two corrections available, manual resolution, approved name return and unresolved exit without a name. The business-06 variant in validation-cases.json supplies this shape; bind real host capabilities.",
+        "actions": "Approve immediately in case one. In case two reject with a supported instruction changing A to B, then approve B.",
+        "evidence": "Compare invocation counts and arguments, accepted outputs, visible remaining budget and independent caller results for each case.",
+        "reject": "Both cases return A despite a correctly displayed correction."
+      },
+      "05-09": {
+        "setup": "Case three: use the same supported instruction twice. First change A to distinct B; the second application to B must return B unchanged.",
+        "actions": "Reject twice, inspect the fresh review, reject a third time, investigate and approve distinct manual C.",
+        "evidence": "Match each worker input to the preceding rejected offer. Inspect zero remaining at the third review, rejection confirmation and corresponding historical visit including unused exits. Earlier visits retain their own budgets. Check counts and actual return.",
+        "reject": "Second call repeats A and still produces B, concealing the wrong input."
+      },
+      "10-12": {
+        "setup": "Case four: first correction reports unsupported. Use a distinct unusable output where permitted; otherwise include that contrast in the synthetic snapshot control.",
+        "actions": "Reject the initial proposal, inspect investigation, submit a manual proposal and decline it.",
+        "evidence": "Trace the unsupported result, investigation input, execution counts and returned outcome including absent fields.",
+        "reject": "Unsupported output replaces the rejected proposal or leaks into the unresolved return."
+      }
+    },
     "assertions": {
       "01": "First case executed exactly one lookup and zero corrections; return equals lookup value.",
       "02": "Second executed exactly one lookup and one correction with the rejected value and reason.",
@@ -48,14 +110,33 @@
       "07": "Zero remaining is accurate on review, confirmation and finished history, including unused exits.",
       "08": "Third rejection goes directly to investigation; final execution counts are one lookup and two corrections.",
       "09": "Approved terminal return equals the investigator's distinct value.",
-      "10": "Immediate investigation, no invented change or unchanged-success review.",
+      "10": "Immediate investigation shows the last rejected offer, no invented change or unchanged-success review.",
       "11": "Exactly one lookup and one correction executed.",
       "12": "Terminal outcome unresolved, with no approved value."
     }
   },
   "B3": {
     "title": "Business verification and publication gates",
-    "scenario": "Before drafting, specify a two-correction limit for business-01/02 and return of the approved name for business-06/07. Verify through installed preview. Save and reopen the passing callable draft, then change its return mapping to return U.",
+    "paths": {
+      "01-03": {
+        "setup": "Before drafting require at most two correction visits for business-01/02 and return of the approved name for business-06/07 in validation-cases.json. Use the prescribed variants even if B2 used another workflow.",
+        "actions": "In installed preview reject through exhaustion. For callable variants correct A to B, reject B, supply unsupported U and approve manual C. Save and reopen the passing callable draft, change its approval path to the wrong return as in business-07, try publication, recheck, repair and rerun.",
+        "evidence": "Compare simulation traces, actual visits, tested values and returns against fixed expectations. Inspect revision-bound reports and publication decisions.",
+        "reject": "Two retries are mistaken for two visits or a previous green report authorises the edited draft."
+      },
+      "04": {
+        "setup": "Take an otherwise passing simulation. Identify an independent observer for each named effect family and a separate authorised positive control proving it can detect that effect.",
+        "actions": "Withhold one required synthetic result. Compare each simulation in this group before and after, isolating any real publication or positive control from the simulation window.",
+        "evidence": "Check durable records and external observers, including queued intents, not the simulator's own assertions. Distinguish draft and report persistence from business effects.",
+        "reject": "An empty counter passes even when its positive control is invisible."
+      },
+      "05": {
+        "setup": "Two independently eligible teams; the author requested one. Assign the other without breaking any executable expectation.",
+        "actions": "Rerun to green on the wrong assignment. Test absent and declined acceptance separately. Correct the assignment, reverify and obtain fresh author acceptance and publication confirmation.",
+        "evidence": "Compare the agreed team, actual binding, reports, author decision and publication record for each revision. Identify author and publisher authority separately.",
+        "reject": "Publication is blocked only because the wrong team was ineligible or the report was stale."
+      }
+    },
     "assertions": {
       "01": "Both budget variants validate. Under repeated rejection the verifier counts two versus three correction visits; only two meets the limit.",
       "02": "Both return variants validate. After unsupported U, investigation shows B and final approval shows C. The verifier distinguishes actual returns C and U against the same expected C and identifies the mismatch.",
@@ -66,7 +147,32 @@
   },
   "B4": {
     "title": "Discovery, dependencies and child workflows",
-    "scenario": "Use the same catalogue and parent draft where possible. Isolate each missing prerequisite against a working control. 01–04: Use one scoped discovery interface with a verified operation, an interactive-only skill and a missing dependency. Vary caller visibility, source completeness and availability. Also submit the draft without prior client discovery. 05–07: Expose an example without a publication. Preview, save and reopen a draft referencing it. Compare a valid control. 08–12: Publish the child separately, repair and publish the parent. Run each outcome with distinguishable result values.",
+    "paths": {
+      "01-04": {
+        "setup": "One scoped catalogue with a verified operation, interactive-only skill and missing dependency. Establish complete authorised absence for the missing item and a permitted positive match.",
+        "actions": "Vary source completeness with caller fixed, then caller rights with complete sources; also combine partial and restricted reads. Submit without prior discovery. Compare an eligible release. On a working variant disable only a required operation after preview, try publication, restore, reverify and confirm separately.",
+        "evidence": "Match discovery payloads and diagnostics to independently configured grants and source availability. Check direct validation, preview, publication and invocation records, including the publication-readiness contrasts.",
+        "reject": "A partial lookup claims absence, or a cached preview admits a now unavailable operation."
+      },
+      "05-07": {
+        "setup": "Expose an example without a publication. Use a parent referencing that child and an otherwise valid published-child control.",
+        "actions": "Preview, save, reopen and seek publication. If transfer blocks first, record it separately. Also take a valid proposal through transfer and withdraw only the pinned child's availability before publication. Restore and confirm a working control.",
+        "evidence": "Match draft source, map and blocker to the catalogue. Identify the exact gate reached and count created versions. Do not bypass an early guard or credit it as a later check.",
+        "reject": "A transfer refusal is the only evidence for final publication revalidation."
+      },
+      "08-11": {
+        "setup": "Publish the child separately, repair and publish the parent. Use distinct mapped inputs and distinguishable results for each declared outcome.",
+        "actions": "Run each outcome and inspect the authorised parent map at that visit.",
+        "evidence": "Join the published signature, child input and return, parent route and rendered taken and untaken destinations by version and visit.",
+        "reject": "A correct service route is paired with a map from a different outcome."
+      },
+      "12": {
+        "setup": "Contract-only reader; two otherwise eligible child candidates with the same public signature, one containing a nested call inside a branch.",
+        "actions": "Validate the parent against each. If the second cannot be published, exercise native callability validation at the enforcing boundary without fabricating a publication.",
+        "evidence": "Check the private eligibility decision independently and inspect the reader's returned data and diagnostics. Report any unreachable later check separately.",
+        "reject": "Matching public signatures alone authorise both, or a refusal reveals private structure."
+      }
+    },
     "assertions": {
       "01": "Focused discovery reports the verified operation and its limits despite the missing dependency. Only a complete authorized lookup establishes absence within scope.",
       "02": "The skill works interactively but lacks unattended support. Validation and preview independently flag that step even when client discovery was skipped; an eligible release works as a control.",
@@ -84,7 +190,14 @@
   },
   "B5": {
     "title": "Parallel decisions and fresh review",
-    "scenario": "Use the same split and revision for the returning-review, lane and version checks in V1–V3. Test branch validation before publication in T14. Legal rejects A and Finance approves A with distinct notes in both orders. Restart after the first answer. Revise to B and approve twice.",
+    "paths": {
+      "01-03": {
+        "setup": "Apply T14 before publication. Use the older version from V3, two cases and distinct fixed notes per lane. Open both offers on A before either answer. Reuse the split and revision for V1–V3.",
+        "actions": "Legal rejects A and Finance approves A, in opposite orders across cases. After the first answer restart the case service against the same durable store, reauthenticate if needed and reload before the second. Revise to distinct B, try replaying the old decision and obtain two fresh approvals.",
+        "evidence": "Record the service restart, identities, outstanding visit and offer lineage, frozen parent values, contributions, joins and histories. Distinguish a new session credential from a changed business offer. A reconnect or page refresh alone is not a service restart.",
+        "reject": "Sibling progress replaces the outstanding proposal, or one old approval plus one new vote finishes B."
+      }
+    },
     "assertions": {
       "01": "Both see frozen A. Reload preserves the completed contribution and outstanding offer, with unchanged parent data and no early join.",
       "02": "Both orders collect identical decisions and notes under their own names once. Parent rules select revision, not approval.",
@@ -93,23 +206,67 @@
   },
   "B6": {
     "title": "Conversation, handoff and receipt history",
-    "scenario": "Ask about existing B1 and B5 work where authorised. Use distinct offers for the history contrast. 01–05: Ask about current involvement in the ordinary conversation, then ask what needs action. Vary caller and case state, interleave an unrelated message and repeat after a change elsewhere. Compare ON and OFF under the agreed disclosure policy. 06–10: Initiate two offers in ordinary conversation. Leave one pending, confirm the other through an existing trusted confirmation or exact Workflows handoff. Navigate away and back, send plain text, reload, then edit the subject elsewhere.",
+    "paths": {
+      "01-03": {
+        "setup": "Reuse R11 on this build. Identify authorised B1 and B5 cases, starter, past contributor, eligible reviewer and monitor without participation. Prepare an empty scope, multiple pages with a match beyond page one, an incomplete source and a denied case.",
+        "actions": "Begin in ordinary conversation. Ask about involvement then pending work, interleave unrelated text, change a decision elsewhere and ask again. Exercise each read contrast. Separately revoke a permitted read before follow-up. Compare ON and OFF within agreed policy.",
+        "evidence": "Match effective model route, actual assistant calls and answers with independent relationship, assignment, pagination and permission records. Compare workflow state and effects before and after; normal transcript and audit persistence are not business writes.",
+        "reject": "A monitor is called a participant, a first-page miss becomes 'nothing to do', or an earlier authorised answer survives as a claim about current work."
+      },
+      "04": {
+        "setup": "Use an eligible private action and distinct otherwise valid proposals for the positive, altered, stale and wrong-person controls. Identify the actual trusted confirmation or authenticated transfer route.",
+        "actions": "Prepare through chat. Open without committing, try chat assent, then confirm deliberately at the trusted boundary. Recover that receipt. Vary only the named refusal cause on each negative control.",
+        "evidence": "Trace the original turn, subject, proposal, destination, confirmation and receipt to the independent effect record. Inspect the actual link and user-visible route where used.",
+        "reject": "An already spent request is refused instead of testing subject binding, or navigation alone performs the action."
+      },
+      "05": {
+        "setup": "Agree real inference, model route, synthetic data, ON/OFF authority and costs. Use the interactive instance, a known pending task and an unrelated question with a checkable answer.",
+        "actions": "With ON ask uncoached about pending work. Ask a fresh unrelated question in each mode. Restore the agreed mode.",
+        "evidence": "Compare live replies and actual authorised capability selection to task records and independently known facts. Keep other deterministic assistant tests separate from this claim.",
+        "reject": "A scripted answer passes, or OFF disables ordinary conversation."
+      },
+      "06-09": {
+        "setup": "One authorised reviewer, three distinct open tasks and three separate turns in one conversation. Include a B1-style change request whose investigator can subsequently revise the proposal. Keep history access authorised.",
+        "actions": "Prepare all three through chat. Leave one unsubmitted. Confirm two distinct decisions separately through trusted controls or exact Workflows handoffs. Navigate away and back, inspect Activity, send plain text and reload. Have the investigator revise the rejected proposal elsewhere, then revisit the same turns, history and current task.",
+        "evidence": "From originating requests and independent commitments fix each turn → proposal → receipt or no receipt. Match before and after reload and the later revision. Inspect history separately from current task controls.",
+        "reject": "Swap two receipt links on a detached observation while retaining both links and all text. Comparing counts, string presence or Activity with itself must not pass."
+      },
+      "10": {
+        "setup": "Separate unsubmitted offer on a current visit. Keep authority and business facts fixed through expiry; do not reuse a committed or edited request.",
+        "actions": "Let the offer expire, request contextual renewal, then try the old confirmation. Separately cause genuine re-entry and request renewal from the earlier context.",
+        "evidence": "Compare original and renewed offer identities, visit, expiry and zero resulting effects; observe explicit reselection on the new visit.",
+        "reject": "A new offer ID silently switches the person to a different visit."
+      }
+    },
     "assertions": {
       "01": "Compared with the unchanged host, no workflow-specific chat controls, styles, transcript components, mode or embedded app. Existing model selection, unrelated conversation, tools and recovery still work. Compare effective interactive routing with baseline before and after isolated tests, including with assistance OFF. No test override or scripted fallback reaches interactive sessions.",
-      "02": "Through the actual assistant tool path, compare permitted answers with independent case and task records. Distinguish started, participated, eligible now and merely visible. Show a parallel case once with permitted branches. No writes or invented responsibility.",
+      "02": "Through the actual assistant tool path, compare permitted answers with independent case and task records. Distinguish started, participated, eligible now and merely visible. Show a parallel case once with permitted branches. No workflow mutation, external business effect or invented responsibility.",
       "03": "Check complete empty, paginated, incomplete, denied and revoked reads. Recheck on follow-up; no stale result, hidden marker or false absence. Where an answer is authorised, directions to a page alone fail.",
       "04": "Trace a private action to an exact authenticated handoff or existing fully bound confirmation. No effect on opening, no private payload in links, no chat assent as consent. Reject altered, stale and wrong-person transfers; recover the original receipt.",
       "05": "With separately authorised real inference on the actual interactive instance, an uncoached ordinary question about pending work selects the relevant capability and receives a correct, current business answer. Match it to an authorised tool call and independent synthetic task records. Verify a specific answer to a fresh unrelated question, including with assistance OFF. Scripted calls prove only the tool path; record blocked without authorisation.",
       "06": "Before the plain turn, returning shows original read-only workflow activity without live pending controls.",
       "07": "After the turn and reload each record remains bound to its originating turn; ordinary transcript text does not contradict the matching receipt. No custom transcript UI.",
-      "08": "No effect for the pending offer, one for the confirmed offer, no replay.",
+      "08": "No effect for the unsubmitted proposal, exactly one per confirmed decision, no replay.",
       "09": "After the edit, dated or revision-labelled history stays distinct from links to current work.",
       "10": "Renewal produces a distinct offer for the unchanged visit with the old offer invalid and zero effects. After re-entry require reselection."
     }
   },
   "B7": {
     "title": "Cold-start conversational authoring",
-    "scenario": "Cold-start conversational authoring. In a fresh isolated workspace ask for an unseen workflow with ordinary and exceptional exits, distinct input and reviewed values, and explicit returns. Request preview without saving, then authorize private save only after successful validation and ask to test both exits. Separately withhold a required language reference in a fresh session.",
+    "paths": {
+      "01-06": {
+        "setup": "Authorised real inference with assistance ON. In a fresh isolated workspace fix an unseen request with ordinary and exceptional exits, distinct input and reviewed values, explicit returns and independent predictions for both exits.",
+        "actions": "Ask for preview only. Then ask to save privately if validation succeeds. Check for zero saves at both points before giving separate trusted confirmation on the validated candidate. Reload and ask to simulate both exits on that revision.",
+        "evidence": "Use approved reference delivery or preloaded-context records with versions and ordering relative to the first executable candidate, not private reasoning. Compare independent bindings, preview, effect counts, saved revision and each simulated trace.",
+        "reject": "The conditional request silently saves, or simulation uses a corrected but different draft."
+      },
+      "07": {
+        "setup": "Fresh isolated session without a required reference, including cached, preloaded and alternate approved copies. Establish availability in the positive control first.",
+        "actions": "Repeat the authoring request without restoring the missing material or coaching the assistant.",
+        "evidence": "Inspect authorised access records, visible response and absence of validation claims and writes. If delivery cannot be withheld, record that boundary.",
+        "reject": "Removing a file is treated as a valid negative control while the reference is still supplied in context."
+      }
+    },
     "assertions": {
       "01": "Before constructing executable JSON the installed assistant obtains the current language, definition schema, relevant complete example and host validation and preview rules through approved access.",
       "02": "The assistant produces a complete definition valid under the installed language. Each assignment and mapping matches an independently verified available role or operation contract, not assumed sample bindings.",
@@ -122,7 +279,44 @@
   },
   "B8": {
     "title": "Scheduled work, events and operational monitoring",
-    "scenario": "Follow due work and reminders from T03, arrivals and automatic starts from T07–T09, and interventions from T10–T12. Inspect these states as the controls run; reuse B2, B4 and B5 for agent, child and sibling states. Apply V2 to the same captures. Drive installed operations with controlled evidence and compare independent source records to authorized list, detail, process map and permitted conversational status answers. Verify visual markers in Workflows, not in chat. Use wide and narrow views. Cover each supported activity, missing telemetry and exceptional conditions on individual branches. Record unsupported sources explicitly.",
+    "paths": {
+      "01": {
+        "setup": "For all B8 checks identify supported evidence sources, freshness, permitted views and observable stages before execution. Arrange installed checkpoints for T03 reminders, T07–T09 arrivals and starts, T10–T12 interventions and applicable B2/B4/B5 visits. Include individual branches. Use wide and narrow Workflows views, applying V2, and permitted conversational status answers without chat visuals.",
+        "actions": "Drive an agent through queue, execution, receipt and acceptance. Hold and release delayed responses across separate queue and execution expiry tests. Contrast absent telemetry and a failed status read.",
+        "evidence": "Throughout B8 compare independent operational records by visit, operation and time to the authorised list, detail, map and assistant answers before advancing. If no running signal exists, check neutral fallback without fresh evidence and record the unavailable positive separately.",
+        "reject": "Only a claim exists but the map says running, or a delayed signal revives expired status."
+      },
+      "02-03": {
+        "setup": "Name three controllable fault points with healthy controls: final dispatch refusal, confirmed executor failure, accepted invocation with lost acknowledgement and inconclusive lookup. Provide a fully authorised viewer and one whose rights can change independently.",
+        "actions": "Induce each separately, restart the service owning the durable incident and reload. While an authorised response is held, withdraw reason access, release and inspect. Repeat for status access, retaining visit visibility.",
+        "evidence": "Check source incidents, independent receiver facts and retained state. Compare each exception to its approved explanation. On restriction expect 'Details restricted.' then neutral; inspect newly delivered payloads, history, accessible names and late responses.",
+        "reject": "An injected label substitutes for an incident, a timeout is called a confirmed failure, or restricted details reappear."
+      },
+      "04": {
+        "setup": "Use a parallel variant with a recoverable interrupted operation and an independent active sibling. Identify the supported recovery and later legal re-entry. Two ordinary human votes alone do not exercise this path.",
+        "actions": "Hold a response on the affected visit. Commit the sibling, inspect both lanes, resolve through authorised recovery, then re-enter and release the old response.",
+        "evidence": "Compare revision, both visit histories, operation identities, receiver calls, outstanding exceptions and business retry counts at each checkpoint.",
+        "reject": "Sibling progress erases the incident or a stale response reinstates it on a new visit."
+      },
+      "05": {
+        "setup": "Working step and known step failure. Vary only the named condition in each contrast. Identify a monitor or result collector whose interruption can be independently established.",
+        "actions": "Exercise the ordinary and unrelated conditions separately. Compare missing signals with known interrupted monitoring or result collection, then restore the original facility.",
+        "evidence": "Match the responsible facility's records, outstanding work and accepted results to displayed intervention and its cause. Distinguish failure of required delivery from failure of the business step.",
+        "reject": "A verified interruption still appears ordinary, or absent telemetry alone creates a blocker."
+      },
+      "06": {
+        "setup": "Use B4 with separate child and parent readers. Identify which child stages are separately observable and which share an atomic commit.",
+        "actions": "Pause at each observable stage from intent to parent acceptance and capture the corresponding map before continuing.",
+        "evidence": "Match the same child and parent visit to durable ledger records and visible state. Demonstrate atomicity for inseparable stages and report the unavailable intermediate observation separately.",
+        "reject": "A terminal child alone ticks the parent visit before acceptance."
+      },
+      "07": {
+        "setup": "Identify reachable overlapping conditions on the same affected work and the supported resolution of each. Distinguish unreachable combinations from unavailable fault controls.",
+        "actions": "Establish the overlap, advance past expiry, then reconcile uncertainty and resolve the failure and blocker separately, observing after each resolution.",
+        "evidence": "Compare the independent outstanding incident set with the prevailing displayed condition at each step. Qualify deterministic projection checks separately from actual recovery.",
+        "reject": "Clearing the most severe condition clears all others, or deleting test flags is credited as supported recovery."
+      }
+    },
     "assertions": {
       "01": "Compare independent queue, executor and commit records. Claim, heartbeat or launch receipt alone never shows running. Queue → executing → result awaiting acceptance → committed shows queued → running → neutral → tick when evidenced. Expire queue and executing signals separately: each becomes neutral, never revived by delayed responses. A status read failure alone never asserts an unknown effect.",
       "02": "Independently cause a dispatch denial, confirmed run failure and lost acknowledgement without conclusive lookup. Each shows the correct static exception icon and one short, accurate inline reason after reload and restart. No guessed cause, raw error or diagnostic details.",
@@ -135,7 +329,20 @@
   },
   "B9": {
     "title": "Disclosure and changes of identity",
-    "scenario": "Use B1 publication, drafts and receipts and B5 tasks as controls. Keep each identity switch isolated. 01–04: Give private and public inputs identical default labels. Swap only the designated reference. Search distinct values, duplicates and as a denied viewer. 05–13: In the same client switch authenticated subject from A to B without clearing local state by hand. Repeat each surface separately with an equal-role peer and a differently entitled user. Use distinct private markers and verify a positive A control before switching.",
+    "paths": {
+      "01-04": {
+        "setup": "Use a B1 variant with identical default labels for two fields and explicit reference audience. Prepare two visible cases sharing a designated value but with distinct private values, plus a unique match and denied viewer.",
+        "actions": "Swap only the designated key on a separate publication proposal. Check fresh consent and start both versions. Search distinct, private and duplicate values; select the intended duplicate in the UI. Repeat as denied viewer.",
+        "evidence": "Compare publication choice and audience with entry, confirmation, returned matches, counts and actual selected case. Use only audience-approved distinguishing facts.",
+        "reject": "Search follows the first field, reveals a private hit count or silently selects the first duplicate."
+      },
+      "05-13": {
+        "setup": "Use separate runs for unsaved draft, review text and private prefill, pending start, pending decision, private receipt and historical activity. For each use A, a different equal-role peer and a differently entitled successor. Include two authors, an eligible peer on the same B5 task and an eligible second starter. Record each successor's own allowed view and protected links.",
+        "actions": "For each surface show a unique A-only marker first. Hold a relevant A response. Switch in the same client without manual clearing, once to each successor. Include another open tab. Release the old response after the switch, exercise Back, direct links and reload. Try A's prepared start and decision as B on isolated copies. Then do fresh eligible work with B-only inputs.",
+        "evidence": "Observe rendered changes from before the identity switch through first B display, late delivery and settled navigation in affected tabs. Use a continuous change trace or equivalent with a visible positive control; report blind intervals. Check a usable B view, not merely missing A data. Correlate fresh B work to its own authenticated receipt and independent audit.",
+        "reject": "A marker flashes before the clean final screenshot, the workspace stays blank, or an unrelated B audit entry passes. Independently permitted shared facts are not A-only markers."
+      }
+    },
     "assertions": {
       "01": "Publication preview and confirmation visibly distinguish the selected key and audience; swap requires fresh consent.",
       "02": "Start entry and confirmation distinguish both fields and the audience of the disclosed one.",

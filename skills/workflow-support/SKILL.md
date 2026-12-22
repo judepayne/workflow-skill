@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "2.0.0"
+  version: "3.0.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -26,7 +26,7 @@ Implementer: confirm the checkout, project instructions and whether it is the ta
 
 ## II. Plan
 
-Implementer: [map the complete installation](references/process/assessment.md#plan-the-installation) and agree observable boundaries. Include rule ownership, prerequisites, affected files, risks, proof methods and gaps. Keep one plan.
+Implementer: [map the complete installation](references/process/assessment.md#plan-the-installation) and agree observable boundaries. Include rule ownership, prerequisites, affected files and risks. [Check path feasibility](references/verification/evidence.md#path-feasibility) before building: can the approved actors reach each checkpoint and distinguish the wrong result? Keep one plan.
 
 ## III. Consult
 
