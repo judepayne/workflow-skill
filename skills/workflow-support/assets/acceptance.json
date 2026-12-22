@@ -1,81 +1,60 @@
 {
-  "E1.1": {
-    "scenario": "Author a human handoff with a review, correction and final value. Preview, publish and start separately.",
+  "B1": {
+    "title": "Human handoff and correction",
+    "scenario": "Use one review draft for the main path. Run the competing edit, lost response and exact-value contrasts on controlled variants; validate editable bindings in T14. 01–03: Switch drafts and refresh. Open revision 1 in sessions A and B. Save a title in B. Reopen that draft in place in A, edit a different field and save. 04–06: Author a human handoff with a review, correction and final value. Preview, publish and start separately. 07–11: Reviewer requests change. Try a blank reason, then enter reason R, go back from confirmation, submit and have the investigator open the alert. 12–21: Investigator replaces A with distinct B. Original reviewer approves B. Reload and check independent persisted evidence. 22–23: Drop a response after commit, complete another request, then reload. 24–30: Compare exact authoring and input values with what the UI shows, stores and routes. Use adjacent integers 9007199254740991, 9007199254740992 and 9007199254740993, plus a supported small pair. Give the last two large values different routes. Separately exercise editable text and significant whitespace.",
     "assertions": {
-      "01": "After preview: zero publications and zero cases for this definition.",
-      "02": "After publication confirmation: one exact version and still zero cases.",
-      "03": "After separate start confirmation: exactly one case pinned to that version and content."
+      "01": "Refresh opens the selected draft with its own source, not the previous selection.",
+      "02": "Reopening never combines stale editable fields with a newer revision token.",
+      "03": "Independent read preserves both edits or shows B intact with an explicit stale refusal in A.",
+      "04": "After preview: zero publications and zero cases for this definition.",
+      "05": "After publication confirmation: one exact version and still zero cases.",
+      "06": "After separate start confirmation: exactly one case pinned to that version and content.",
+      "07": "Blank required reason is identified at the field; case, evidence and work assignments remain unchanged.",
+      "08": "Back restores R and other edits without submitting.",
+      "09": "Submit creates one inbox handoff to the intended investigator.",
+      "10": "Opening the task shows exact R and original value A without advancing the case.",
+      "11": "Where supported, the authorized alert opens that same task without deciding it.",
+      "12": "Returning review displays original A. Displayed reason equals R. Displayed correction equals B.",
+      "13": "Approval confirmation identifies B, not A.",
+      "14": "Persisted approved value equals B.",
+      "15": "Terminal return to the caller equals B, independently of the form and stored proposal.",
+      "16": "Recorded outcome is the declared approval outcome.",
+      "17": "Exactly one finish is recorded.",
+      "18": "Human sequence is starter, original reviewer, investigator, original reviewer with exact test identities.",
+      "19": "No pending review remains.",
+      "20": "Initial approval is muted and labelled not taken at the initial review. Final rejection is muted and labelled not taken at the returning review.",
+      "21": "After reload the authorized history and fresh readback still agree with the confirmed evidence and result.",
+      "22": "Original request recovers its own authorized receipt and effect, not the latest receipt.",
+      "23": "Reconciliation causes no second write or external execution.",
+      "24": "On authoring and reopening, every accepted integer literal equals its exact source; unsupported literals fail explicitly before save or publication, never round silently.",
+      "25": "Accepted start values retain their exact digits through confirmation; unsupported values are refused before effect. The supported pair succeeds.",
+      "26": "For each accepted value the actual guard evidence and destination match an independent exact comparison against the original literal.",
+      "27": "Stored input and caller-visible terminal return both equal the exact accepted value, checked without conversion through the UI number type.",
+      "28": "Invalid edits give an actionable error without a crash or write; correcting the value permits submission.",
+      "29": "Values differing only by repeated spaces or line breaks are visibly distinguishable on confirmation, not just in the underlying document.",
+      "30": "Receipt and subsequent review preserve and show each exact accepted distinction."
     }
   },
-  "E1.2": {
-    "scenario": "Reviewer requests change. Try a blank reason, then enter reason R, go back from confirmation, submit and have the investigator open the alert.",
-    "assertions": {
-      "01": "Blank required reason is identified at the field; case, evidence and work assignments remain unchanged.",
-      "02": "Back restores R and other edits without submitting.",
-      "03": "Submit creates one inbox handoff to the intended investigator.",
-      "04": "Opening the task shows exact R and original value A without advancing the case.",
-      "05": "Where supported, the authorized alert opens that same task without deciding it."
-    }
-  },
-  "E1.3": {
-    "scenario": "Investigator replaces A with distinct B. Original reviewer approves B. Reload and check independent persisted evidence.",
-    "assertions": {
-      "01": "Returning review displays original A.",
-      "02": "Displayed reason equals R.",
-      "03": "Displayed correction equals B.",
-      "04": "Approval confirmation identifies B, not A.",
-      "05": "Persisted approved value equals B.",
-      "06": "Terminal return to the caller equals B, independently of the form and stored proposal.",
-      "07": "Recorded outcome is the declared approval outcome.",
-      "08": "Exactly one finish is recorded.",
-      "09": "Human sequence is starter, original reviewer, investigator, original reviewer with exact test identities.",
-      "10": "No pending review remains.",
-      "11": "Initial approval is muted and labelled not taken at the initial review.",
-      "12": "Final rejection is muted and labelled not taken at the returning review.",
-      "13": "After reload the authorized history and fresh readback still agree with the confirmed evidence and result."
-    }
-  },
-  "E1.4": {
-    "scenario": "Compare exact authoring and input values with what the UI shows, stores and routes. Use adjacent integers 9007199254740991, 9007199254740992 and 9007199254740993, plus a supported small pair. Give the last two large values different routes. Separately exercise editable text and significant whitespace.",
-    "assertions": {
-      "01": "On authoring and reopening, every accepted integer literal equals its exact source; unsupported literals fail explicitly before save or publication, never round silently.",
-      "02": "Accepted start values retain their exact digits through confirmation; unsupported values are refused before effect. The supported pair succeeds.",
-      "03": "For each accepted value the actual guard evidence and destination match an independent exact comparison against the original literal.",
-      "04": "Stored input and caller-visible terminal return both equal the exact accepted value, checked without conversion through the UI number type.",
-      "05": "Integer and Boolean bindings to editable text fields each fail validation before publication; a string binding succeeds.",
-      "06": "Invalid edits give an actionable error without a crash or write; correcting the value permits submission.",
-      "07": "Values differing only by repeated spaces or line breaks are visibly distinguishable on confirmation, not just in the underlying document.",
-      "08": "Receipt and subsequent review preserve and show each exact accepted distinction."
-    }
-  },
-  "E2.1": {
-    "scenario": "Set one lookup and a two-correction limit. Approve immediately in one case and after a changed correction in a second.",
+  "B2": {
+    "title": "Automated lookup, correction and investigation",
+    "scenario": "Run four cases of the same bounded workflow. Start each with a fresh lookup and two corrections available. 01–04: Set one lookup and a two-correction limit. Approve immediately in one case and after a changed correction in a second. 05–09: Repeat the same instruction twice with a supported unchanged second result. Reject again; approve a distinct manual resolution. 10–12: First correction reports unsupported; decline the manual proposal.",
     "assertions": {
       "01": "First case executed exactly one lookup and zero corrections; return equals lookup value.",
       "02": "Second executed exactly one lookup and one correction with the rejected value and reason.",
       "03": "New review shows the changed value and one correction remaining.",
-      "04": "Second terminal return equals the changed value."
+      "04": "Second terminal return equals the changed value.",
+      "05": "Second correction used the latest rejected value and same feedback, not a reset to the initial input.",
+      "06": "Fresh visit shows equal previous and current proposals as unchanged, with a blank new reason.",
+      "07": "Zero remaining is accurate on review, confirmation and finished history, including unused exits.",
+      "08": "Third rejection goes directly to investigation; final execution counts are one lookup and two corrections.",
+      "09": "Approved terminal return equals the investigator's distinct value.",
+      "10": "Immediate investigation, no invented change or unchanged-success review.",
+      "11": "Exactly one lookup and one correction executed.",
+      "12": "Terminal outcome unresolved, with no approved value."
     }
   },
-  "E2.2": {
-    "scenario": "Repeat the same instruction twice with a supported unchanged second result. Reject again; approve a distinct manual resolution.",
-    "assertions": {
-      "01": "Second correction used the latest rejected value and same feedback, not a reset to the initial input.",
-      "02": "Fresh visit shows equal previous and current proposals as unchanged, with a blank new reason.",
-      "03": "Zero remaining is accurate on review, confirmation and finished history, including unused exits.",
-      "04": "Third rejection goes directly to investigation; final execution counts are one lookup and two corrections.",
-      "05": "Approved terminal return equals the investigator's distinct value."
-    }
-  },
-  "E2.3": {
-    "scenario": "First correction reports unsupported; decline the manual proposal.",
-    "assertions": {
-      "01": "Immediate investigation, no invented change or unchanged-success review.",
-      "02": "Exactly one lookup and one correction executed.",
-      "03": "Terminal outcome unresolved, with no approved value."
-    }
-  },
-  "E2.4": {
+  "B3": {
+    "title": "Business verification and publication gates",
     "scenario": "Before drafting, specify a two-correction limit for business-01/02 and return of the approved name for business-06/07. Verify through installed preview. Save and reopen the passing callable draft, then change its return mapping to return U.",
     "assertions": {
       "01": "Both budget variants validate. Under repeated rejection the verifier counts two versus three correction visits; only two meets the limit.",
@@ -85,102 +64,97 @@
       "05": "With all executable checks passing, assign investigation to a different eligible team than agreed. Show both teams for author review; missing or declined acceptance blocks publication. Correct the assignment and obtain fresh acceptance with publication confirmation."
     }
   },
-  "E3.1": {
-    "scenario": "Expose an example without a publication. Preview, save and reopen a draft referencing it. Compare a valid control.",
-    "assertions": {
-      "01": "Preview draws the process and identifies the missing dependency without treating the example as callable.",
-      "02": "Reopened draft still has its exact source, visible map and dependency blocker.",
-      "03": "Publication fails for that dependency, creates no version; the valid control succeeds."
-    }
-  },
-  "E3.2": {
-    "scenario": "Publish the child separately, repair and publish the parent. Run each outcome with distinguishable result values.",
-    "assertions": {
-      "01": "Retrieved contract matches the exact published version, input types and outcome-specific return fields.",
-      "02": "Each child receives the mapped inputs and is linked to the correct parent visit and version.",
-      "03": "For every outcome, actual child values map to the specified parent values and recorded route.",
-      "04": "For each visit the displayed taken destination and each untaken alternative match those records.",
-      "05": "A contract-only reader can validate a parent against an eligible child. With the same public signature but a nested call in a branch, the host refuses that child without exposing either private source."
-    }
-  },
-  "E3.3": {
-    "scenario": "Use one scoped discovery interface with a verified operation, an interactive-only skill and a missing dependency. Vary caller visibility, source completeness and availability. Also submit the draft without prior client discovery.",
+  "B4": {
+    "title": "Discovery, dependencies and child workflows",
+    "scenario": "Use the same catalogue and parent draft where possible. Isolate each missing prerequisite against a working control. 01–04: Use one scoped discovery interface with a verified operation, an interactive-only skill and a missing dependency. Vary caller visibility, source completeness and availability. Also submit the draft without prior client discovery. 05–07: Expose an example without a publication. Preview, save and reopen a draft referencing it. Compare a valid control. 08–12: Publish the child separately, repair and publish the parent. Run each outcome with distinguishable result values.",
     "assertions": {
       "01": "Focused discovery reports the verified operation and its limits despite the missing dependency. Only a complete authorized lookup establishes absence within scope.",
       "02": "The skill works interactively but lacks unattended support. Validation and preview independently flag that step even when client discovery was skipped; an eligible release works as a control.",
       "03": "A partial source preserves independent matches and signals incompleteness. A restricted caller sees no hidden identifier, count or revealing diagnostic; neither result implies global absence.",
-      "04": "Disable a required operation after successful preview. Publication rechecks, refuses for that dependency and creates no version. Restore it, reverify and confirm separately; publication succeeds without invoking the operation."
+      "04": "Disable a required operation after successful preview. Publication rechecks, refuses for that dependency and creates no version. Restore it, reverify and confirm separately; publication succeeds without invoking the operation.",
+      "05": "Preview draws the process and identifies the missing dependency without treating the example as callable.",
+      "06": "Reopened draft still has its exact source, visible map and dependency blocker.",
+      "07": "Publication fails for that dependency, creates no version; the valid control succeeds.",
+      "08": "Retrieved contract matches the exact published version, input types and outcome-specific return fields.",
+      "09": "Each child receives the mapped inputs and is linked to the correct parent visit and version.",
+      "10": "For every outcome, actual child values map to the specified parent values and recorded route.",
+      "11": "For each visit the displayed taken destination and each untaken alternative match those records.",
+      "12": "A contract-only reader can validate a parent against an eligible child. With the same public signature but a nested call in a branch, the host refuses that child without exposing either private source."
     }
   },
-  "E4.1": {
-    "scenario": "Run both approval orders. Separately retry private work while its sibling is complete.",
-    "assertions": {
-      "01": "In both orders the first success alone does not join.",
-      "02": "Retry changes only that lane's attempt; sibling retains its result, actor and completion.",
-      "03": "Both successful results survive with exactly one final join in each order.",
-      "04": "Race a sibling approval with recording an uncertain child start at unchanged business revision. Both updates survive reload, only the approval advances revision, and the group remains open without another start."
-    }
-  },
-  "E4.2": {
-    "scenario": "Chain a second group reusing local names. Test automatic decision and immediate all-complete join, then a variant with a different human action under the reused names.",
-    "assertions": {
-      "01": "Last confirmation in group one succeeds; repeating it produces no second effect.",
-      "02": "Automatic second group finishes without another human action; exactly one join per group.",
-      "03": "In the variant the second group's own action opens and completes, not the earlier action.",
-      "04": "History and map match actors, branch routes and joins separately for each group visit."
-    }
-  },
-  "E4.3": {
-    "scenario": "Legal rejects A and Finance approves A with distinct notes in both orders. Restart after the first answer. Revise to B and approve twice.",
+  "B5": {
+    "title": "Parallel decisions and fresh review",
+    "scenario": "Use the same split and revision for the returning-review, lane and version checks in V1–V3. Test branch validation before publication in T14. Legal rejects A and Finance approves A with distinct notes in both orders. Restart after the first answer. Revise to B and approve twice.",
     "assertions": {
       "01": "Both see frozen A. Reload preserves the completed contribution and outstanding offer, with unchanged parent data and no early join.",
       "02": "Both orders collect identical decisions and notes under their own names once. Parent rules select revision, not approval.",
-      "03": "Both receive fresh offers for B. Neither old answer counts; replay cannot change the new round. Two fresh approvals join once and finish, retaining both histories.",
-      "04": "Before publication reject undeclared parent access, sibling reads and writes to inputs or joined results. Accept equivalent local field names in independent branches."
+      "03": "Both receive fresh offers for B. Neither old answer counts; replay cannot change the new round. Two fresh approvals join once and finish, retaining both histories."
     }
   },
-  "E4.4": {
-    "scenario": "Parallel join followed by scheduled work. Use a controlled clock: enter Legal and Finance at T, approve at T+1h and T+4h in both orders on separate cases. Join directly into a human review with after_entry P1D and remind_before PT1H.",
+  "B6": {
+    "title": "Conversation, handoff and receipt history",
+    "scenario": "Ask about existing B1 and B5 work where authorised. Use distinct offers for the history contrast. 01–05: Ask about current involvement in the ordinary conversation, then ask what needs action. Vary caller and case state, interleave an unrelated message and repeat after a change elsewhere. Compare ON and OFF under the agreed disclosure policy. 06–10: Initiate two offers in ordinary conversation. Leave one pending, confirm the other through an existing trusted confirmation or exact Workflows handoff. Navigate away and back, send plain text, reload, then edit the subject elsewhere.",
     "assertions": {
-      "01": "Both approval commits succeed in each order, not just their preparations.",
-      "02": "Persisted history retains each approval exactly once with the correct actor and lane.",
-      "03": "No join after the first approval; exactly one join commits with the last approval.",
-      "04": "The scheduled review visit starts at the final approval time T+4h.",
-      "05": "Persisted due_at is T+28h, exactly 24 hours after that visit begins.",
-      "06": "Persisted remind_at is T+27h, one hour before due_at.",
-      "07": "Reload and restart before the reminder preserve the same visit, due_at and remind_at.",
-      "08": "No early reminder. At T+27h deliver exactly once to the approved synthetic destination; repeated scans and restart do not duplicate delivery.",
-      "09": "The scheduled reviewer can complete the case; no pending schedule remains for that visit.",
-      "10": "Repeat with the join entering a second parallel group reusing lane and step names. Schedule its Finance review, complete its sibling and verify 01–09 in both first-group orders, with separate joins and no inherited timestamps."
+      "01": "Compared with the unchanged host, no workflow-specific chat controls, styles, transcript components, mode or embedded app. Existing model selection, unrelated conversation, tools and recovery still work. Compare effective interactive routing with baseline before and after isolated tests, including with assistance OFF. No test override or scripted fallback reaches interactive sessions.",
+      "02": "Through the actual assistant tool path, compare permitted answers with independent case and task records. Distinguish started, participated, eligible now and merely visible. Show a parallel case once with permitted branches. No writes or invented responsibility.",
+      "03": "Check complete empty, paginated, incomplete, denied and revoked reads. Recheck on follow-up; no stale result, hidden marker or false absence. Where an answer is authorised, directions to a page alone fail.",
+      "04": "Trace a private action to an exact authenticated handoff or existing fully bound confirmation. No effect on opening, no private payload in links, no chat assent as consent. Reject altered, stale and wrong-person transfers; recover the original receipt.",
+      "05": "With separately authorised real inference on the actual interactive instance, an uncoached ordinary question about pending work selects the relevant capability and receives a correct, current business answer. Match it to an authorised tool call and independent synthetic task records. Verify a specific answer to a fresh unrelated question, including with assistance OFF. Scripted calls prove only the tool path; record blocked without authorisation.",
+      "06": "Before the plain turn, returning shows original read-only workflow activity without live pending controls.",
+      "07": "After the turn and reload each record remains bound to its originating turn; ordinary transcript text does not contradict the matching receipt. No custom transcript UI.",
+      "08": "No effect for the pending offer, one for the confirmed offer, no replay.",
+      "09": "After the edit, dated or revision-labelled history stays distinct from links to current work.",
+      "10": "Renewal produces a distinct offer for the unchanged visit with the old offer invalid and zero effects. After re-entry require reselection."
     }
   },
-  "E5.1": {
-    "scenario": "Switch drafts and refresh. Open revision 1 in sessions A and B. Save a title in B. Reopen that draft in place in A, edit a different field and save.",
+  "B7": {
+    "title": "Cold-start conversational authoring",
+    "scenario": "Cold-start conversational authoring. In a fresh isolated workspace ask for an unseen workflow with ordinary and exceptional exits, distinct input and reviewed values, and explicit returns. Request preview without saving, then authorize private save only after successful validation and ask to test both exits. Separately withhold a required language reference in a fresh session.",
     "assertions": {
-      "01": "Refresh opens the selected draft with its own source, not the previous selection.",
-      "02": "Reopening never combines stale editable fields with a newer revision token.",
-      "03": "Independent read preserves both edits or shows B intact with an explicit stale refusal in A."
+      "01": "Before constructing executable JSON the installed assistant obtains the current language, definition schema, relevant complete example and host validation and preview rules through approved access.",
+      "02": "The assistant produces a complete definition valid under the installed language. Each assignment and mapping matches an independently verified available role or operation contract, not assumed sample bindings.",
+      "03": "The user receives a preview distinguished from execution. The conditional request alone saves nothing. Save only after successful validation and a trusted human confirmation bound to that exact candidate. No publication, case, dispatch, activation or notification occurs.",
+      "04": "Authorized readback after reload identifies the private revision and matches the validated definition and agreed expectations exactly.",
+      "05": "On that revision the ordinary simulation matches independently expected visit counts, presented values, outcome and exact returned fields.",
+      "06": "On that revision the exceptional simulation matches its own expected visits, presented values, outcome and returns including required omissions. The assistant distinguishes simulated observations from live work.",
+      "07": "With the reference unavailable the assistant identifies the gap and offers a business outline without inventing syntax, probing unrelated resources, saving or claiming validation."
     }
   },
-  "E5.2": {
-    "scenario": "Initiate two offers in ordinary conversation. Leave one pending, confirm the other through an existing trusted confirmation or exact Workflows handoff. Navigate away and back, send plain text, reload, then edit the subject elsewhere.",
+  "B8": {
+    "title": "Scheduled work, events and operational monitoring",
+    "scenario": "Follow due work and reminders from T03, arrivals and automatic starts from T07–T09, and interventions from T10–T12. Inspect these states as the controls run; reuse B2, B4 and B5 for agent, child and sibling states. Apply V2 to the same captures. Drive installed operations with controlled evidence and compare independent source records to authorized list, detail, process map and permitted conversational status answers. Verify visual markers in Workflows, not in chat. Use wide and narrow views. Cover each supported activity, missing telemetry and exceptional conditions on individual branches. Record unsupported sources explicitly.",
     "assertions": {
-      "01": "Before the plain turn, returning shows original read-only workflow activity without live pending controls.",
-      "02": "After the turn and reload each record remains bound to its originating turn; ordinary transcript text does not contradict the matching receipt. No custom transcript UI.",
-      "03": "No effect for the pending offer, one for the confirmed offer, no replay.",
-      "04": "After the edit, dated or revision-labelled history stays distinct from links to current work.",
-      "05": "Renewal produces a distinct offer for the unchanged visit with the old offer invalid and zero effects. After re-entry require reselection."
+      "01": "Compare independent queue, executor and commit records. Claim, heartbeat or launch receipt alone never shows running. Queue → executing → result awaiting acceptance → committed shows queued → running → neutral → tick when evidenced. Expire queue and executing signals separately: each becomes neutral, never revived by delayed responses. A status read failure alone never asserts an unknown effect.",
+      "02": "Independently cause a dispatch denial, confirmed run failure and lost acknowledgement without conclusive lookup. Each shows the correct static exception icon and one short, accurate inline reason after reload and restart. No guessed cause, raw error or diagnostic details.",
+      "03": "Withdraw reason access, then status access. Contrast an authorized viewer. No protected reason or condition leaks through payloads, history, accessible names or delayed refreshes.",
+      "04": "Record a sibling transition and its revision while preserving the affected visit, attempt and exception. Discard stale responses across re-entry. Under authorized supported recovery clear only resolved conditions, preserving evidence, operation identity rules and business retry budget. Failure alone never permits relaunch.",
+      "05": "Contrast an overdue review, business rejection, invalid unrelated delivery and a failed alert with step failure. Contrast missing telemetry with verified monitoring interruption: only the latter establishes a blocker, neither a negative result nor an uncertain dispatch.",
+      "06": "Compare the child ledger with the map across intended start, confirmed outstanding child, completion awaiting acceptance and parent acceptance: neutral, child wait, neutral, completed visit. Inspect intermediate stages only where observable.",
+      "07": "Where conditions overlap, unresolved effect uncertainty masks a failed attempt, and a confirmed unresolved failure masks a blocker. Resolve each independently and verify the next applicable condition; never clear uncertainty by expiry."
     }
   },
-  "E5.3": {
-    "scenario": "Drop a response after commit, complete another request, then reload.",
+  "B9": {
+    "title": "Disclosure and changes of identity",
+    "scenario": "Use B1 publication, drafts and receipts and B5 tasks as controls. Keep each identity switch isolated. 01–04: Give private and public inputs identical default labels. Swap only the designated reference. Search distinct values, duplicates and as a denied viewer. 05–13: In the same client switch authenticated subject from A to B without clearing local state by hand. Repeat each surface separately with an equal-role peer and a differently entitled user. Use distinct private markers and verify a positive A control before switching.",
     "assertions": {
-      "01": "Original request recovers its own authorized receipt and effect, not the latest receipt.",
-      "02": "Reconciliation causes no second write or external execution."
+      "01": "Publication preview and confirmation visibly distinguish the selected key and audience; swap requires fresh consent.",
+      "02": "Start entry and confirmation distinguish both fields and the audience of the disclosed one.",
+      "03": "Authorized search matches only the designated value; duplicates require selection.",
+      "04": "Private and denied searches disclose no protected matches, metadata or counts.",
+      "05": "After the switch the displayed identity is B, and no A data flashes or returns when a delayed A response arrives.",
+      "06": "A's private unsaved draft and edits are absent on B's workspace and after back navigation.",
+      "07": "A's unsent review text and private prefills are absent, including when B independently qualifies for the same task.",
+      "08": "Pending start and decision confirmations prepared by A disappear; B cannot continue A's intake as B.",
+      "09": "Private receipts and historical records belonging only to A are unavailable to B after navigation and reload.",
+      "10": "Submitting A's prepared requests as B fails for subject mismatch or denied access, with no new case or decision.",
+      "11": "The equal-role peer can independently open permitted work without inheriting A's edits or consent.",
+      "12": "The differently entitled peer sees only their own authorized actions and no private markers through direct links.",
+      "13": "Fresh work initiated by an eligible B records B's own inputs and authenticated identity in the receipt and independent audit."
     }
   },
-  "E5.4": {
-    "scenario": "Give two human actions different labels but converging guarded routes. Exercise each action on a separate case; include a first review and genuine returning reviews with equal and changed values. Inspect every enabled case view before and after reload.",
+  "V1": {
+    "title": "Decisions and returning evidence",
+    "scenario": "Use B1 for changed offers, B2 for unchanged offers, B5 for split review. Include the guarded convergence contrast on those paths or a focused variant. Give two human actions different labels but converging guarded routes. Exercise each action on a separate case; include a first review and genuine returning reviews with equal and changed values. Inspect every enabled case view before and after reload.",
     "assertions": {
       "01": "Pending maps distinguish both actions despite a common destination.",
       "02": "After commit the map names the actual action, selected condition and destination, matching independent history.",
@@ -195,54 +169,22 @@
       "11": "Withhold prior evidence on return, including during delayed delivery. No previous value, inferred equality, older visible substitute or private context leaks. Required evidence unavailable prevents action. Contrast an authorized viewer and a different group reusing the same lane names."
     }
   },
-  "E5.5": {
-    "scenario": "Ask about current involvement in the ordinary conversation, then ask what needs action. Vary caller and case state, interleave an unrelated message and repeat after a change elsewhere. Compare ON and OFF under the agreed disclosure policy.",
-    "assertions": {
-      "01": "Compared with the unchanged host, no workflow-specific chat controls, styles, transcript components, mode or embedded app. Existing model selection, unrelated conversation, tools and recovery still work. Compare effective interactive routing with baseline before and after isolated tests, including with assistance OFF. No test override or scripted fallback reaches interactive sessions.",
-      "02": "Through the actual assistant tool path, compare permitted answers with independent case and task records. Distinguish started, participated, eligible now and merely visible. Show a parallel case once with permitted branches. No writes or invented responsibility.",
-      "03": "Check complete empty, paginated, incomplete, denied and revoked reads. Recheck on follow-up; no stale result, hidden marker or false absence. Where an answer is authorised, directions to a page alone fail.",
-      "04": "Trace a private action to an exact authenticated handoff or existing fully bound confirmation. No effect on opening, no private payload in links, no chat assent as consent. Reject altered, stale and wrong-person transfers; recover the original receipt.",
-      "05": "With separately authorised real inference on the actual interactive instance, an uncoached ordinary question about pending work selects the relevant capability and receives a correct, current business answer. Match it to an authorised tool call and independent synthetic task records. Verify a specific answer to a fresh unrelated question, including with assistance OFF. Scripted calls prove only the tool path; record blocked without authorisation."
-    }
-  },
-  "E5.8": {
-    "scenario": "Cold-start conversational authoring. In a fresh isolated workspace ask for an unseen workflow with ordinary and exceptional exits, distinct input and reviewed values, and explicit returns. Request preview without saving, then authorize private save only after successful validation and ask to test both exits. Separately withhold a required language reference in a fresh session.",
-    "assertions": {
-      "01": "Before constructing executable JSON the installed assistant obtains the current language, definition schema, relevant complete example and host validation and preview rules through approved access.",
-      "02": "The assistant produces a complete definition valid under the installed language. Each assignment and mapping matches an independently verified available role or operation contract, not assumed sample bindings.",
-      "03": "The user receives a preview distinguished from execution. The conditional request alone saves nothing. Save only after successful validation and a trusted human confirmation bound to that exact candidate. No publication, case, dispatch, activation or notification occurs.",
-      "04": "Authorized readback after reload identifies the private revision and matches the validated definition and agreed expectations exactly.",
-      "05": "On that revision the ordinary simulation matches independently expected visit counts, presented values, outcome and exact returned fields.",
-      "06": "On that revision the exceptional simulation matches its own expected visits, presented values, outcome and returns including required omissions. The assistant distinguishes simulated observations from live work.",
-      "07": "With the reference unavailable the assistant identifies the gap and offers a business outline without inventing syntax, probing unrelated resources, saving or claiming validation."
-    }
-  },
-  "E5.9": {
-    "scenario": "Inspect the installed process on wide and narrow layouts, in Workflows directly and after authorised conversational handoff. Use two simultaneous human reviews, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow.",
+  "V2": {
+    "title": "Process markers and motion",
+    "scenario": "Use the active, partial, revised and finished B5 cases for human markers. 01–06: Inspect the installed process on wide and narrow layouts, in Workflows directly and after authorised conversational handoff. Use two simultaneous human reviews, complete one, then finish. Include a bypassed exit and a split decision. Compare normal and reduced motion over time with the same workflow. 07: During B8 compare each marker with the corresponding independent operational evidence.",
     "assertions": {
       "01": "Both active lanes simultaneously show a bold current step, accessible current status and a steady solid blue dot. Only the halos pulse; verify change over time, not just a still or element count.",
       "02": "Completing one lane replaces only its current marker with a green tick. The other stays current and pulsing. Finished work has no current or pulsing marker.",
       "03": "Reduced motion and the motion-off control independently stop animation without losing the filled current dot, static halo, completion ticks or accessible status.",
       "04": "The connected process remains below review, confirmation and receipt. Pending steps and side exits stay hollow and still. Each bypassed exit has a connector, dot and visit-specific Not taken label; it never interrupts the taken route.",
       "05": "When one lane declines first, its contribution is complete and the other lane remains active. After both complete, the parent checks the collected decisions once and shows the declared split route, not unanimous approval.",
-      "06": "A future return stays connected by a hollow node and plain step and actor text, with no button styling, interactive role or focus stop."
+      "06": "A future return stays connected by a hollow node and plain step and actor text, with no button styling, interactive role or focus stop.",
+      "07": "Current markers match the screen contract in shape, colour, accessible name and measured halo period. Without motion or colour they remain distinguishable. Ordinary steps add no status message. Verify human, queued and running agent, external wait, child wait and neutral presentations where applicable."
     }
   },
-  "E5.10": {
-    "scenario": "Drive installed operations with controlled evidence and compare independent source records to authorized list, detail, process map and permitted conversational status answers. Verify visual markers in Workflows, not in chat. Use wide and narrow views. Cover each supported activity, missing telemetry and exceptional conditions on individual branches. Record unsupported sources explicitly.",
-    "assertions": {
-      "01": "Current markers match the screen contract in shape, colour, accessible name and measured halo period. Without motion or colour they remain distinguishable. Ordinary steps add no status message. Verify human, queued and running agent, external wait, child wait and neutral presentations where applicable.",
-      "02": "Compare independent queue, executor and commit records. Claim, heartbeat or launch receipt alone never shows running. Queue → executing → result awaiting acceptance → committed shows queued → running → neutral → tick when evidenced. Expire queue and executing signals separately: each becomes neutral, never revived by delayed responses. A status read failure alone never asserts an unknown effect.",
-      "03": "Independently cause a dispatch denial, confirmed run failure and lost acknowledgement without conclusive lookup. Each shows the correct static exception icon and one short, accurate inline reason after reload and restart. No guessed cause, raw error or diagnostic details.",
-      "04": "Withdraw reason access, then status access. Contrast an authorized viewer. No protected reason or condition leaks through payloads, history, accessible names or delayed refreshes.",
-      "05": "Record a sibling transition and its revision while preserving the affected visit, attempt and exception. Discard stale responses across re-entry. Under authorized supported recovery clear only resolved conditions, preserving evidence, operation identity rules and business retry budget. Failure alone never permits relaunch.",
-      "06": "Contrast an overdue review, business rejection, invalid unrelated delivery and a failed alert with step failure. Contrast missing telemetry with verified monitoring interruption: only the latter establishes a blocker, neither a negative result nor an uncertain dispatch.",
-      "07": "Compare the child ledger with the map across intended start, confirmed outstanding child, completion awaiting acceptance and parent acceptance: neutral, child wait, neutral, completed visit. Inspect intermediate stages only where observable.",
-      "08": "Where conditions overlap, unresolved effect uncertainty masks a failed attempt, and a confirmed unresolved failure masks a blocker. Resolve each independently and verify the next applicable condition; never clear uncertainty by expiry."
-    }
-  },
-  "E5.11": {
-    "scenario": "Follow a version from draft outline to publication. Publish a newer version, explicitly select and start the older one, then compare its running case and completed history. Include parallel work, an exclusive choice, a return and a restricted viewer. Inspect Workflows directly and through authorised chat handoffs on wide and narrow screens.",
+  "V3": {
+    "title": "Version, composition and business readability",
+    "scenario": "Use B5 for the version contrast, B2 for repeated operations, B9 for disclosure and B6 for handoffs. Compare all applicable views during their own journeys. Follow a version from draft outline to publication. Publish a newer version, explicitly select and start the older one, then compare its running case and completed history. Include parallel work, an exclusive choice, a return and a restricted viewer. Inspect Workflows directly and through authorised chat handoffs on wide and narrow screens.",
     "assertions": {
       "01": "Before start and through confirmation the selected version has a readable static map with responsibilities, alternatives and outcomes, no execution annotations. Draft, sample run and real case are distinguishable. Viewing does not start work.",
       "02": "The case uses the same visual language, preserves its pinned version and shows actual visits and decisions. Responsibility remains legible in one consistent colour, independently of status; attribution matches authorized evidence. Repeated operations show matching Attempt 1, Attempt 2 and subsequent numbers in the map and activity wherever counts are permitted.",
@@ -252,16 +194,42 @@
       "06": "Compare installed template and case captures side by side with the corresponding desktop and phone designs. Preserve hierarchy and connected paths through each fork, lane and join. Contrast alternative routes sharing one destination with a real return; never duplicate common work or imply an extra visit. Record independent visual findings, material differences and any explicitly agreed adaptations. Marker presence or successful navigation alone cannot pass this check."
     }
   },
-  "E6.1": {
-    "scenario": "Give private and public inputs identical default labels. Swap only the designated reference. Search distinct values, duplicates and as a denied viewer.",
+  "T01": {
+    "title": "Lane isolation, retry and join",
+    "scenario": "Run both approval orders. Separately retry private work while its sibling is complete.",
     "assertions": {
-      "01": "Publication preview and confirmation visibly distinguish the selected key and audience; swap requires fresh consent.",
-      "02": "Start entry and confirmation distinguish both fields and the audience of the disclosed one.",
-      "03": "Authorized search matches only the designated value; duplicates require selection.",
-      "04": "Private and denied searches disclose no protected matches, metadata or counts."
+      "01": "In both orders the first success alone does not join.",
+      "02": "Retry changes only that lane's attempt; sibling retains its result, actor and completion.",
+      "03": "Both successful results survive with exactly one final join in each order.",
+      "04": "Race a sibling approval with recording an uncertain child start at unchanged business revision. Both updates survive reload, only the approval advances revision, and the group remains open without another start."
     }
   },
-  "E6.2": {
+  "T02": {
+    "title": "Adjacent groups and reused names",
+    "scenario": "Chain a second group reusing local names. Test automatic decision and immediate all-complete join, then a variant with a different human action under the reused names.",
+    "assertions": {
+      "01": "Last confirmation in group one succeeds; repeating it produces no second effect.",
+      "02": "Automatic second group finishes without another human action; exactly one join per group.",
+      "03": "In the variant the second group's own action opens and completes, not the earlier action.",
+      "04": "History and map match actors, branch routes and joins separately for each group visit."
+    }
+  },
+  "T03": {
+    "title": "Scheduling after join",
+    "scenario": "Parallel join followed by scheduled work. Use a controlled clock: enter Legal and Finance at T, approve at T+1h and T+4h in both orders on separate cases. Join directly into a human review with after_entry P1D and remind_before PT1H.",
+    "assertions": {
+      "01": "Both approval commits succeed in each order, not just their preparations.",
+      "02": "Persisted history retains each approval exactly once with the correct actor and lane.",
+      "03": "No join after the first approval; exactly one join commits with the last approval.",
+      "04": "The scheduled review visit starts at the final approval time T+4h. Persisted due_at is T+28h, exactly 24 hours after that visit begins. Persisted remind_at is T+27h, one hour before due_at.",
+      "05": "Reload and restart before the reminder preserve the same visit, due_at and remind_at.",
+      "06": "No early reminder. At T+27h deliver exactly once to the approved synthetic destination; repeated scans and restart do not duplicate delivery.",
+      "07": "The scheduled reviewer can complete the case; no pending schedule remains for that visit.",
+      "08": "Repeat with the join entering a second parallel group reusing lane and step names. Schedule its Finance review, complete its sibling and verify 01–07 in both first-group orders, with separate joins and no inherited timestamps."
+    }
+  },
+  "T04": {
+    "title": "Confirmation and competing changes",
     "scenario": "Display A. A sibling saves B privately under the same local key before selection and separately between preparation and confirmation. Race reviewers, then revoke access on another open offer.",
     "assertions": {
       "01": "Keep action, consequence, authority and attempt valid. For each timing the submission succeeds with A in persisted evidence, never B or a refusal solely for sibling progress.",
@@ -273,7 +241,8 @@
       "07": "Outside the group change the destination or, separately, the release or retry cost under an identical label. Reject old consent without effect; only fresh confirmation of the new consequence succeeds."
     }
   },
-  "E6.3": {
+  "T05": {
+    "title": "Model and support disclosure",
     "scenario": "Use synthetic markers in restricted material. Inspect actual model inputs, file exposure and managed input/result reads through direct and indirect support paths.",
     "assertions": {
       "01": "Restricted markers absent from unauthorized model requests and accessible file contents; contrast a permitted control.",
@@ -283,21 +252,8 @@
       "05": "Hold a reply after authorized processing but before delivery. Revoke the same user's access, then release it. No newly forbidden marker reaches the stream, user-readable saved reply or reopened history. An otherwise identical permitted control delivers the marker."
     }
   },
-  "E6.4": {
-    "scenario": "In the same client switch authenticated subject from A to B without clearing local state by hand. Repeat each surface separately with an equal-role peer and a differently entitled user. Use distinct private markers and verify a positive A control before switching.",
-    "assertions": {
-      "01": "After the switch the displayed identity is B, and no A data flashes or returns when a delayed A response arrives.",
-      "02": "A's private unsaved draft and edits are absent on B's workspace and after back navigation.",
-      "03": "A's unsent review text and private prefills are absent, including when B independently qualifies for the same task.",
-      "04": "Pending start and decision confirmations prepared by A disappear; B cannot continue A's intake as B.",
-      "05": "Private receipts and historical records belonging only to A are unavailable to B after navigation and reload.",
-      "06": "Submitting A's prepared requests as B fails for subject mismatch or denied access, with no new case or decision.",
-      "07": "The equal-role peer can independently open permitted work without inheriting A's edits or consent.",
-      "08": "The differently entitled peer sees only their own authorized actions and no private markers through direct links.",
-      "09": "Fresh work initiated by an eligible B records B's own inputs and authenticated identity in the receipt and independent audit."
-    }
-  },
-  "E6.5": {
+  "T06": {
+    "title": "Consent after authority restoration",
     "scenario": "Prepare two simultaneously valid alternative confirmations for reviewer A on one visit, plus a valid offer for reviewer B. Revoke A only, demonstrate denial on one alternative, then restore A before expiry. Keep the visit and business evidence unchanged. Repeat on every supported confirmation channel.",
     "assertions": {
       "01": "Both A offers are current before withdrawal; matched no-revocation controls can each commit on separate copies.",
@@ -310,7 +266,8 @@
       "08": "Revocation observed on one channel also invalidates A's outstanding consent on every other enabled channel; no channel can revive it."
     }
   },
-  "E7.1": {
+  "T07": {
+    "title": "Submitted work and correlation",
     "scenario": "Submit once per case. Deliver completion before and after registration in separate cases. Restart and redeliver.",
     "assertions": {
       "01": "Independent service evidence proves one submission per case, no restart resubmit.",
@@ -318,7 +275,8 @@
       "03": "Attempt a second wait on the spent ticket: reject reuse, never strand in normal waiting."
     }
   },
-  "E7.2": {
+  "T08": {
+    "title": "Independent arrivals and activation",
     "scenario": "Deliver independent arrivals before and after entry across source clock rollback. Publish, then independently activate an automatic start.",
     "assertions": {
       "01": "Only the eligible occurrence advances the wait once, independent of sender time.",
@@ -326,7 +284,8 @@
       "03": "After activation a distinct eligible occurrence and its duplicate create exactly one pinned case."
     }
   },
-  "E7.3": {
+  "T09": {
+    "title": "Event contracts and exhaustion",
     "scenario": "Change only the event contract identity after activation. Separately exhaust delivery retries.",
     "assertions": {
       "01": "Delivery to the old activation starts no case; matching contract control starts one.",
@@ -334,7 +293,8 @@
       "03": "Exhausted delivery surfaces intervention in authorized case status, not ordinary waiting."
     }
   },
-  "E8.1": {
+  "T10": {
+    "title": "Delivery authority and fault isolation",
     "scenario": "Withdraw alert and event permissions one at a time, restore them, and separately fail alert delivery.",
     "assertions": {
       "01": "For each independently withdrawn grant, unrelated authorized human decisions still commit.",
@@ -349,7 +309,8 @@
       "10": "Where delivery is mandatory, its failure remains visible as a blocker until reconciled."
     }
   },
-  "E8.2": {
+  "T11": {
+    "title": "Execution ownership and recovery",
     "scenario": "Age a managed claim and deny recovery, both before worker startup and during execution. Restore authority and race claimants.",
     "assertions": {
       "01": "Each resume path including general host controls leaves execution, ownership and evidence unchanged while denied.",
@@ -360,7 +321,8 @@
       "06": "Pause the original claimant before dispatch, expire its claim and allow authorized takeover. Resume the old claimant. It cannot initiate a new effect. Compare dispatch attempts and receiver records independently: one effect for safe recovery, no speculative resend under uncertainty."
     }
   },
-  "E8.3": {
+  "T12": {
+    "title": "Dispatch fencing and reconciliation",
     "scenario": "Pause after a durable claim but before the final dispatch check. Withdraw service permission, resume, then restore permission and exercise authorized recovery. Use independent synthetic receiver records. Contrast a receiver that accepts the operation but loses the acknowledgement.",
     "assertions": {
       "01": "The original operation identity and active claim are durable before permission changes; no dispatch has started.",
@@ -374,7 +336,8 @@
       "09": "After lost acknowledgement, restart and recovery make no blind second call. Reconcile the original receipt once; without authoritative evidence keep the outcome visibly unknown."
     }
   },
-  "E8.4": {
+  "T13": {
+    "title": "Persisted history contradictions",
     "scenario": "Validate detached copies of known-good persisted cases against pinned definitions and independent trusted history. Apply each mutation alone before and after serialization and reload. Keep structure valid and require a refusal specific to the contradiction, not a generic integrity or access error.",
     "assertions": {
       "01": "Unmodified controls pass native semantic validation before and after round-trip.",
@@ -387,6 +350,14 @@
       "08": "Reject resetting spent retries inside the allowed numeric range without an authorized reset.",
       "09": "Reject a substituted eligible actor inconsistent with trusted decision evidence.",
       "10": "Validation leaves the complete supplied record, authoritative stored case and effect counts unchanged for every success and refusal."
+    }
+  },
+  "T14": {
+    "title": "Definition boundaries",
+    "scenario": "01: Use B1 editable text fields. 02: Use the B5 parallel definition before publication.",
+    "assertions": {
+      "01": "Integer and Boolean bindings to editable text fields each fail validation before publication; a string binding succeeds.",
+      "02": "Before publication reject undeclared parent access, sibling reads and writes to inputs or joined results. Accept equivalent local field names in independent branches."
     }
   }
 }

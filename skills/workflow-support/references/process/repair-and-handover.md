@@ -24,7 +24,7 @@ Before each refreeze the implementer repeats the [self-review](implementation.md
 
 ## Developer report of partial results
 
-Before offering a demo, tell the developer **What remains unproved**, even after a green run. Separate confirmed defects, incomplete proof and agreed exclusions. Give consequences, IDs, evidence and next investigation. Include the [checkpoint comparison](#repair-and-final-review) and reconcile earlier findings against this candidate. Separate model checks, storage, browser, simulated integration, interactive use, unattended exact-release execution and recovery. Identify substitutions, coaching, settings and target versus stand-in. Supply commands and the complete evidence matrix.
+Before offering a demo, tell the developer **What remains unproved**, even after a green run. Separate confirmed defects, incomplete proof and agreed exclusions. Give consequences, IDs, evidence and next investigation. Report business (B), presentation (V), engineering (T), native and host regression results separately. Do not blend test counts into business success rates. Include the [checkpoint comparison](#repair-and-final-review) and reconcile earlier findings against this candidate. Separate model checks, storage, browser, simulated integration, interactive use, unattended exact-release execution and recovery. Identify substitutions, coaching, settings and target versus stand-in. Supply commands and the complete evidence matrix.
 
 ## Operator handover
 

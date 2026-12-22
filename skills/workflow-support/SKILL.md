@@ -3,7 +3,7 @@ name: workflow-support
 description: Assess an agent host and, after developer approval, integrate and test shared workflow support. Use for initial setup, upgrades, or repair in development.
 metadata:
   author: Jude Payne
-  version: "1.26.0"
+  version: "2.0.0"
   tags: "workflow, host-integration, developer-setup"
 ---
 
@@ -16,7 +16,7 @@ Build once. A second workflow needs a definition, not another page, job, endpoin
 - **Process:** follow the stages below. The implementer owns construction and repeatable tests. The independent reviewer starts at [VI](#vi-review-and-repair) with the approved brief, not the installer’s records.
 - **Principles:** scan the [index](references/principles/index.md) when planning. Open the linked PR files for the decision at hand; do not preload the directory. GOOD and AVOID explain decisions. The [screen designs](references/requirements/screens.md#design-references) set the required visual composition.
 - **Requirements:** [workflow-core](../workflow-core/SKILL.md) owns language semantics. Host obligations live in [integration](references/requirements/host-integration.md), [validation](references/requirements/validation.md), [shared operations](references/requirements/storage-and-operations.md), [channels](references/requirements/channels.md), [screens](references/requirements/screens.md), [execution](references/requirements/execution-and-recovery.md) and [optional facilities](references/requirements/optional-facilities.md). Resolve conflicts before building the affected capability. Examples never override rules.
-- **Verification:** follow the matching [installed journeys](references/verification/acceptance-and-release.md#installed-journeys) and linked checks as each capability lands. Selective reading does not narrow required coverage. Track it in [one record](references/verification/evidence.md#coverage-matrix).
+- **Verification:** follow the [nine installed journeys](references/verification/acceptance-and-release.md#installed-journeys) as capabilities land. Observe presentation during those journeys; automate technical controls in the host suite. All three are required. Selective reading does not narrow required coverage. Track it in [one record](references/verification/evidence.md#coverage-matrix).
 
 At each gate report **Proved / Still missing / Next**. Resume from the last verified gate after interruption or clarification. Reconcile uncertain effects before proceeding.
 
